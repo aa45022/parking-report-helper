@@ -1,0 +1,446 @@
+{
+ "reader": "IMP-R3",
+ "rule_sets": [
+  {
+   "id": "RS-A",
+   "rules": [
+    {
+     "id": "RS-A-01",
+     "applies": true,
+     "interpretation": "規劃的每個任務都要掛在一個 P1／P2／P3 情境下，例如「拍照到產生檢舉單」是 P1；缺口 A01～A03 的任務也要歸到某個情境，才算符合。"
+    },
+    {
+     "id": "RS-A-02",
+     "applies": true,
+     "interpretation": "最終規劃的每個情境都要寫「在什麼情況、做什麼、看到什麼」的驗收句；做到每個 P1 情境至少一條即算符合。"
+    },
+    {
+     "id": "RS-A-03",
+     "applies": true,
+     "interpretation": "每個里程碑要有數字型成功標準，直接沿用 Q02（90 秒、5 分鐘）與 Q03（成案率 80%、7 天內送出率 100%）；不能只寫「變快」。"
+    },
+    {
+     "id": "RS-A-04",
+     "applies": true,
+     "interpretation": "最終規劃每個版本都要有「原則檢查」任務，逐條對照 CLAUDE.md 的不可違反原則並留紀錄；這是本專案最重要的關卡，不用等到下一版才做。"
+    },
+    {
+     "id": "RS-A-05",
+     "applies": true,
+     "interpretation": "S05 的每個落差課題（如 Face ID 對不用其他網站）都要留一份決策紀錄，寫明選項、決定與如何確認；做到可在規劃裡找到對應檔或章節。"
+    },
+    {
+     "id": "RS-A-06",
+     "applies": true,
+     "interpretation": "最終規劃的任務要有順序欄與「最小可用版本」標記；例如先補測試與實機驗收（A01～A03）即可發布試用，不必等 22 縣市。"
+    },
+    {
+     "id": "RS-A-07",
+     "applies": true,
+     "interpretation": "最終規劃要附「不做的事」（代送、驗證碼、動態違規等）、假設、未解問題（桃園第二步）、風險、名詞表五份清單，且都不為空。"
+    },
+    {
+     "id": "RS-A-08",
+     "applies": true,
+     "interpretation": "docs/PLAN.md 裡 Cloudflare、PWA、monorepo 的段落（缺口 A04）要標示「已被 Q18 決定取代」而不是刪掉；下一版文件整理時要做完。"
+    }
+   ]
+  },
+  {
+   "id": "RS-B",
+   "rules": [
+    {
+     "id": "RS-B-01",
+     "applies": true,
+     "interpretation": "影響可檢舉判斷器 verdict()／step1() 與 data/violations.json；機車、騎樓、紅線三種情況都要回答「不能線上檢舉」，並要有自動測試。"
+    },
+    {
+     "id": "RS-B-02",
+     "applies": true,
+     "interpretation": "影響 7 天期限計算與案件頁的「最後送出日」；超期要擋住不產生檢舉單，6/29 照片須顯示 7/5，且要放進自動測試。"
+    },
+    {
+     "id": "RS-B-03",
+     "applies": true,
+     "interpretation": "影響 submitFields() 與檢舉單；產生的單子要含姓名、身分證、住址、電話、地點、日期、時間到分、違規事實、車牌九項，缺項要提示；身分證不存時需讓使用者當場輸入。"
+    },
+    {
+     "id": "RS-B-04",
+     "applies": true,
+     "interpretation": "對應 duplicateWarning()；要同時處理 6 分鐘同車牌同路段的提醒與重複送出提醒，並補測試，是現有功能的驗收而非新功能。"
+    },
+    {
+     "id": "RS-B-05",
+     "applies": true,
+     "interpretation": "影響證據檢查 evidenceAuto()；停車案至少 2 張照片並提醒車牌、人行道、駕駛座，臨時停車要 3 分鐘以上兩張或影片，不足時顯示提醒。"
+    },
+    {
+     "id": "RS-B-06",
+     "applies": true,
+     "interpretation": "影響照片匯出 exportable()、photoFilename()；原始檔不改、檔名英數；只有縣市規格明文要求時才產生壓印副本（對應落差課題 10），目前兩個縣市尚未確認需要。"
+    },
+    {
+     "id": "RS-B-07",
+     "applies": true,
+     "interpretation": "影響管轄判斷 jurOf()（缺口 A10 相關）；至少對國道、機場、科學園區給出「改向正確機關」提示；做到提示即可，不必自動判定分局。"
+    },
+    {
+     "id": "RS-B-08",
+     "applies": true,
+     "interpretation": "影響 prototype/autofill.js 與書籤；程式不得碰驗證碼欄位與送出按鈕，要有自動檢查（和 RS-F-03 搭配）；這是不可妥協原則。"
+    }
+   ]
+  },
+  {
+   "id": "RS-C",
+   "rules": [
+    {
+     "id": "RS-C-01",
+     "applies": true,
+     "interpretation": "影響所有 sample 呼叫、對外連線與 log；個資五欄不得出現其中；每次新增送 Claude 的內容前都要逐一清點，並放進自動檢查。"
+    },
+    {
+     "id": "RS-C-02",
+     "applies": true,
+     "interpretation": "影響 persistProfile()、sealProfile()；有密碼就一定走 AES-GCM＋PBKDF2 60 萬次，密碼與金鑰不存；要有測試確認儲存的是密文且次數為 600000。"
+    },
+    {
+     "id": "RS-C-03",
+     "applies": true,
+     "interpretation": "影響加密函式；每次加密產生新的隨機 IV；以「同資料存兩次密文不同」的測試驗證，工作量小。"
+    },
+    {
+     "id": "RS-C-04",
+     "applies": true,
+     "interpretation": "影響自動上鎖（LOCK_OPTIONS、visibilitychange）；超時要清掉記憶體中的金鑰與明文；要在 iPhone 實機驗證切到別的 App 再回來會要求密碼。"
+    },
+    {
+     "id": "RS-C-05",
+     "applies": true,
+     "interpretation": "影響「不儲存身分證」選項與備份；打開後儲存空間與備份檔都不得出現身分證；同時要檢查是否有多收欄位（資料最小化）。"
+    },
+    {
+     "id": "RS-C-06",
+     "applies": true,
+     "interpretation": "影響照片流程與隱私說明；照片只在 prh-photos，沒按「開始判讀」或「存到檔案」就不得有 sample 或 downloads 呼叫，要有自動檢查。"
+    },
+    {
+     "id": "RS-C-07",
+     "applies": true,
+     "interpretation": "影響案件刪除、照片保存到期與「全部清除」；刪案件要連照片一起刪，全部清除後四個 localStorage 項目與 IndexedDB 都空；要補測試。"
+    },
+    {
+     "id": "RS-C-08",
+     "applies": true,
+     "interpretation": "每次新增外連或 sample 呼叫，同版本要更新「隱私說明與保護」頁；外部函式庫（ExifReader 4.46.0、cdn.jsdelivr.net）網址須含固定版本；可用程式比對連線清單與隱私頁。"
+    }
+   ]
+  },
+  {
+   "id": "RS-D",
+   "rules": [
+    {
+     "id": "RS-D-01",
+     "applies": true,
+     "interpretation": "影響三種外觀的配色；要實際量測文字對比（缺口 A15），夜巡與小綠人較難達標，量到不足就要調 CSS 變數；一般文字 4.5:1。"
+    },
+    {
+     "id": "RS-D-02",
+     "applies": true,
+     "interpretation": "影響按鈕、輸入框邊框與狀態標籤（statusPill()）；邊框對比 3:1，狀態要有文字或圖示，不能只靠顏色；三種外觀都要量。"
+    },
+    {
+     "id": "RS-D-03",
+     "applies": true,
+     "interpretation": "影響所有可點擊元件；採 44×44（比 WCAG AA 的 24×24 嚴格，依 Q30）；量最小的圖示按鈕，不足的要加大點擊範圍。"
+    },
+    {
+     "id": "RS-D-04",
+     "applies": true,
+     "interpretation": "影響按鈕、輸入框、圖示的 aria 標籤；以 iPhone 旁白走完主要流程即算符合，可分階段做，先做 P1 流程。"
+    },
+    {
+     "id": "RS-D-05",
+     "applies": true,
+     "interpretation": "影響版面；iPhone 文字放到最大時每頁不被切掉、不需左右捲動；要在實機逐頁檢查，是可獨立驗證項目。"
+    },
+    {
+     "id": "RS-D-06",
+     "applies": true,
+     "interpretation": "影響表單驗證訊息（例如身分證字號檢查）；訊息要指出哪一欄、怎麼改，每個輸入框都有看得見的標籤，不只靠 placeholder。"
+    },
+    {
+     "id": "RS-D-07",
+     "applies": true,
+     "interpretation": "影響隱私密碼欄位與設定頁；欄位要允許貼上與密碼管理工具自動填入，上鎖時間要能調（已有 LOCK_OPTIONS）；要實機測 iPhone 密碼自動填入。"
+    },
+    {
+     "id": "RS-D-08",
+     "applies": true,
+     "interpretation": "影響整個檢舉流程；同一件案件填過的資料不再問第二次，與 Q01、Q02 省時目標一致；走完一件案件記錄重複輸入次數即可驗證。"
+    }
+   ]
+  },
+  {
+   "id": "RS-E",
+   "rules": [
+    {
+     "id": "RS-E-01",
+     "applies": true,
+     "interpretation": "是規劃的硬限制：任何任務都不得需要新帳號、Cloudflare 或 Email 驗證登入；私人網站 v0.4 維持暫停。"
+    },
+    {
+     "id": "RS-E-02",
+     "applies": true,
+     "interpretation": "影響每次發布；固定同一檔案路徑與網址 1etj4kg6yARfBafwF58MDA，帶上 data/* 與 autofill.js，權限只有 sample（含圖片）與 downloads；每次發布紀錄要核對。"
+    },
+    {
+     "id": "RS-E-03",
+     "applies": true,
+     "interpretation": "是規劃的硬限制：預算 0 元（Q44）、判讀只用使用者自己的 Claude；規劃任務不得出現付費服務或申請金鑰。"
+    },
+    {
+     "id": "RS-E-04",
+     "applies": true,
+     "interpretation": "影響地點取得：拍門牌讀地址（applyAi）、相簿選照片開「位置」、貼上捷徑文字（parsePasted()）三種都要能填出地點；捷徑與門牌目前未經實機確認（缺口 A07），要列入驗收。"
+    },
+    {
+     "id": "RS-E-05",
+     "applies": true,
+     "interpretation": "影響 biometricCheck() 與解鎖；目前只讀能力，平台不支援就不提供；之後若做必須用 WebAuthn PRF 產生金鑰且保留密碼備用；本版不得做成只有開關的假 Face ID。"
+    },
+    {
+     "id": "RS-E-06",
+     "applies": true,
+     "interpretation": "影響備份與還原 meBackup()；要加上「超過 30 天沒備份」的提醒（Q38 每月備份）；備份檔還原要測試完整，因為 Claude App 內資料保存期限未知（缺口 A11）。"
+    },
+    {
+     "id": "RS-E-07",
+     "applies": true,
+     "interpretation": "影響自動填表書籤（Safari）與 autofill.js；程式不得有對外連線，只在使用者瀏覽器填欄位；需有檢查確認 autofill.js 沒有 fetch 或外送。"
+    },
+    {
+     "id": "RS-E-08",
+     "applies": true,
+     "interpretation": "影響相依套件選擇；不得引入 AGPL（例如 Ultralytics），照片資訊只用 ExifReader；檢查 package.json 與網頁引用的函式庫清單即可。"
+    }
+   ]
+  },
+  {
+   "id": "RS-F",
+   "rules": [
+    {
+     "id": "RS-F-01",
+     "applies": true,
+     "interpretation": "影響發布流程；每次改 autofill.js 都要跑 npm test（目前 3 項）全過才發布，發布紀錄附結果。"
+    },
+    {
+     "id": "RS-F-02",
+     "applies": true,
+     "interpretation": "直接對應高缺口 A01；要把完整流程測試放進 repo，涵蓋可檢舉判斷、7 天期限、加密、照片刪除、位置解析、檢舉單欄位，npm test 會執行；是第一批任務。"
+    },
+    {
+     "id": "RS-F-03",
+     "applies": true,
+     "interpretation": "要把不可違反原則寫成自動檢查（送 Claude 內容不含個資欄位、autofill 不碰驗證碼與送出鈕）；測試時故意違反一條，檢查必須失敗。"
+    },
+    {
+     "id": "RS-F-04",
+     "applies": true,
+     "interpretation": "影響發布與文件；版本號與變更說明要有，App 畫面、README、發布紀錄三處一致（缺口 A12 README 寫 v0.3 實為 v0.3.4，正是要修的）。"
+    },
+    {
+     "id": "RS-F-05",
+     "applies": true,
+     "interpretation": "影響所有畫面改動；每次改畫面路標、夜巡、小綠人三種都要檢查並在發布紀錄留下結果；與 CLAUDE.md 規定一致。"
+    },
+    {
+     "id": "RS-F-06",
+     "applies": true,
+     "interpretation": "影響最終規劃的任務格式；每個任務要有「完成的定義」與「使用者怎麼自己驗證」兩欄，是門檻 G4 的基礎。"
+    },
+    {
+     "id": "RS-F-07",
+     "applies": true,
+     "interpretation": "影響驗收；自動測試過了還要在 iPhone 實機驗收，功能清單每項標「實機確認日期」或「未實機確認」；A02、A03、A07 都依賴使用者實測，要排進任務。"
+    },
+    {
+     "id": "RS-F-08",
+     "applies": true,
+     "interpretation": "影響測試與文件；只用王小明、A123456789 這類假資料；可用搜尋檢查 repo 沒有真實姓名、身分證、電話。"
+    }
+   ]
+  },
+  {
+   "id": "RS-G",
+   "rules": [
+    {
+     "id": "RS-G-01",
+     "applies": true,
+     "interpretation": "影響程式與資料檔；條號、縣市網址、範本句子都放 data/*.json，程式不寫死；要檢查 index.html 是否仍有寫死的句子或網址。"
+    },
+    {
+     "id": "RS-G-02",
+     "applies": true,
+     "interpretation": "影響 data/jurisdictions.json、violations.json、autofill.json；每筆都要有來源網址與查證日期，並用程式檢查欄位齊全（可併入 npm test）。"
+    },
+    {
+     "id": "RS-G-03",
+     "applies": true,
+     "interpretation": "影響 App 顯示與季度查核；查證日超過 90 天顯示「可能過期」；目前查證日 2026-10-17，約 2027-01-17 到期（缺口 A05），下一版就會碰到。"
+    },
+    {
+     "id": "RS-G-04",
+     "applies": true,
+     "interpretation": "影響資料檔欄位；每筆加「確認程度」（官方親自確認、第三方、推論）三種值，非親自確認的要提醒以官方網站為準；目前多數資料屬第三方整理，須補標。"
+    },
+    {
+     "id": "RS-G-05",
+     "applies": true,
+     "interpretation": "影響 22 縣市顯示（缺口 A06）；只有網址的 20 縣市不得出現自動填表按鈕，桃園第二步未知前也不得假裝支援；現階段只開臺北、桃園的已知欄位。"
+    },
+    {
+     "id": "RS-G-06",
+     "applies": true,
+     "interpretation": "影響資料檔與 README；若縣市規格取自 iroowu 等開源專案，要註明出處與授權；目前只確認該專案存在，需補查授權。"
+    },
+    {
+     "id": "RS-G-07",
+     "applies": true,
+     "interpretation": "影響回報流程；要有固定方式記錄「官方表單與 App 不一樣」並在下一版更新資料檔與查證日期；Q35 使用者每週實測是主要來源，需規劃回報格式與負責人。"
+    }
+   ]
+  },
+  {
+   "id": "RS-H",
+   "rules": [
+    {
+     "id": "RS-H-01",
+     "applies": true,
+     "interpretation": "影響文件與畫面文字；全部繁體中文台灣用語，術語首次出現附白話解釋；是 CLAUDE.md 明定的要求，最終規劃與 App 說明都要符合。"
+    },
+    {
+     "id": "RS-H-02",
+     "applies": true,
+     "interpretation": "影響最終規劃；遇到選擇用建議值並列出題號與理由（例如 Q24 浮水印），方便使用者之後說「Q24 改成…」重新評估。"
+    },
+    {
+     "id": "RS-H-03",
+     "applies": false,
+     "interpretation": "這條管的是規劃流程文件的格式（FORMAT.md、verify-planning.mjs），不是 App 功能，對產品的下一版沒有影響；規劃流程本身仍要遵守。"
+    },
+    {
+     "id": "RS-H-04",
+     "applies": false,
+     "interpretation": "這條管的是規劃流程的分數計算，不影響 App 功能；只在 S05 以後評分時使用，不屬於產品需求。"
+    },
+    {
+     "id": "RS-H-05",
+     "applies": true,
+     "interpretation": "影響 App 與文件；不確定的資料（例如未實機確認的捷徑）要標明「不確定」與原因，不編造縣市規格；外部來源附網址，與 RS-G-04 的確認程度互相呼應。"
+    },
+    {
+     "id": "RS-H-06",
+     "applies": false,
+     "interpretation": "這條只管上傳到 GitHub 的規劃檔案不寫模型名稱，屬於規劃流程規定，不是 App 功能；對產品下一版沒有影響。"
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "rules": [
+    "RS-E-05",
+    "RS-E-01",
+    "RS-C-04"
+   ],
+   "text": "Face ID 要用 WebAuthn PRF，但 Claude 內嵌頁面通常不允許；要做到可能得有自己的網站，與「不用其他網站服務」衝突，取捨是本版只留能力檢查、保留密碼。"
+  },
+  {
+   "rules": [
+    "RS-C-02",
+    "RS-E-01"
+   ],
+   "text": "安全標準希望瀏覽器儲存空間不放敏感資料，但不用伺服器就只能放手機；取捨是靠 AES-GCM 加密與自動上鎖補救，並接受風險。"
+  },
+  {
+   "rules": [
+    "RS-B-08",
+    "RS-D-08",
+    "RS-A-03"
+   ],
+   "text": "成功標準要求現場 90 秒、送出 5 分鐘，但驗證碼、認證信、按送出都必須由使用者做，時間目標要排除這些人工步驟或另算。"
+  },
+  {
+   "rules": [
+    "RS-E-04",
+    "RS-C-06",
+    "RS-B-03"
+   ],
+   "text": "App 內拍的照片沒有定位、相簿照片有定位但會留在相簿；地點要準就得多一步（開位置、拍門牌或貼捷徑），與省時衝突。"
+  },
+  {
+   "rules": [
+    "RS-G-04",
+    "RS-G-05",
+    "RS-A-06"
+   ],
+   "text": "目標是全台 22 縣市，但 20 個縣市只有網址，規則要求未確認的不能假裝支援；取捨是先確認一個開一個，或先列網址。"
+  },
+  {
+   "rules": [
+    "RS-F-07",
+    "RS-G-07",
+    "RS-H-02"
+   ],
+   "text": "實機驗收與官方網站實測都要使用者本人操作，但流程要求不停下來問使用者；任務要設計成使用者主動回報而非 AI 等待。"
+  },
+  {
+   "rules": [
+    "RS-C-04",
+    "RS-D-07",
+    "RS-D-08"
+   ],
+   "text": "越常自動上鎖越安全，但每次輸入密碼會拖慢現場 90 秒操作並增加重複輸入；上鎖時間預設 30 分鐘要和可調並存。"
+  },
+  {
+   "rules": [
+    "RS-F-02",
+    "RS-E-02",
+    "RS-F-03"
+   ],
+   "text": "測試要進 repo、好維護，但發布規定同一個檔案路徑、單一 2,350 行檔案；要在不改變發布路徑下讓測試能載入。"
+  },
+  {
+   "rules": [
+    "RS-C-07",
+    "RS-B-05",
+    "RS-B-06"
+   ],
+   "text": "照片到期自動刪除越快越隱私，但警察局可能要求補件或申訴要證據，且原始檔不能改；保存期限需要預設與提醒平衡。"
+  },
+  {
+   "rules": [
+    "RS-F-05",
+    "RS-D-01",
+    "RS-D-02"
+   ],
+   "text": "三種外觀都要保留，但夜巡與小綠人的配色較難同時達到 4.5:1 與 3:1；可能要為達標微調配色，影響外觀特色。"
+  },
+  {
+   "rules": [
+    "RS-C-01",
+    "RS-C-06",
+    "RS-B-05"
+   ],
+   "text": "照片要交給 Claude 判讀才能讀車牌與判斷人行道，但資料最小化希望少給；整張照片可能拍到路人，裁切又可能看不出證據。"
+  },
+  {
+   "rules": [
+    "RS-B-06",
+    "RS-G-04"
+   ],
+   "text": "證據要原始檔不修改，但部分縣市可能要求畫面有時間；縣市規格多為第三方整理，需先確認再決定是否產生壓印副本。"
+  }
+ ]
+}
