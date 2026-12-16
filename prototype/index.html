@@ -1663,7 +1663,8 @@ function refreshTicket() {
         const text = `違停檢舉期限：${f.plate || ''} ${f.road || ''}`.trim(), details = `最晚 ${fmtDate(last)} 24:00 前送出。地點：${locText()}`;
         dl.append(el('div', { class: 'toolrow' },
           el('a', { class: 'btn small', href: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${ymd}/${next}&details=${encodeURIComponent(details)}`, target: '_blank', rel: 'noopener' }, icon('calendar', 16), '加到 Google 日曆'),
-          el('button', { class: 'btn small', type: 'button', onclick: e => copyText(`${text}｜${details}`, e.currentTarget) }, '複製提醒文字')));
+          el('button', { class: 'btn small', type: 'button', onclick: e => copyText(`${text}｜${details}`, e.currentTarget) }, '複製提醒文字')),
+          el('p', { class: 'hint', id: 't-cal-hint', text: '日曆連結打不開的話，按「複製提醒文字」，貼到 iPhone 的「行事曆」或「提醒事項」。（行事曆檔 .ics 不在這個畫面允許下載的檔案類型，暫不提供。）' }));
       }
     }
   }
@@ -1997,6 +1998,21 @@ async function mePhotos(v) {
     el('div', { class: 'card' }, el('h3', { text: '全部刪除' }), el('div', { class: 'row' }, wipe)));
   try { const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; usage.textContent = e && e.usage != null ? `這個 App 目前用了約 ${(e.usage / 1048576).toFixed(1)} MB 手機空間。` : ''; } catch (e) { usage.textContent = ''; }
 }
+/* 這個 App 會連到的外部網站（npm test 會和程式碼裡出現的網址比對，兩邊要一樣） */
+const PRIVACY_HOSTS = [
+  ['fonts.googleapis.com', '自動載入', '畫面字型的設定檔，不含你的資料'],
+  ['fonts.gstatic.com', '自動載入', '畫面字型檔，不含你的資料'],
+  ['cdn.jsdelivr.net', '自動載入', '讀照片拍攝時間與位置的程式 ExifReader 4.46.0；照片不會送出'],
+  ['maps.apple.com', '你點了才開', 'Apple 地圖連結，會帶上案件地點的座標'],
+  ['www.google.com', '你點了才開', 'Google 地圖連結，會帶上案件地點的座標'],
+  ['calendar.google.com', '你點了才開', 'Google 日曆提醒連結，會帶上車牌、路名和期限']
+];
+/* 送給你自己帳號的 Claude 的內容（npm test 會和程式碼裡呼叫 Claude 的地方比對） */
+const CLAUDE_USES = [
+  ['判讀照片', '你按「開始判讀」時，送出勾選的照片（最多 4 張，送出前列出張數與用途）'],
+  ['陳情信', '你按「請 Claude 寫陳情信」時，只送地點、次數和日期，不送車牌'],
+  ['法規小幫手', '你按「問 Claude」時，送出你打的問題（請不要寫個人資料）']
+];
 function mePrivacy(v) {
   v.append(el('div', { class: 'card' }, el('h3', { text: '你的資料存在哪裡' }),
     el('div', { class: 'tbl-wrap' }, el('table', {},
@@ -2008,6 +2024,13 @@ function mePrivacy(v) {
         ['現場位置（用捷徑或貼上的）', '只在這支手機，存在案件裡', '不會上傳。捷徑查地址時，是 iPhone 透過 Apple 地圖服務查詢，跟平常使用地圖一樣'],
         ['法規小幫手的問題', '不保存', '會送給你自己帳號的 Claude，請不要在問題裡寫個人資料']
       ].map(r => el('tr', {}, r.map(x => el('td', { text: x })))))))));
+
+  v.append(el('div', { class: 'card', id: 'privacy-hosts' }, el('h3', { text: `會連到哪裡（共 ${PRIVACY_HOSTS.length} 個網站）` }),
+    el('ul', { class: 'stack', style: 'margin:0;padding-left:20px' }, PRIVACY_HOSTS.map(([h, how, what]) => el('li', { 'data-host': h }, el('b', { text: h }), `（${how}）：${what}`))),
+    el('p', { class: 'hint', text: '個人資料不會送到上面任何一個網站。官方檢舉網站只顯示網址讓你複製，由你自己在 Safari 打開，這個 App 不會連過去。' }),
+    el('h4', { text: `送給你自己帳號的 Claude 的內容（共 ${CLAUDE_USES.length} 處）` }),
+    el('ul', { class: 'stack', style: 'margin:0;padding-left:20px' }, CLAUDE_USES.map(([k, what]) => el('li', { 'data-claude': k }, el('b', { text: k }), '：' + what))),
+    el('p', { class: 'hint', text: '個人資料（姓名、身分證、電話、地址、Email）永遠不送給 Claude。' })));
 
   // 隱私密碼
   const card = el('div', { class: 'card' }, el('h3', {}, '隱私密碼', S.lock ? el('span', { class: 'pill ok', text: '已啟用' }) : el('span', { class: 'pill warn', text: '未啟用' })));

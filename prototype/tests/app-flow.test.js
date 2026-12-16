@@ -133,6 +133,10 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
   await test('範例案件可以打開檢舉單', async () => {
     w.__T.loadSample();
     eq($('#tv-plate').textContent.slice(0, 8), 'AAA-0001');
+    // 行事曆提醒：Google 日曆連結＋複製提醒文字＋連結打不開時的說明（T22）
+    assert(!!$('#t-deadline a[href^="https://calendar.google.com/"]'), '日曆連結');
+    assert($$('#t-deadline button').some(b => b.textContent.includes('複製提醒文字')), '複製提醒文字');
+    assert($('#t-cal-hint').textContent.includes('連結打不開'), '打不開時的說明');
   });
 
   await test('桃園：提醒尚未實測；自動填表只填第一頁，第二頁只給逐欄複製', async () => {

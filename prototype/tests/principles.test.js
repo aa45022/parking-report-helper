@@ -139,6 +139,29 @@ const serialize = call => JSON.stringify({ prompt: call.prompt, options: Object.
     for (const re of [/\.click\(\)/, /\.submit\(\)/, /requestSubmit/, /new MouseEvent/, /dispatchEvent\(new Event\(['"]click/, /fetch\(/, /XMLHttpRequest/, /sendBeacon/]) assert(!re.test(code), '找到不該有的寫法：' + re);
   });
 
+  /* ---------- 2b. 隱私說明頁與實際連線清單一致（T20） ---------- */
+  const CODE_FILES = ['index.html', 'autofill.js', ...fs.readdirSync(path.join(PROTO, 'lib')).map(f => 'lib/' + f)];
+  const codeText = CODE_FILES.map(f => fs.readFileSync(path.join(PROTO, f), 'utf8')).join('\n');
+  /* 程式碼裡出現的外部主機；www.w3.org 是 SVG 圖示的名稱空間（不是連線），不算 */
+  const hostsIn = txt => [...new Set([...txt.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)].map(m => m[1].toLowerCase()))].filter(h => h !== 'www.w3.org').sort();
+  $$('.tabbar button')[3].click();
+  $$('.menu button').find(x => x.textContent.includes('隱私說明')).click();
+  await app.sleep(20);
+  const pageHosts = $$('#privacy-hosts [data-host]').map(li => li.dataset.host).sort();
+  await test('隱私說明頁列出的外部網站＝程式碼裡實際出現的外部網站（共 6 個）', () => {
+    eq(pageHosts.length, 6, '說明頁的網站數');
+    eq(hostsIn(codeText), pageHosts);
+  });
+  await test('偵測器本身有效：程式裡多一個新網站時，比對一定失敗', () => {
+    const changed = hostsIn(codeText + "\nfetch('https://tracker.example.com/x')");
+    assert(JSON.stringify(changed) !== JSON.stringify(pageHosts) && changed.includes('tracker.example.com'));
+  });
+  await test('隱私說明頁列出的「送給 Claude 的內容」＝程式裡呼叫 Claude 的地方（3 處）', () => {
+    const calls = (codeText.match(/S\.sample(\.json)?\(/g) || []).length;
+    eq($$('#privacy-hosts [data-claude]').length, 3);
+    eq(calls, 3, '程式裡呼叫 Claude 的地方');
+  });
+
   /* ---------- 3. 沒有 AGPL 套件 ---------- */
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
   await test('沒有 AGPL 授權的套件（package-lock.json 每個套件都有授權欄位）', () => {
