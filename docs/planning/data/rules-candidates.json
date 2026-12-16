@@ -1,0 +1,802 @@
+{
+ "step": "S03",
+ "author": "ADV",
+ "date": "2026-12-16",
+ "note": "這是候選清單，由 S04 三位讀者各自解讀、S05 判斷者定案。規則的 check 欄是建議的檢查方式，basis 欄是依據。",
+ "sources": [
+  {
+   "id": "SRC-01",
+   "kind": "github",
+   "url": "https://github.com/github/spec-kit",
+   "commit": "a5f53678faceb3264f7c5ebeb62ef6221eefb652",
+   "what": "規格驅動開發工具包：先寫「專案憲章」，再寫規格、釐清、技術計畫、任務清單、一致性分析，最後才實作。",
+   "read_files": [
+    "README.md",
+    "templates/constitution-template.md",
+    "templates/spec-template.md",
+    "templates/plan-template.md",
+    "templates/tasks-template.md",
+    "templates/commands/"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT"
+  },
+  {
+   "id": "SRC-02",
+   "kind": "github",
+   "url": "https://github.com/arc42/arc42-template",
+   "commit": "b0620339647143e1f15a689a97e36ab7fd886b74",
+   "what": "軟體架構文件範本，固定 12 章（目標、限制、範圍、策略、組成、執行流程、部署、共通概念、決策、品質、風險、名詞表），有繁體中文版。",
+   "read_files": [
+    "README.adoc",
+    "EN/adoc/01～12 各章",
+    "ZH-TW/"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "SRC-03",
+   "kind": "github",
+   "url": "https://github.com/adr/madr",
+   "commit": "0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d",
+   "what": "MADR：用 Markdown 寫「決策紀錄」的範本（背景與問題、決策考量、選項、結果、後果、如何確認、各選項優缺點）。",
+   "read_files": [
+    "README.md",
+    "template/adr-template.md",
+    "template/adr-template-minimal.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT 或 CC0"
+  },
+  {
+   "id": "SRC-04",
+   "kind": "github",
+   "url": "https://github.com/joelparkerhenderson/architecture-decision-record",
+   "commit": "0df435f000456d3919d121975f24f4341bc6d1fd",
+   "what": "決策紀錄（ADR）的說明與多種範本合集：檔名慣例、寫法建議、生命週期、用自動檢查守住決策。",
+   "read_files": [
+    "README.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "見該專案 LICENSE.md 與 LICENSES 資料夾"
+  },
+  {
+   "id": "SRC-05",
+   "kind": "github",
+   "url": "https://github.com/rust-lang/rfcs",
+   "commit": "21abb49e2d1942abb598e0d0182a8683e1098193",
+   "what": "RFC（徵求意見稿）範本：摘要、動機、白話說明、技術細節、缺點、理由與替代方案、前例、未解問題、未來可能。",
+   "read_files": [
+    "README.md",
+    "0000-template.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT 或 Apache-2.0"
+  },
+  {
+   "id": "SRC-06",
+   "kind": "github",
+   "url": "https://github.com/Fission-AI/OpenSpec",
+   "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
+   "what": "輕量的規格驅動流程，適合「已經有程式」的專案：每個變更一個資料夾（提案、需求與情境、設計、任務），完成後歸檔並更新規格。",
+   "read_files": [
+    "README.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT"
+  },
+  {
+   "id": "SRC-07",
+   "kind": "github",
+   "url": "https://github.com/snarktank/ai-dev-tasks",
+   "commit": "efbffaac10e68c94e14aaa587c79b7d5015b5ebd",
+   "what": "給 AI 協作者用的兩份規則：先問 3–5 個關鍵問題寫產品需求文件（9 個章節），再拆成任務清單。",
+   "read_files": [
+    "README.md",
+    "create-prd.md",
+    "generate-tasks.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取"
+  },
+  {
+   "id": "SRC-08",
+   "kind": "github",
+   "url": "https://github.com/OWASP/ASVS",
+   "commit": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+   "what": "OWASP 應用程式安全驗證標準 5.0：網頁應用的安全檢查項目（本專案用到 V3 前端、V11 密碼學、V14 資料保護、V15 元件、V16 紀錄）。",
+   "read_files": [
+    "5.0/en/0x12-V3-Web-Frontend-Security.md",
+    "5.0/en/0x20-V11-Cryptography.md",
+    "5.0/en/0x23-V14-Data-Protection.md",
+    "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+    "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "SRC-09",
+   "kind": "github",
+   "url": "https://github.com/OWASP/owasp-masvs",
+   "commit": "be0ff49e28466ecb9588b1fe2e41de08c6201127",
+   "what": "OWASP 行動應用安全驗證標準：儲存、密碼學、驗證、網路、平台、隱私等控制項（本專案用到 STORAGE、CRYPTO、AUTH、PRIVACY）。",
+   "read_files": [
+    "Document/05～12 各章",
+    "controls/MASVS-STORAGE-2.md",
+    "controls/MASVS-PRIVACY-1.md"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "SRC-10",
+   "kind": "github",
+   "url": "https://github.com/iroowu/traffic-violation-reporter",
+   "commit": "988e86c6de9d5c8cecba3206ac44a587d402be24",
+   "what": "台灣交通違規檢舉技能包，docs/RESEARCH.md 的 22 縣市規格與違規條款整理主要來自這裡。",
+   "read_files": [
+    "README.md（本次只確認專案存在與 commit；規格內容沿用 docs/RESEARCH.md 於 2026-10-17 的整理）"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT"
+  },
+  {
+   "id": "SRC-11",
+   "kind": "github",
+   "url": "https://github.com/olivierlacan/keep-a-changelog",
+   "commit": "08d0df5a7e93b71d902def8be0f0d40025b56289",
+   "what": "「如何維護更新日誌」的慣例：每個版本寫給人看的變更說明，分成新增、變更、修正、移除等類別。",
+   "read_files": [
+    "只取得 commit，內容以官方網站 https://keepachangelog.com/zh-TW/1.1.0/ 為準（本次確認可連線）"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "MIT"
+  },
+  {
+   "id": "SRC-12",
+   "kind": "github",
+   "url": "https://github.com/semver/semver",
+   "commit": "f99d5485190a47c0863949e7da810a5553e0ed4d",
+   "what": "語意化版本規則：版本號寫成「主版號.次版號.修訂號」，各自代表不相容變更、新增功能、修正問題。",
+   "read_files": [
+    "只取得 commit，內容以官方網站 https://semver.org/lang/zh-TW/ 為準（本次確認可連線）"
+   ],
+   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "license": "CC BY 3.0"
+  },
+  {
+   "id": "SRC-13",
+   "kind": "web",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "what": "W3C 網頁內容無障礙指引 WCAG 2.2（對比、觸控目標大小、時間限制、登入不靠記憶等成功準則）。",
+   "verified": "2026-12-16 可連線，並確認頁面含成功準則 1.4.3、2.2.1、2.5.8、3.3.8"
+  },
+  {
+   "id": "SRC-14",
+   "kind": "web",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012",
+   "what": "全國法規資料庫：道路交通管理處罰條例（第 7 條之 1、第 55 條、第 56 條）。",
+   "verified": "2026-12-16 親自讀取第 7-1、55、56 條條文（網站法規整編截止日：民國 115 年 12 月 4 日）"
+  },
+  {
+   "id": "SRC-15",
+   "kind": "web",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080029",
+   "what": "全國法規資料庫：違反道路交通管理事件統一裁罰基準及處理細則（第 20 條實名資料、第 23 條不予舉發情形）。",
+   "verified": "2026-12-16 親自讀取第 20、23 條條文"
+  },
+  {
+   "id": "SRC-16",
+   "kind": "web",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
+   "what": "全國法規資料庫：個人資料保護法（蒐集要有特定目的、不逾越必要範圍、當事人可請求刪除）。",
+   "verified": "2026-12-16 只確認可連線，條文內容未逐條核對（不確定處見步驟檔）"
+  },
+  {
+   "id": "SRC-17",
+   "kind": "web",
+   "url": "https://www.npa.gov.tw/ch/app/artwebsite/view?module=artwebsite&id=4432&serno=dfdca94a-8332-466c-b912-7ceef7ab30c0",
+   "what": "警政署：各警察機關受理民眾檢舉交通違規網址總表。",
+   "verified": "本次未開啟，沿用 docs/RESEARCH.md（2026-10-17）"
+  },
+  {
+   "id": "SRC-18",
+   "kind": "web",
+   "url": "https://prsweb.tcpd.gov.tw/",
+   "what": "臺北市政府警察局交通違規檢舉系統（官方表單，欄位規格的最終依據）。",
+   "verified": "2026-12-16 從開發環境連線失敗（被網路代理擋下），沿用 docs/RESEARCH.md 2.2 節"
+  },
+  {
+   "id": "SRC-19",
+   "kind": "web",
+   "url": "https://tvrweb.typd.gov.tw:3444/",
+   "what": "桃園市政府警察局交通違規檢舉系統（官方表單；第二步欄位仍未知）。",
+   "verified": "本次未開啟，沿用 docs/RESEARCH.md 2.3 節"
+  },
+  {
+   "id": "SRC-20",
+   "kind": "web",
+   "url": "https://webkit.org/blog/14403/updates-to-storage-policy/",
+   "what": "WebKit 官方說明：iPhone 瀏覽器對網站儲存空間的配額與清除政策。",
+   "verified": "2026-12-16 只確認可連線；Claude App 內頁面是否適用仍不確定（S02 缺口 A11）"
+  },
+  {
+   "id": "SRC-21",
+   "kind": "web",
+   "url": "https://www.w3.org/TR/webauthn-3/",
+   "what": "W3C WebAuthn 第 3 版規格（含 PRF 擴充：用 Face ID／指紋產生一把解鎖金鑰）。",
+   "verified": "2026-12-16 只確認可連線"
+  }
+ ],
+ "methods_evaluated": [
+  {
+   "source_id": "SRC-01",
+   "name": "Spec Kit（規格驅動開發）",
+   "requires": "七個步驟：憲章（不可違反的原則）→ 規格（使用者情境分 P1/P2/P3、功能需求、可量測的成功標準、假設）→ 釐清 → 技術計畫（含「憲章檢查」關卡）→ 任務清單（依使用者情境分階段，標示可平行的任務）→ 一致性分析 → 實作。",
+   "fits": "CLAUDE.md 已經是一份憲章；S01 的 45 題等於「釐清」；規格範本要求每個情境能獨立測試，剛好對應「每步可獨立驗證」。適合用來寫每個版本的規格與任務。",
+   "not_fits": "工具本身要安裝命令列程式，使用者不需要；範本是英文、給工程師看；對已有 2,350 行程式的專案，從零寫全部規格太重。只借用章節結構，不安裝工具。",
+   "verdict": "採用（主方法）"
+  },
+  {
+   "source_id": "SRC-02",
+   "name": "arc42（架構文件 12 章）",
+   "requires": "12 章：1 目標與利害關係人、2 限制條件、3 範圍與外部介面、4 解決策略、5 組成、6 執行流程、7 部署、8 共通概念、9 架構決策、10 品質需求、11 風險與技術債、12 名詞表。",
+   "fits": "第 2 章「限制條件」適合放平台限制與使用者偏好；第 10 章「品質需求」、第 11 章「風險」、第 12 章「名詞表」（白話解釋術語）可直接補進規劃。有繁體中文版。",
+   "not_fits": "單一網頁檔的 App 不需要完整 12 章，「部署」「組成」幾乎是空的；整套寫完文件比程式還長。",
+   "verdict": "部分採用（只取第 2、10、11、12 章當檢查清單）"
+  },
+  {
+   "source_id": "SRC-03",
+   "name": "MADR（Markdown 決策紀錄）",
+   "requires": "每個決定一份短文件：背景與問題、決策考量、考慮過的選項、決定結果（含理由）、後果（好與壞）、如何確認有照做、各選項優缺點、其他資訊。",
+   "fits": "本專案的取捨很多（不代送、不用其他網站、Face ID、照片存放），而且 S05 的落差課題就是「選項＋評分＋決定」，格式幾乎一樣。可防止之後忘記為什麼這樣決定（PLAN.md 與現況衝突就是例子，S02 缺口 A04）。",
+   "not_fits": "只記錄「決定」，不涵蓋需求、任務、時程，不能單獨當規劃方法。",
+   "verdict": "採用（搭配主方法，記錄每個落差課題的決定）"
+  },
+  {
+   "source_id": "SRC-04",
+   "name": "ADR 範本合集（joelparkerhenderson）",
+   "requires": "說明什麼時候該寫決策紀錄、檔名慣例（動詞開頭的短句）、決策的生命週期（提出、採用、被取代）、用自動檢查守住決策。",
+   "fits": "「被取代的決策不刪除，改標示被哪一份取代」適合處理已暫停的 v0.4 私人網站；「把決策變成自動檢查」適合不可違反原則。",
+   "not_fits": "是合集而不是單一範本，選擇太多；內容與 MADR 重疊。",
+   "verdict": "參考（只取生命週期與自動檢查兩個做法）"
+  },
+  {
+   "source_id": "SRC-05",
+   "name": "Rust RFC 範本",
+   "requires": "九個章節：摘要、動機、白話說明、技術細節、缺點、理由與替代方案、前例、未解問題、未來可能。",
+   "fits": "「白話說明」與「技術細節」分開寫，符合「寫給不懂技術的人看」；「未解問題」適合記錄桃園第二步表單這類還不知道的事。",
+   "not_fits": "為多人公開討論設計，流程（公開徵求意見、最後評論期）對一位使用者加 AI 協作者太重。",
+   "verdict": "參考（只借「白話說明／未解問題」兩個章節）"
+  },
+  {
+   "source_id": "SRC-06",
+   "name": "OpenSpec",
+   "requires": "每個變更一個資料夾：提案（為什麼、改什麼）、需求與情境、設計、任務清單；實作完成後歸檔，並把變更併回「目前規格」。",
+   "fits": "標榜適合「已有程式的專案」和個人專案，比 Spec Kit 輕；「變更完成就歸檔並更新規格」可避免文件與程式脫節。",
+   "not_fits": "同樣要安裝工具才有完整流程；沒有「憲章」與「憲章檢查」關卡，而本專案最重要的正是不可違反原則。",
+   "verdict": "部分採用（借「每個版本一個變更資料夾、完成後歸檔」的做法）"
+  },
+  {
+   "source_id": "SRC-07",
+   "name": "ai-dev-tasks（產品需求文件＋任務清單）",
+   "requires": "先問 3–5 個關鍵問題；產品需求文件 9 章（概述、目標、使用者故事、功能需求、不做的事、設計考量、技術考量、成功指標、未解問題）；再拆成父任務與子任務。",
+   "fits": "最簡單，專為 AI 協作者設計；「不做的事」章節適合寫清楚不代送、不填驗證碼。",
+   "not_fits": "沒有原則關卡、沒有決策紀錄、沒有一致性分析；規定「問完問題才能動手」與本次「不停下來詢問」的指示相反。",
+   "verdict": "不採用（只借「不做的事」章節）"
+  }
+ ],
+ "rule_sets": [
+  {
+   "id": "RS-A",
+   "name": "規劃方法（規格先行＋決策紀錄）",
+   "purpose": "規劃本身要長什麼樣子，才算完整。",
+   "source_ids": [
+    "SRC-01",
+    "SRC-03",
+    "SRC-02",
+    "SRC-06"
+   ],
+   "local_sources": [
+    "docs/planning/FORMAT.md",
+    "docs/planning/steps/S01-requirements.md"
+   ],
+   "rules": [
+    {
+     "id": "RS-A-01",
+     "text": "每個要做的功能都寫成「使用者情境」，標上優先順序 P1、P2 或 P3，而且每個情境可以單獨測試、單獨交付。",
+     "check": "看規劃的每個任務是否對應到一個有優先順序的情境。",
+     "basis": "SRC-01 spec-template「User Scenarios & Testing」"
+    },
+    {
+     "id": "RS-A-02",
+     "text": "每個情境至少有一條「在什麼情況、做什麼、應該看到什麼」的驗收條件。",
+     "check": "抽查情境，確認都有驗收條件。",
+     "basis": "SRC-01 spec-template；SRC-06 需求與情境"
+    },
+    {
+     "id": "RS-A-03",
+     "text": "成功標準要寫成可以量的數字，而且不寫技術細節（例如「現場 90 秒內完成檢舉單」）。",
+     "check": "每個里程碑至少有一個數字型的成功標準。",
+     "basis": "SRC-01「Success Criteria」；S01 Q02、Q03"
+    },
+    {
+     "id": "RS-A-04",
+     "text": "每個里程碑開始前與結束後，都要逐條對照不可違反原則做一次檢查，並留下紀錄。",
+     "check": "規劃裡每個里程碑都有「原則檢查」這一項。",
+     "basis": "SRC-01 plan-template「Constitution Check」；CLAUDE.md"
+    },
+    {
+     "id": "RS-A-05",
+     "text": "每個需要取捨的決定都寫一份決策紀錄：背景、考慮過的選項、決定、後果、如何確認有照做。",
+     "check": "落差課題的每一題都有對應的決策紀錄。",
+     "basis": "SRC-03 adr-template"
+    },
+    {
+     "id": "RS-A-06",
+     "text": "任務清單依情境分階段，寫明先後順序與可以同時進行的任務；最重要的 P1 情境完成後就能單獨發布試用。",
+     "check": "任務清單有順序欄與「最小可用版本」標記。",
+     "basis": "SRC-01 tasks-template"
+    },
+    {
+     "id": "RS-A-07",
+     "text": "規劃要有「不做的事」「假設」「未解問題」「風險」「名詞表」五個清單。",
+     "check": "五個清單都存在且不是空的。",
+     "basis": "SRC-02 第 2、11、12 章；SRC-05「Unresolved questions」；SRC-07「Non-Goals」"
+    },
+    {
+     "id": "RS-A-08",
+     "text": "已經不採用的規劃（例如暫停的私人網站）不刪除，改成標示「已被哪個決定取代」。",
+     "check": "docs/PLAN.md 與現況衝突的段落都有標示。",
+     "basis": "SRC-04 決策生命週期；S02 缺口 A04"
+    }
+   ]
+  },
+  {
+   "id": "RS-B",
+   "name": "台灣法規與檢舉程序",
+   "purpose": "App 的判斷與產出的檢舉單，必須符合法規和警察局的受理條件。",
+   "source_ids": [
+    "SRC-14",
+    "SRC-15",
+    "SRC-17",
+    "SRC-18",
+    "SRC-19",
+    "SRC-10"
+   ],
+   "local_sources": [
+    "docs/RESEARCH.md",
+    "prototype/data/violations.json",
+    "prototype/data/jurisdictions.json"
+   ],
+   "rules": [
+    {
+     "id": "RS-B-01",
+     "text": "App 只把「四輪以上汽車在騎樓以外的人行道或行人穿越道（斑馬線）停車或臨時停車」判定為可以檢舉。",
+     "check": "用機車、騎樓、紅線三種情況測試，App 都要回答「不能線上檢舉」。",
+     "basis": "SRC-14 第 7 條之 1 第 1 項第 14、16 款（2026-12-16 讀取）；S01 Q06"
+    },
+    {
+     "id": "RS-B-02",
+     "text": "App 用「違規當天算第 1 天」計算 7 天期限，並顯示最後送出日；超過期限的案件不能產生檢舉單。",
+     "check": "用 6/29 的照片測試，最後送出日應顯示 7/5。",
+     "basis": "SRC-14 第 7 條之 1 第 2 項；SRC-15 第 23 條第 1 款"
+    },
+    {
+     "id": "RS-B-03",
+     "text": "檢舉單一定包含：姓名、身分證字號、住址、電話、違規地點、日期、時間（到分）、違規事實、車牌號碼。",
+     "check": "產生的檢舉單逐欄對照這 9 項。",
+     "basis": "SRC-15 第 20 條"
+    },
+    {
+     "id": "RS-B-04",
+     "text": "同一車牌在 6 分鐘內、同一路段已有案件時，App 要提醒可能只會舉發一次；同一違規已送出過要提醒是重複檢舉。",
+     "check": "建立兩件相隔 5 分鐘的同車牌案件，應出現提醒。",
+     "basis": "SRC-14 第 7 條之 1 第 3 項；SRC-15 第 23 條第 2 款"
+    },
+    {
+     "id": "RS-B-05",
+     "text": "停車案件至少要有 2 張照片，並提醒拍到車牌、人行道或斑馬線、駕駛座；臨時停車案件要有相隔 3 分鐘以上的兩張照片或影片。",
+     "check": "只放 1 張照片時，App 要顯示證據不足的提醒。",
+     "basis": "docs/RESEARCH.md 1.2、1.3；S01 Q07"
+    },
+    {
+     "id": "RS-B-06",
+     "text": "交給使用者上傳的照片是 JPEG 原始檔、不修改內容、檔名只用英文和數字；縣市規格明文要求時才另外產生有時間壓印的副本。",
+     "check": "匯出照片後檢查副檔名、檔名，並和原檔比對內容。",
+     "basis": "docs/RESEARCH.md 1.3、2.2、2.4；S01 Q24"
+    },
+    {
+     "id": "RS-B-07",
+     "text": "國道、機場、科學園區等不屬於縣市警察局管轄的地點，App 要提示改向正確機關檢舉。",
+     "check": "用桃園大園航站南路測試，應提示屬航空警察局。",
+     "basis": "docs/RESEARCH.md 2.3 管轄例外"
+    },
+    {
+     "id": "RS-B-08",
+     "text": "系統不代送檢舉、不填圖形驗證碼、不自動點 Email 認證連結、不自動按送出。",
+     "check": "搜尋程式碼，自動填表不得碰驗證碼欄位、不得觸發送出按鈕。",
+     "basis": "CLAUDE.md；S01 Q09、Q11"
+    }
+   ]
+  },
+  {
+   "id": "RS-C",
+   "name": "隱私與資安",
+   "purpose": "個人資料與照片不外流；就算手機被別人拿到也不容易讀出來。",
+   "source_ids": [
+    "SRC-08",
+    "SRC-09",
+    "SRC-16",
+    "SRC-21"
+   ],
+   "local_sources": [
+    "CLAUDE.md",
+    "prototype/index.html 的「隱私說明與保護」頁"
+   ],
+   "rules": [
+    {
+     "id": "RS-C-01",
+     "text": "姓名、身分證字號、電話、地址、Email 只存在使用者裝置，不出現在任何對外連線、送給 Claude 的內容、網址或紀錄（log）裡。",
+     "check": "列出程式裡所有對外連線與 sample 呼叫，逐一確認內容不含這五種資料。",
+     "basis": "CLAUDE.md；SRC-08 14.2.1、14.2.3、16.2.5；SRC-09 MASVS-STORAGE-2；S01 Q12"
+    },
+    {
+     "id": "RS-C-02",
+     "text": "設了隱私密碼時，個人資料一定經過 persistProfile()，用 AES-GCM 加密，金鑰由 PBKDF2-SHA256 跑 60 萬次產生；密碼與金鑰不儲存。",
+     "check": "看 localStorage 的 prh.profile.v1 是不是密文；搜尋程式確認次數是 600000。",
+     "basis": "CLAUDE.md；SRC-08 11.3.2、11.4.4；SRC-09 MASVS-CRYPTO"
+    },
+    {
+     "id": "RS-C-03",
+     "text": "每次加密都用新的隨機起始值（IV），不重複使用。",
+     "check": "同一份資料存兩次，兩次的密文要不同。",
+     "basis": "SRC-08 11.3.4"
+    },
+    {
+     "id": "RS-C-04",
+     "text": "離開 App 超過設定時間（預設 30 分鐘）自動上鎖；上鎖後記憶體裡的金鑰與明文個資要清掉。",
+     "check": "把時間設成 1 分鐘，切到別的 App 再回來，應要求輸入密碼。",
+     "basis": "SRC-08 14.3.1；SRC-09 MASVS-AUTH；S01 Q13"
+    },
+    {
+     "id": "RS-C-05",
+     "text": "使用者可以選擇不儲存身分證字號；App 只收送出檢舉必要的資料，不多收。",
+     "check": "打開「不儲存身分證」後，備份檔與儲存空間都找不到身分證字號。",
+     "basis": "SRC-09 MASVS-PRIVACY-1；SRC-16 個資法（蒐集不逾越必要範圍，條號未逐條核對）；S01 Q15"
+    },
+    {
+     "id": "RS-C-06",
+     "text": "照片原檔只存在 App 的 IndexedDB（prh-photos）；只有使用者按「開始判讀」才交給使用者自己帳號的 Claude，只有按「存到檔案」才交給手機。",
+     "check": "沒按這兩個按鈕時，不得有任何含照片的 sample 或 downloads 呼叫。",
+     "basis": "CLAUDE.md；S01 Q16、Q21、Q22"
+    },
+    {
+     "id": "RS-C-07",
+     "text": "刪除案件或照片保存到期時，照片一併刪除；「全部清除」之後四個 localStorage 項目與 IndexedDB 都要是空的。",
+     "check": "刪除案件後檢查 prh-photos 的筆數；按全部清除後檢查儲存空間。",
+     "basis": "CLAUDE.md；SRC-08 14.2.7；S01 Q23"
+    },
+    {
+     "id": "RS-C-08",
+     "text": "新增任何送給 Claude 的內容或對外連線，同一個版本必須更新 App 裡的「隱私說明與保護」頁；外部函式庫要固定版本，換版本要留紀錄。",
+     "check": "比對程式裡的連線清單與隱私頁的清單，兩者要一致；外部函式庫網址含明確版本號。",
+     "basis": "CLAUDE.md；SRC-08 3.6.1、15.2.1；SRC-09 MASVS-PRIVACY"
+    }
+   ]
+  },
+  {
+   "id": "RS-D",
+   "name": "無障礙（WCAG 2.2 AA）",
+   "purpose": "視力不好、用螢幕閱讀器、在戶外強光下單手操作的人也能用。",
+   "source_ids": [
+    "SRC-13"
+   ],
+   "local_sources": [
+    "docs/planning/steps/S01-requirements.md 的 Q30"
+   ],
+   "rules": [
+    {
+     "id": "RS-D-01",
+     "text": "三種外觀的一般文字與背景對比都至少 4.5:1，大字至少 3:1。",
+     "check": "用對比檢查工具量三種外觀的主要文字顏色。",
+     "basis": "SRC-13 成功準則 1.4.3；S02 缺口 A15"
+    },
+    {
+     "id": "RS-D-02",
+     "text": "按鈕邊框、輸入框邊框、圖示與背景對比至少 3:1；狀態不能只靠顏色表示，要同時有文字或圖示。",
+     "check": "量三種外觀的按鈕與狀態標籤；把畫面改成灰階仍看得懂狀態。",
+     "basis": "SRC-13 成功準則 1.4.1、1.4.11"
+    },
+    {
+     "id": "RS-D-03",
+     "text": "可以按的東西至少 44×44 點（WCAG 2.2 AA 的最低要求是 24×24，本專案採較嚴格的 44）。",
+     "check": "量最小的按鈕與圖示按鈕。",
+     "basis": "SRC-13 成功準則 2.5.8；S01 Q30"
+    },
+    {
+     "id": "RS-D-04",
+     "text": "每個按鈕、輸入框、圖示都有螢幕閱讀器讀得出來的名稱。",
+     "check": "打開 iPhone 的「旁白」把主要流程走一遍。",
+     "basis": "SRC-13 成功準則 1.3.1、4.1.2"
+    },
+    {
+     "id": "RS-D-05",
+     "text": "文字放大到 200% 時，內容不被切掉、不需要左右捲動。",
+     "check": "把 iPhone 文字大小調到最大後檢查每一頁。",
+     "basis": "SRC-13 成功準則 1.4.4、1.4.10"
+    },
+    {
+     "id": "RS-D-06",
+     "text": "錯誤訊息用文字說明哪一欄錯、怎麼改；每個輸入框都有看得見的標籤。",
+     "check": "故意輸入錯的身分證字號，看訊息是否指出欄位與改法。",
+     "basis": "SRC-13 成功準則 3.3.1、3.3.2、3.3.3"
+    },
+    {
+     "id": "RS-D-07",
+     "text": "解鎖不能只靠記憶：隱私密碼欄位要允許貼上與密碼管理工具自動填入；自動上鎖時間要能調整。",
+     "check": "在密碼欄測試貼上與 iPhone 密碼自動填入；確認設定頁可改上鎖時間。",
+     "basis": "SRC-13 成功準則 3.3.8、2.2.1；S01 Q13"
+    },
+    {
+     "id": "RS-D-08",
+     "text": "同一個流程裡填過的資料不要求再填一次（自動帶入或可選取）。",
+     "check": "走完一件檢舉，記錄有沒有重複輸入同一項資料。",
+     "basis": "SRC-13 成功準則 3.3.7；S01 Q01"
+    }
+   ]
+  },
+  {
+   "id": "RS-E",
+   "name": "平台限制與使用者偏好",
+   "purpose": "只能在 Claude 裡、用 iPhone、不靠其他網站服務把事情做完。",
+   "source_ids": [
+    "SRC-20",
+    "SRC-21"
+   ],
+   "local_sources": [
+    "CLAUDE.md",
+    "docs/planning/steps/S01-requirements.md",
+    "docs/planning/steps/S02-audit.md",
+    "docs/RESEARCH.md 4.1"
+   ],
+   "rules": [
+    {
+     "id": "RS-E-01",
+     "text": "所有功能都要能在 iPhone 的 Claude App 裡、以私人 Artifact 的方式使用；不要求使用者註冊或登入任何其他網站服務。",
+     "check": "規劃的每個任務都不需要新帳號（Cloudflare、Email 驗證登入等）。",
+     "basis": "S01 Q17、Q18；CLAUDE.md"
+    },
+    {
+     "id": "RS-E-02",
+     "text": "發布時使用同一個檔案路徑，網址不變，一併帶上 data 資料檔與 autofill.js，權限只有 sample（含圖片）與 downloads。",
+     "check": "發布紀錄的網址與權限清單和 CLAUDE.md 一致。",
+     "basis": "CLAUDE.md"
+    },
+    {
+     "id": "RS-E-03",
+     "text": "費用是 0 元：不架設付費服務，判讀只用每位使用者自己的 Claude 帳號。",
+     "check": "規劃裡沒有任何需要付費或申請金鑰的項目。",
+     "basis": "S01 Q26、Q27、Q34、Q44"
+    },
+    {
+     "id": "RS-E-04",
+     "text": "App 內拍的照片沒有定位，所以地點一定要有不靠照片定位的取得方式：拍門牌由 Claude 讀、相簿選照片時打開「位置」、貼上「違停定位」捷徑的文字（由 parsePasted() 解析）。",
+     "check": "三種方式各測一次，都能填出地點。",
+     "basis": "S01 Q25；CLAUDE.md；docs/RESEARCH.md 4.1"
+    },
+    {
+     "id": "RS-E-05",
+     "text": "Face ID／指紋只能用 WebAuthn PRF 產生解鎖金鑰，不能只當開關；平台不支援時不提供，隱私密碼永遠保留。",
+     "check": "程式裡沒有「只比對成功就解鎖」的寫法；關掉生物辨識後仍可用密碼解鎖。",
+     "basis": "CLAUDE.md；SRC-21；S01 Q14"
+    },
+    {
+     "id": "RS-E-06",
+     "text": "App 內的資料可能被系統清掉，所以要提供備份與還原，並依 S01 的決定提醒每月備份一次。",
+     "check": "超過 30 天沒備份時 App 顯示提醒；備份檔可以完整還原。",
+     "basis": "SRC-20；S01 Q38；S02 缺口 A11"
+    },
+    {
+     "id": "RS-E-07",
+     "text": "App 在 Claude App 裡用，官方檢舉網站在 Safari 開；自動填表只在使用者自己的瀏覽器裡填欄位，不經過任何伺服器。",
+     "check": "自動填表的程式沒有任何對外連線。",
+     "basis": "S01 Q10、Q20；CLAUDE.md"
+    },
+    {
+     "id": "RS-E-08",
+     "text": "不使用 AGPL 授權的套件；讀照片資訊用 ExifReader，不用 exifr。",
+     "check": "檢查 package.json 與網頁引用的函式庫清單。",
+     "basis": "CLAUDE.md；docs/RESEARCH.md 4.1、4.3"
+    }
+   ]
+  },
+  {
+   "id": "RS-F",
+   "name": "工程品質（測試、版本、可驗證）",
+   "purpose": "每次修改都能證明沒有弄壞東西，而且使用者自己可以重做一次驗證。",
+   "source_ids": [
+    "SRC-01",
+    "SRC-11",
+    "SRC-12",
+    "SRC-04"
+   ],
+   "local_sources": [
+    "package.json",
+    "prototype/tests/autofill.test.js",
+    "docs/planning/steps/S02-audit.md"
+   ],
+   "rules": [
+    {
+     "id": "RS-F-01",
+     "text": "修改 prototype/autofill.js 之後一定要執行 npm test，全部通過才能發布。",
+     "check": "發布紀錄附上測試結果。",
+     "basis": "CLAUDE.md"
+    },
+    {
+     "id": "RS-F-02",
+     "text": "App 完整流程的自動測試要放進 repo，至少涵蓋：可檢舉判斷、7 天期限、加密存取、照片刪除、位置文字解析、檢舉單欄位。",
+     "check": "repo 裡有這些測試，npm test 會跑到它們。",
+     "basis": "S02 缺口 A01"
+    },
+    {
+     "id": "RS-F-03",
+     "text": "不可違反原則要有自動檢查（例如送給 Claude 的內容不含個資欄位名稱、自動填表不碰驗證碼與送出按鈕）。",
+     "check": "故意在測試分支違反一條原則，檢查要失敗。",
+     "basis": "SRC-04「把決策變成自動檢查」；CLAUDE.md"
+    },
+    {
+     "id": "RS-F-04",
+     "text": "每次發布都有版本號（主版號.次版號.修訂號）和寫給使用者看的變更說明；App 畫面、README、發布紀錄三處的版本號一致。",
+     "check": "比對三處版本號。",
+     "basis": "SRC-12；SRC-11；S01 Q39；S02 缺口 A12"
+    },
+    {
+     "id": "RS-F-05",
+     "text": "新增或修改畫面時，路標、夜巡、小綠人三種外觀都要檢查並留下紀錄。",
+     "check": "發布紀錄有三種外觀的檢查結果或截圖。",
+     "basis": "CLAUDE.md；S01 Q28"
+    },
+    {
+     "id": "RS-F-06",
+     "text": "每個任務都寫「完成的定義」與「使用者怎麼自己驗證」（看哪個檔案、跑什麼指令、比對什麼）。",
+     "check": "抽查任務，兩個欄位都要有內容。",
+     "basis": "S01 Q43；docs/planning/FORMAT.md 第 3 節"
+    },
+    {
+     "id": "RS-F-07",
+     "text": "自動測試通過之後，還要在 iPhone 實機用真實情境驗收才算完成；沒有實機測過的功能要標示「未實機確認」。",
+     "check": "功能清單的每一項都有「實機確認日期」或「未實機確認」。",
+     "basis": "S01 Q35；S02 缺口 A02、A07"
+    },
+    {
+     "id": "RS-F-08",
+     "text": "測試資料只用假資料（例如王小明、A123456789），repo 與對話中不放真實個資。",
+     "check": "搜尋 repo，不得出現真實姓名、身分證字號、電話。",
+     "basis": "CLAUDE.md"
+    }
+   ]
+  },
+  {
+   "id": "RS-G",
+   "name": "資料治理（法規與縣市規格）",
+   "purpose": "法規和各縣市表單會變，資料要查得到來源、知道多久沒更新。",
+   "source_ids": [
+    "SRC-10",
+    "SRC-14",
+    "SRC-17",
+    "SRC-03"
+   ],
+   "local_sources": [
+    "prototype/data/violations.json",
+    "prototype/data/jurisdictions.json",
+    "prototype/data/autofill.json",
+    "docs/RESEARCH.md"
+   ],
+   "rules": [
+    {
+     "id": "RS-G-01",
+     "text": "法規、縣市規格、文字範本一律寫在資料檔，不寫死在程式裡。",
+     "check": "程式裡搜尋不到條號、縣市網址或範本句子。",
+     "basis": "CLAUDE.md"
+    },
+    {
+     "id": "RS-G-02",
+     "text": "資料檔的每一筆都有來源網址與查證日期。",
+     "check": "用程式檢查每一筆都有這兩個欄位。",
+     "basis": "CLAUDE.md；S01 Q08"
+    },
+    {
+     "id": "RS-G-03",
+     "text": "查證日期超過 90 天的資料，App 要顯示「這份資料可能過期」；每季重新查證一次。",
+     "check": "把一筆資料的日期改成 100 天前，App 應顯示提醒。",
+     "basis": "S01 Q08；S02 缺口 A05"
+    },
+    {
+     "id": "RS-G-04",
+     "text": "每筆資料標示確認程度：官方網站親自確認、第三方來源、推論；不是親自確認的，App 要提醒使用者以官方網站為準。",
+     "check": "資料檔有「確認程度」欄位，且只用這三種值。",
+     "basis": "docs/RESEARCH.md 的 ✅ ⚠️ ❓ 標記；S02 缺口 A02、A06"
+    },
+    {
+     "id": "RS-G-05",
+     "text": "還不知道欄位的縣市（包含桃園第二步表單）不能假裝支援：只顯示官方網址與通用清單，不提供自動填表。",
+     "check": "選一個只有網址的縣市，App 不應出現自動填表按鈕。",
+     "basis": "S02 缺口 A03、A06；AGENT-BRIEF 共同規則 7"
+    },
+    {
+     "id": "RS-G-06",
+     "text": "取自其他開源專案的資料要註明出處與授權。",
+     "check": "資料檔或 README 有出處與授權說明。",
+     "basis": "SRC-10（MIT 授權）；docs/RESEARCH.md 2.4"
+    },
+    {
+     "id": "RS-G-07",
+     "text": "使用者回報「官方表單和 App 不一樣」時，要有固定的紀錄方式，並在下一個版本更新資料檔與查證日期。",
+     "check": "規劃裡有回報流程與負責的人。",
+     "basis": "S01 Q08、Q36"
+    }
+   ]
+  },
+  {
+   "id": "RS-H",
+   "name": "溝通與流程（給使用者看得懂、不用使用者盯著）",
+   "purpose": "文件和畫面讓不懂技術的人看得懂；流程照格式走、數字可以重算。",
+   "source_ids": [
+    "SRC-05",
+    "SRC-02"
+   ],
+   "local_sources": [
+    "CLAUDE.md",
+    "docs/planning/AGENT-BRIEF.md",
+    "docs/planning/FORMAT.md"
+   ],
+   "rules": [
+    {
+     "id": "RS-H-01",
+     "text": "所有文件、畫面文字、回報都用繁體中文（台灣用語），一步一步寫；必要的術語第一次出現時附白話解釋。",
+     "check": "抽查文件，術語第一次出現處有解釋。",
+     "basis": "CLAUDE.md；S01 Q29、Q40；SRC-05「Guide-level explanation」"
+    },
+    {
+     "id": "RS-H-02",
+     "text": "需要選擇時採用建議值並寫下理由，不停下來問使用者；每個採用的建議值都列出題號，方便使用者之後更改。",
+     "check": "規劃裡每個建議值都有理由與題號。",
+     "basis": "S01 Q42"
+    },
+    {
+     "id": "RS-H-03",
+     "text": "每個步驟分開交付，檔案完全照 FORMAT.md 的格式，並通過 verify-planning.mjs。",
+     "check": "執行驗證程式，全部通過。",
+     "basis": "S01 Q43；docs/planning/FORMAT.md"
+    },
+    {
+     "id": "RS-H-04",
+     "text": "分數、權重、總分都用 FORMAT.md 第 5 節的公式計算，任何人拿到資料檔都能重算出同樣的數字。",
+     "check": "驗證程式重算的結果與檔案一致。",
+     "basis": "docs/planning/FORMAT.md 第 5 節；AGENT-BRIEF 共同規則 4"
+    },
+    {
+     "id": "RS-H-05",
+     "text": "不確定的事要寫「不確定」和原因，不編造；引用外部來源附網址，GitHub 來源附 40 碼 commit。",
+     "check": "抽查引用，都有網址或 commit。",
+     "basis": "AGENT-BRIEF 共同規則 6、7"
+    },
+    {
+     "id": "RS-H-06",
+     "text": "上傳到 GitHub 的檔案不寫模型名稱，只寫角色代號。",
+     "check": "驗證程式的禁用字檢查通過。",
+     "basis": "docs/planning/FORMAT.md 第 2 節"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "sources": 21,
+  "github_sources": 12,
+  "methods_evaluated": 7,
+  "rule_sets": 8,
+  "rules": 61
+ }
+}
