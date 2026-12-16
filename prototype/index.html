@@ -239,6 +239,8 @@ main { padding-block: 18px calc(40px + env(safe-area-inset-bottom, 0px)); displa
 .actionbar .btn { flex: 1 1 0; min-height: 54px; white-space: nowrap; padding-inline: 14px; }
 .actionbar .btn.side { flex: 0 0 auto; }
 .actionbar .btn.primary { flex-grow: 2; }
+.actionbar .btn.two { flex-direction: column; gap: 0; line-height: 1.15; padding-inline: 12px; }
+.actionbar .btn.two small { font-size: 12px; font-weight: 600; opacity: .85; }
 .ticket { background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; display: grid; }
 .ticket .head { background: var(--accent); color: var(--accent-ink); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ticket .head b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 17px; letter-spacing: 0.1em; }
@@ -1175,6 +1177,8 @@ function step2(v) {
   const open = c.photos.find(p => p.id === S.ui.photo);
   if (open) v.append(photoPanel(open));
   v.append(timerCard());
+  const cands = canAi() && !S.isSample ? aiCandidates(c) : [];
+  if (cands.length) v.append(aiSendCard(c, cands));
 
   const first = c.photos.find(p => p.takenAt), gd = g ? null : gpsDiagnosis(c.photos);
   const it = (ic, text, kind) => el('div', { class: 'it' }, el('span', { style: `color:var(--${kind || 'muted'})` }, icon(ic, 18)), el('span', { text }));
@@ -1183,7 +1187,7 @@ function step2(v) {
     first ? it('clock', `違規時間：${fmtDate(first.takenAt.slice(0, 10))} ${first.takenAt.slice(11, 16)}${first.timeSource === 'file' ? '（檔案時間，請核對）' : ''}`, 'ok') : null,
     c.photos.some(p => p.source === 'library' && p.stored) ? it('image', '從相簿選的照片已經存進 App。送出、也存到雲端之後，可以到「照片」App 刪掉原本那幾張。') : null,
     c.photos.length ? it('folder', S.photoDb ? '照片存在 App 裡，不會出現在手機相簿。送出時可以一鍵存到「檔案」或雲端。' : '這個畫面不能儲存照片原檔，關掉 App 後要重新加入。', S.photoDb ? 'ok' : 'warn') : null,
-    S.sample && S.sampleImgMax ? it('spark', '下一步會請 Claude 看照片，讀車牌和路名牌。') : null));
+    null));
   if (!g) v.append(el('details', { open: !!S.settings.locPasteOk }, el('summary', {}, '用「違停定位」捷徑貼上現場位置'), el('div', {},
     el('p', { class: 'hint', style: 'margin:0', text: '在現場按一下捷徑，再回來貼上，縣市、區、路名和門牌就會自動填好。' }),
     pasteLocBox('paste-loc2'),
@@ -1194,7 +1198,30 @@ function step2(v) {
   v.append(actionbar(
     el('button', { class: 'btn side', type: 'button', onclick: openLibrary, 'aria-label': '從相簿選照片' }, icon('image', 20), '相簿'),
     el('button', { class: 'btn primary', type: 'button', id: 'cam-main', onclick: () => openCamera(next) }, icon('camera', 20), camLabel),
-    el('button', { class: 'btn dark side', type: 'button', onclick: goStep3 }, c.photos.length ? '下一步' : '跳過', icon('arrow', 18))));
+    goButton(c)));
+}
+/* 拍照步驟右下角：可以請 Claude 判讀時寫「開始判讀（N 張）」（兩行，窄螢幕也放得下），否則「下一步」 */
+function goButton(c) {
+  const n = canAi() && !S.isSample ? usablePhotos(c).length : 0;
+  if (n) return el('button', { class: 'btn dark side two', type: 'button', id: 'go-step3', onclick: goStep3 }, el('span', { text: '開始判讀' }), el('small', { text: `（${n} 張）` }));
+  return el('button', { class: 'btn dark side', type: 'button', id: 'go-step3', onclick: goStep3 }, c.photos.length ? '下一步' : '跳過', icon('arrow', 18));
+}
+/* 按「開始判讀」前，先列出會送給 Claude 的照片與用途，每張都可以取消 */
+function aiSendCard(c, cands) {
+  const skip = new Set(c.aiSkip || []);
+  const count = el('b', { id: 'ai-send-count', text: `送出 ${cands.length - cands.filter(p => skip.has(p.id)).length} 張` });
+  return el('div', { class: 'card', id: 'ai-send' }, el('h3', {}, el('span', { style: 'color:var(--accent-text)' }, icon('spark', 20)), '按「開始判讀」會送給 Claude 的照片'),
+    el('p', { class: 'hint', text: '用你自己帳號的 Claude 讀車牌、地點，並判斷能不能檢舉。個人資料不會送出。不想送的照片取消勾選就好。' }),
+    el('div', { class: 'stack' }, cands.map(p => {
+      const box = el('input', { type: 'checkbox', id: 'ai-' + p.id, checked: !skip.has(p.id) });
+      box.addEventListener('change', () => {
+        const set = new Set(c.aiSkip || []); if (box.checked) set.delete(p.id); else set.add(p.id);
+        c.aiSkip = [...set]; save(); render();
+      });
+      return el('label', { class: 'check', for: 'ai-' + p.id }, box, p.thumb ? el('img', { src: p.thumb, alt: '', style: 'width:44px;height:44px;object-fit:cover;border-radius:8px' }) : null,
+        el('span', {}, ROLES[p.role], el('br'), el('small', { text: AI_PURPOSE[p.role] || '' })));
+    })),
+    el('p', { class: 'hint' }, count, c.photos.filter(p => S.files[p.id]).length > cands.length ? `（最多 4 張；其他照片不送）` : ''));
 }
 /* 沒有定位、也還沒填縣市時，先沿用上一件的縣市和區（畫面會提醒核對） */
 function defaultArea(c = S.cur) {
@@ -1326,7 +1353,7 @@ async function applyPhotoFacts() {
 
 /* ---- 第 3 步：確認檢舉單 ---- */
 function aiPrompt(n) {
-  return `你在協助台灣民眾檢舉「汽車違規停在人行道或行人穿越道（斑馬線）」。以下有 ${n} 張照片，依拍攝時間排序（照片1最早）。
+  return `你在協助台灣民眾檢舉「汽車違規停在人行道或行人穿越道（斑馬線）」。以下有 ${n} 張照片，依用途排序（全景、車牌、駕駛座、門牌；用途是拍照時的猜測，可能不準，請以照片內容為準）。
 
 請仔細看所有照片並判讀。看不清楚就填 "unknown"、空字串或 false，不要猜。
 
@@ -1360,12 +1387,14 @@ const canAi = () => !!S.sample && S.sampleImgMax > 0;
 const photoFirst = (c = S.cur) => canAi() && !S.isSample && S.settings.photoFirst !== false && c.status === 'draft';
 const AI_ANSWER = { vehicle: { car: 'car', motorcycle: 'motorcycle' }, place: { sidewalk: 'sidewalk', crosswalk: 'crosswalk', arcade: 'arcade', roadside: 'roadside' }, driver: { no: 'absent', yes: 'present', unknown: 'unknown' } };
 const AI_PRIORITY = { overview: 0, plate: 1, driver_seat: 2, landmark: 3, interval: 4, other: 5 };
-/* 送給 Claude 的照片最多 4 張：超過時優先挑全景、車牌、駕駛座、門牌，再依拍攝順序排回去 */
-function usablePhotos(c = S.cur) {
+/* 送給 Claude 的照片：依全景、車牌、駕駛座、門牌的順序列出，最多 4 張（aiCandidates）；
+ * 使用者在拍照步驟可以取消任一張（c.aiSkip），真正送出的是 usablePhotos()。按「開始判讀」才送。 */
+const AI_PURPOSE = { overview: '判斷停在人行道或斑馬線', plate: '讀車牌', driver_seat: '看駕駛座有沒有人', landmark: '讀門牌或路名牌', interval: '確認車子一直停著', other: '補充現場' };
+function aiCandidates(c = S.cur) {
   const ps = c.photos.filter(p => S.files[p.id]), max = Math.min(S.sampleImgMax || 4, 4);
-  if (ps.length <= max) return ps;
-  return ps.slice().sort((a, b) => AI_PRIORITY[a.role] - AI_PRIORITY[b.role]).slice(0, max).sort((a, b) => c.photos.indexOf(a) - c.photos.indexOf(b));
+  return ps.slice().sort((a, b) => (AI_PRIORITY[a.role] - AI_PRIORITY[b.role]) || (c.photos.indexOf(a) - c.photos.indexOf(b))).slice(0, max);
 }
+function usablePhotos(c = S.cur) { const skip = new Set(c.aiSkip || []); return aiCandidates(c).filter(p => !skip.has(p.id)); }
 const aiSig = ps => ps.map(p => p.id).join(',');
 function needsAi(c = S.cur) { const ps = usablePhotos(c); return canAi() && !S.aiCtl && !S.isSample && ps.length > 0 && aiSig(ps) !== c.aiSig; }
 async function runAi() {
@@ -1426,7 +1455,7 @@ function paintAi() {
       el('button', { class: 'btn small', type: 'button', onclick: () => S.aiCtl && S.aiCtl.abort() }, '停止'))));
     return;
   }
-  const retry = canAi() && usable ? el('button', { class: 'btn small', type: 'button', onclick: runAi }, icon('refresh', 16), r ? '重新判讀' : '請 Claude 看照片') : null;
+  const retry = canAi() && usable ? el('button', { class: 'btn small', type: 'button', onclick: runAi }, icon('refresh', 16), `${r ? '重新判讀' : '開始判讀'}（${usable} 張）`) : null;
   if (S.aiErr && S.aiMsg) box.append(note('warn', S.aiMsg, retry));
   if (r) {
     const bits = [];
@@ -1949,7 +1978,7 @@ function mePrivacy(v) {
       el('thead', {}, el('tr', {}, ['資料', '存在哪裡', '會不會傳出去'].map(h => el('th', { text: h })))),
       el('tbody', {}, [
         ['個人資料（姓名、身分證、電話、Email、地址）', '只在這支手機，可加密。身分證字號一定要設隱私密碼才會存（加密）；沒設時每件問一次，只放在記憶體', '不會傳給 Claude，也不會上傳任何伺服器。只有你按「複製」時放進剪貼簿，再由你自己貼到官方網站；書籤填好後會把剪貼簿換成空白'],
-        ['照片', '這個 App 自己的空間（不在手機相簿），依設定自動刪除', '你按「存到檔案」時，才由你選擇存到哪裡（例如 iCloud 雲碟、Google 雲端硬碟）。請 Claude 判讀時，才會傳給你自己帳號的 Claude；傳送前平台會先移除照片裡的位置資料'],
+        ['照片', '這個 App 自己的空間（不在手機相簿），依設定自動刪除', '你按「存到檔案」時，才由你選擇存到哪裡（例如 iCloud 雲碟、Google 雲端硬碟）。按「開始判讀」時，才把你勾選的照片（最多 4 張，送出前會列出張數與用途，可以取消）傳給你自己帳號的 Claude；傳送前平台會先移除照片裡的位置資料'],
         ['案件紀錄（車牌、地點、時間）', '只在這支手機', '不會上傳。寫陳情信時，只送地點和日期給 Claude，不送車牌'],
         ['現場位置（用捷徑或貼上的）', '只在這支手機，存在案件裡', '不會上傳。捷徑查地址時，是 iPhone 透過 Apple 地圖服務查詢，跟平常使用地圖一樣'],
         ['法規小幫手的問題', '不保存', '會送給你自己帳號的 Claude，請不要在問題裡寫個人資料']

@@ -30,7 +30,7 @@ async function run(aiReply) {
     const { a, tap, taps } = await run(AI_OK);
     tap('拍車牌', '#cam-main'); await a.pick('#cam-input', [a.file('stripped.jpg', 'image.jpg')]);
     tap('拍駕駛座', '#cam-main'); await a.pick('#cam-input', [a.file('stripped.jpg', 'image.jpg')]);
-    tap('下一步', '.actionbar button.dark');
+    tap('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     eq(a.S().cur.answers, { vehicle: 'car', place: 'crosswalk', driver: 'absent' }, 'Claude 回答的 3 個問題');
     assert(a.text().includes('「能不能檢舉」由 Claude 從照片判斷'), '要告訴使用者是 Claude 判斷的，可以改');
@@ -43,9 +43,39 @@ async function run(aiReply) {
     eq(a.errors, []);
   });
 
+  await test('開始判讀前列出要送的照片（依全景、車牌、駕駛座排序），取消 1 張後送出張數＝勾選張數', async () => {
+    let sent = null;
+    const { a, tap } = await run(AI_OK);
+    a.S().sample.json = async (prompt, opt) => { sent = opt.images.length; return AI_OK; };
+    tap('拍車牌', '#cam-main'); await a.pick('#cam-input', [a.file('stripped.jpg', 'image.jpg')]);
+    tap('拍駕駛座', '#cam-main'); await a.pick('#cam-input', [a.file('stripped.jpg', 'image.jpg')]);
+    const rows = a.$$('#ai-send label').map(l => l.textContent);
+    eq(rows.map(t => t.slice(0, 3)), ['全景判', '車牌讀', '駕駛座'], '順序與用途');
+    eq(a.$('#ai-send-count').textContent, '送出 3 張');
+    eq(a.$('#go-step3').textContent, '開始判讀（3 張）');
+    const box = a.$$('#ai-send input[type=checkbox]')[2]; box.checked = false; box.dispatchEvent(new a.w.Event('change'));
+    eq(a.$('#ai-send-count').textContent, '送出 2 張');
+    eq(a.$('#go-step3').textContent, '開始判讀（2 張）');
+    tap('開始判讀', '.actionbar button.dark');
+    await a.until(() => sent !== null && !a.S().aiCtl);
+    eq(sent, 2, '真的只送 2 張');
+  });
+
+  await test('全部取消勾選：不送任何照片給 Claude，按鈕變回「下一步」，改成自己回答', async () => {
+    let called = false;
+    const { a } = await run(AI_OK);
+    a.S().sample.json = async () => { called = true; return AI_OK; };
+    for (const b of a.$$('#ai-send input[type=checkbox]')) { b.checked = false; b.dispatchEvent(new a.w.Event('change')); }
+    eq(a.$('#go-step3').textContent, '下一步');
+    a.click('下一步', '.actionbar button.dark');
+    await a.sleep(50);
+    eq(called, false, '不該送出');
+    assert(a.text().includes('請點一下'), '改成自己回答');
+  });
+
   await test('Claude 看出是機車：直接顯示「不能由民眾檢舉」，不能按送出', async () => {
     const { a, tap } = await run({ ...AI_OK, vehicle_class: 'motorcycle' });
-    tap('下一步', '.actionbar button.dark');
+    tap('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     assert(a.text().includes('這種情況不能由民眾檢舉'));
     assert(!a.$$('.actionbar button').some(b => b.textContent.includes('下一步：送出') && !b.disabled), '送出要不能按');
@@ -53,7 +83,7 @@ async function run(aiReply) {
 
   await test('Claude 看不出停在哪裡：只問「停在哪裡？」這一題，點一下就能繼續', async () => {
     const { a, tap } = await run({ ...AI_OK, location_type: 'unknown' });
-    tap('下一步', '.actionbar button.dark');
+    tap('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     assert(a.text().includes('Claude 看不出來，請點一下：停在哪裡？'), a.text().slice(0, 300));
     eq(a.$$('.tile').length, 4, '只有位置這一題的選項');
@@ -65,7 +95,7 @@ async function run(aiReply) {
   await test('使用者自己回答過的，Claude 不會蓋掉', async () => {
     const { a, tap } = await run(AI_OK);
     a.S().cur.answers.driver = 'present';
-    tap('下一步', '.actionbar button.dark');
+    tap('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     eq(a.S().cur.answers.driver, 'present');
     eq(a.S().cur.aiAnswered.driver, undefined);
