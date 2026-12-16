@@ -12,7 +12,10 @@
   /* 檔名只用英文、數字與連字號：車牌_日期_時間_第幾張.副檔名；沒有車牌用 PRH，沒有拍攝時間用 today */
   function photoFilenameFor(plate, takenAt, index, ext, today) {
     const stamp = (takenAt || '').slice(0, 16).replace(/[-:]/g, '').replace('T', '_') || today.replace(/-/g, '');
-    return `${plateKey(plate) ? plate : 'PRH'}_${stamp}_${index + 1}.${ext}`;
+    // 只留英文、數字和連字號：中文、空格、特殊符號一律拿掉；拿掉後沒有東西就用 PRH
+    const safe = String(plate || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, '');
+    const e = String(ext || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    return `${plateKey(safe) ? safe : 'PRH'}_${stamp.replace(/[^0-9_]/g, '')}_${index + 1}.${e}`;
   }
 
   /* 最簡單的 ZIP（不壓縮，照片本來就壓縮過）。entries = [{ name, blob }] */

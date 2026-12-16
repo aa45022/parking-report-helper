@@ -1,5 +1,8 @@
 /* 照片刪除（prototype/lib/photos.js）：依「照片存放」設定判斷要不要刪，以及匯出檔名與 ZIP */
-const { test, finish, assert, eq, loadLib } = require('./helpers/harness');
+const fs = require('fs');
+const path = require('path');
+const nodeCrypto = require('crypto');
+const { test, finish, assert, eq, loadLib, bootApp, PROTO } = require('./helpers/harness');
 const { photosExpiredAt, photoFilenameFor, crc32, makeZip } = loadLib('dates.js', 'report.js', 'photos.js');
 const DAY = 864e5;
 const NOW = Date.parse('2026-12-16T12:00:00Z');
@@ -35,5 +38,41 @@ const caseOf = (createdDaysAgo, result = '') => ({ createdAt: new Date(NOW - cre
     const text = new TextDecoder().decode(buf);
     assert(text.includes('a.jpg') && text.includes('b.jpg'), '檔名');
   });
+
+  /* ---------- T21 照片匯出：英數檔名、原始位元組 ---------- */
+  const ASCII = /^[A-Za-z0-9_-]+\.(jpg|png)$/;
+  await test('檔名只有英數：車牌裡有中文', () => {
+    const n = photoFilenameFor('臺北ABC-1234', '2026-10-17T14:32:05', 0, 'jpg', '2026-12-16');
+    eq(n, 'ABC-1234_20261017_1432_1.jpg'); assert(ASCII.test(n));
+  });
+  await test('檔名只有英數：車牌裡有空格', () => {
+    const n = photoFilenameFor('abc 1234', '2026-10-17T14:32:05', 1, 'JPG', '2026-12-16');
+    eq(n, 'ABC1234_20261017_1432_2.jpg'); assert(ASCII.test(n));
+  });
+  await test('檔名只有英數：特殊符號，以及全部被拿掉時改用 PRH', () => {
+    eq(photoFilenameFor('#ABC-1234!/', '2026-10-17T14:32:05', 0, 'jpg', '2026-12-16'), 'ABC-1234_20261017_1432_1.jpg');
+    eq(photoFilenameFor('車牌？', '', 0, 'p/ng', '2026-12-16'), 'PRH_20261216_1.png');
+  });
+  await test('App 匯出：中文、空格、特殊符號檔名的照片，存出來的檔名只剩英數，內容和原檔完全相同（雜湊值一樣）', async () => {
+    const a = bootApp();
+    await a.until(() => /我看到違停/.test(a.text()));
+    const orig = fs.readFileSync(path.join(PROTO, 'tests', 'fixtures', 'gps.jpg'));
+    a.click('我看到違停', '.cta-btn');
+    await a.pick('#cam-input', [a.file('gps.jpg', '違停 照片(1)!.jpg')]);
+    a.click('汽車', '.tile'); a.click('斑馬線', '.tile'); a.click('沒人', '.tile');
+    a.S().cur.form.plate = 'ABC-1234';
+    a.click('下一步：拍照'); a.click('下一步', '.actionbar button.dark'); a.click('下一步：送出');
+    a.S().downloads = { saved: [], save: async ({ filename, data }) => { a.S().downloads.saved.push({ filename, data }); return { status: 'saved' }; } };
+    a.$$('.bigstep .extras button')[0].click();
+    await a.until(() => a.S().downloads.saved.length === 1);
+    const { filename, data } = a.S().downloads.saved[0];
+    assert(ASCII.test(filename), filename);
+    eq(filename, 'ABC-1234_20261017_1432_1.jpg');
+    const got = Buffer.from(await data.arrayBuffer());
+    const h = b => nodeCrypto.createHash('sha256').update(b).digest('hex');
+    eq(h(got), h(orig), '雜湊值');
+    eq(a.errors, []);
+  });
   finish();
+  process.exit(process.exitCode || 0);
 })();
