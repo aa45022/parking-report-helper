@@ -1,0 +1,3455 @@
+{
+ "N": 17,
+ "scope": "all",
+ "total": 562,
+ "failed": 0,
+ "format_issues_S01_S15": 0,
+ "by_step": {
+  "N": {
+   "pass": 10,
+   "fail": 0
+  },
+  "S01": {
+   "pass": 20,
+   "fail": 0
+  },
+  "S02": {
+   "pass": 20,
+   "fail": 0
+  },
+  "S03": {
+   "pass": 19,
+   "fail": 0
+  },
+  "S04": {
+   "pass": 54,
+   "fail": 0
+  },
+  "S05": {
+   "pass": 28,
+   "fail": 0
+  },
+  "S06": {
+   "pass": 17,
+   "fail": 0
+  },
+  "S07": {
+   "pass": 53,
+   "fail": 0
+  },
+  "S08": {
+   "pass": 36,
+   "fail": 0
+  },
+  "S09": {
+   "pass": 36,
+   "fail": 0
+  },
+  "S10": {
+   "pass": 36,
+   "fail": 0
+  },
+  "S11": {
+   "pass": 36,
+   "fail": 0
+  },
+  "S12": {
+   "pass": 36,
+   "fail": 0
+  },
+  "S13": {
+   "pass": 56,
+   "fail": 0
+  },
+  "S14": {
+   "pass": 18,
+   "fail": 0
+  },
+  "S15": {
+   "pass": 54,
+   "fail": 0
+  },
+  "S16": {
+   "pass": 19,
+   "fail": 0
+  },
+  "S17": {
+   "pass": 14,
+   "fail": 0
+  }
+ },
+ "results": [
+  {
+   "step": "N",
+   "check": "N = 迴圈前 + 迴圈 + 迴圈後",
+   "ok": true,
+   "detail": "7 + 5 + 5 = 17，manifest 寫 17"
+  },
+  {
+   "step": "N",
+   "check": "步驟清單數量 = N",
+   "ok": true,
+   "detail": "清單 17 個，N = 17"
+  },
+  {
+   "step": "N",
+   "check": "步驟編號格式與連號",
+   "ok": true,
+   "detail": "S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17"
+  },
+  {
+   "step": "N",
+   "check": "迴圈次數 = 5",
+   "ok": true,
+   "detail": "loop = 5"
+  },
+  {
+   "step": "N",
+   "check": "實作人數 = 讀規則 + 判斷 + 執行 + 最終",
+   "ok": true,
+   "detail": "IMP = 3 + 1 + 5 + 1 = 10"
+  },
+  {
+   "step": "N",
+   "check": "角色 ORCH 人數 = 1",
+   "ok": true,
+   "detail": "步驟清單裡的 ORCH：ORCH"
+  },
+  {
+   "step": "N",
+   "check": "角色 ADV 人數 = 1",
+   "ok": true,
+   "detail": "步驟清單裡的 ADV：ADV"
+  },
+  {
+   "step": "N",
+   "check": "角色 IMP 人數 = 10",
+   "ok": true,
+   "detail": "步驟清單裡的 IMP：IMP-R1、IMP-R2、IMP-R3、IMP-J、IMP-E1、IMP-E2、IMP-E3、IMP-E4、IMP-E5、IMP-F"
+  },
+  {
+   "step": "N",
+   "check": "角色 CHK 人數 = 3",
+   "ok": true,
+   "detail": "步驟清單裡的 CHK：CHK-1、CHK-2、CHK-3"
+  },
+  {
+   "step": "N",
+   "check": "角色 OBS 人數 = 3",
+   "ok": true,
+   "detail": "步驟清單裡的 OBS：OBS-1、OBS-2、OBS-3"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S01-requirements.md"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S01｜需求詢問｜ORCH"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S01"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：第一行的角色",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S01 / N=17"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：角色欄",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 5，實際 5（1,2,3,4,5）"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S01",
+   "check": "steps/S01-requirements.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S02-audit.md"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S02｜專案閱讀與盤點｜ORCH"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S02"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：第一行的角色",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S02 / N=17"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：角色欄",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S02",
+   "check": "steps/S02-audit.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S03-advisor-rules.md"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S03｜找規則（含 GitHub 規劃方法研究）｜ADV"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S03"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S03 / N=17"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S03",
+   "check": "steps/S03-advisor-rules.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S04-reader-1.md"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S04｜讀規則｜IMP-R1"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S04"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-R1"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S04 / N=17"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：角色欄",
+   "ok": true,
+   "detail": "IMP-R1"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 4，實際 4（1,2,3,4）"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S04-reader-2.md"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S04｜讀規則｜IMP-R2"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S04"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-R2"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S04 / N=17"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：角色欄",
+   "ok": true,
+   "detail": "IMP-R2"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 3，實際 3（1,2,3）"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S04-reader-3.md"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S04｜讀規則｜IMP-R3"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S04"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-R3"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S04 / N=17"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：角色欄",
+   "ok": true,
+   "detail": "IMP-R3"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 4，實際 4（1,2,3,4）"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S04",
+   "check": "steps/S04-reader-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S05-judge.md"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S05｜規則判斷｜IMP-J"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S05"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S05 / N=17"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 8，實際 8（1,2,3,4,5,6,7,8）"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S05",
+   "check": "steps/S05-judge.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S06-advisor-steps.md"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S06｜延伸步驟建議｜ADV"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S06"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S06 / N=17"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 5，實際 5（1,2,3,4,5）"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S06",
+   "check": "steps/S06-advisor-steps.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S07-check-1.md"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S07｜CHECK-1（規則階段）｜CHK-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S07"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：第一行的角色",
+   "ok": true,
+   "detail": "CHK-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S07 / N=17"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：角色欄",
+   "ok": true,
+   "detail": "CHK-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-check-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S07-advisor-review-1.md"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S07｜CHECK-1 顧問審查｜ADV"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S07"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S07 / N=17"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-advisor-review-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S07-observation-1.md"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S07｜觀察紀錄 1｜OBS-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S07"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：第一行的角色",
+   "ok": true,
+   "detail": "OBS-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S07 / N=17"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：角色欄",
+   "ok": true,
+   "detail": "OBS-1"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 4，實際 4（1,2,3,4）"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S07",
+   "check": "steps/S07-observation-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S08-iteration-1.md"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S08｜迭代 1｜IMP-E1"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S08"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-E1"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S08 / N=17"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：角色欄",
+   "ok": true,
+   "detail": "IMP-E1"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-iteration-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S08-score-1.md"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S08｜迭代 1 評分｜IMP-J"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S08"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S08 / N=17"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S08",
+   "check": "steps/S08-score-1.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S09-iteration-2.md"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S09｜迭代 2｜IMP-E2"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S09"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-E2"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S09 / N=17"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：角色欄",
+   "ok": true,
+   "detail": "IMP-E2"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-iteration-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S09-score-2.md"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S09｜迭代 2 評分｜IMP-J"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S09"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S09 / N=17"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S09",
+   "check": "steps/S09-score-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S10-iteration-3.md"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S10｜迭代 3｜IMP-E3"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S10"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-E3"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S10 / N=17"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：角色欄",
+   "ok": true,
+   "detail": "IMP-E3"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-iteration-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S10-score-3.md"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S10｜迭代 3 評分｜IMP-J"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S10"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S10 / N=17"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S10",
+   "check": "steps/S10-score-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S11-iteration-4.md"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S11｜迭代 4｜IMP-E4"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S11"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-E4"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S11 / N=17"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：角色欄",
+   "ok": true,
+   "detail": "IMP-E4"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-iteration-4.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S11-score-4.md"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S11｜迭代 4 評分｜IMP-J"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S11"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S11 / N=17"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S11",
+   "check": "steps/S11-score-4.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S12-iteration-5.md"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S12｜迭代 5｜IMP-E5"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S12"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-E5"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S12 / N=17"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：角色欄",
+   "ok": true,
+   "detail": "IMP-E5"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-iteration-5.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S12-score-5.md"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S12｜迭代 5 評分｜IMP-J"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S12"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S12 / N=17"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：角色欄",
+   "ok": true,
+   "detail": "IMP-J"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S12",
+   "check": "steps/S12-score-5.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S13-check-2.md"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S13｜CHECK-2（迭代結果與最佳迭代）｜CHK-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S13"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：第一行的角色",
+   "ok": true,
+   "detail": "CHK-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S13 / N=17"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：角色欄",
+   "ok": true,
+   "detail": "CHK-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 7，實際 7（1,2,3,4,5,6,7）"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-check-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S13-advisor-review-2.md"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S13｜CHECK-2 顧問審查｜ADV"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S13"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S13 / N=17"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-advisor-review-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S13-observation-2.md"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S13｜觀察紀錄 2｜OBS-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S13"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：第一行的角色",
+   "ok": true,
+   "detail": "OBS-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S13 / N=17"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：角色欄",
+   "ok": true,
+   "detail": "OBS-2"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 4，實際 4（1,2,3,4）"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S13",
+   "check": "steps/S13-observation-2.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S14-final-plan.md"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S14｜最終規劃｜IMP-F"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S14"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：第一行的角色",
+   "ok": true,
+   "detail": "IMP-F"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S14 / N=17"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：角色欄",
+   "ok": true,
+   "detail": "IMP-F"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 8，實際 8（1,2,3,4,5,6,7,8）"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S14",
+   "check": "steps/S14-final-plan.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S15-check-3.md"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S15｜CHECK-3（最終規劃）｜CHK-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S15"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：第一行的角色",
+   "ok": true,
+   "detail": "CHK-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S15 / N=17"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：角色欄",
+   "ok": true,
+   "detail": "CHK-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 8，實際 8（1,2,3,4,5,6,7,8）"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-check-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S15-advisor-review-3.md"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S15｜CHECK-3 顧問審查｜ADV"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S15"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S15 / N=17"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-advisor-review-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S15-observation-3.md"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S15｜觀察紀錄 3｜OBS-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S15"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：第一行的角色",
+   "ok": true,
+   "detail": "OBS-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S15 / N=17"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：角色欄",
+   "ok": true,
+   "detail": "OBS-3"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 4，實際 4（1,2,3,4）"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S15",
+   "check": "steps/S15-observation-3.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S16-format-review.md"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S16｜格式檢討與最終評分｜ADV"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S16"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：第一行的角色",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S16 / N=17"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：角色欄",
+   "ok": true,
+   "detail": "ADV"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 6，實際 6（1,2,3,4,5,6）"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S16",
+   "check": "steps/S16-format-review.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：檔案存在",
+   "ok": true,
+   "detail": "/home/user/parking-report-helper/docs/planning/steps/S17-verification.md"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：第一行格式「# 步驟｜標題｜角色」",
+   "ok": true,
+   "detail": "# S17｜驗證：步驟數 N、格式、分數重算｜ORCH"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：第一行的步驟編號",
+   "ok": true,
+   "detail": "S17"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：第一行的角色",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：表格標題列",
+   "ok": true,
+   "detail": "| 欄位 | 內容 |"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：表格欄位與順序",
+   "ok": true,
+   "detail": "步驟、角色、狀態、日期、輸入、輸出、子步驟數"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：步驟欄 = 步驟 / N",
+   "ok": true,
+   "detail": "S17 / N=17"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：角色欄",
+   "ok": true,
+   "detail": "ORCH"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：狀態欄 = 完成",
+   "ok": true,
+   "detail": "完成"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：日期欄格式",
+   "ok": true,
+   "detail": "2026-12-16"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：子步驟數是正整數",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：子步驟紀錄 = 1..k 連號",
+   "ok": true,
+   "detail": "宣告 8，實際 8（1,2,3,4,5,6,7,8）"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：二級標題依序為子步驟紀錄、結果、獨立驗證",
+   "ok": true,
+   "detail": "子步驟紀錄、結果、獨立驗證"
+  },
+  {
+   "step": "S17",
+   "check": "steps/S17-verification.md：沒有出現模型名稱",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S01",
+   "check": "資料檔 questionnaire.json 存在",
+   "ok": true,
+   "detail": "questionnaire.json"
+  },
+  {
+   "step": "S01",
+   "check": "題號 Q01 起連號",
+   "ok": true,
+   "detail": "Q01…Q45"
+  },
+  {
+   "step": "S01",
+   "check": "count = 題目數",
+   "ok": true,
+   "detail": "count 45，題目 45"
+  },
+  {
+   "step": "S01",
+   "check": "每題都有回答與依據",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S01",
+   "check": "依據分類加總 = 題目數",
+   "ok": true,
+   "detail": "{\"使用者已回答\":19,\"建議值（採用）\":23,\"本次指示\":3}"
+  },
+  {
+   "step": "S01",
+   "check": "步驟檔列出每一題",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S02",
+   "check": "資料檔 audit.json 存在",
+   "ok": true,
+   "detail": "audit.json"
+  },
+  {
+   "step": "S02",
+   "check": "commit 是 40 碼",
+   "ok": true,
+   "detail": "46d13f875720058db07fa589f257029744f45c35"
+  },
+  {
+   "step": "S02",
+   "check": "15 個檔案的雜湊值與行數和該 commit 相符",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S02",
+   "check": "功能狀態只用 完成／部分／未做",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S02",
+   "check": "功能統計加總正確",
+   "ok": true,
+   "detail": "{\"完成\":20,\"部分\":10,\"未做\":5}"
+  },
+  {
+   "step": "S02",
+   "check": "缺口編號 A01 起連號",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S03",
+   "check": "資料檔 rules-candidates.json 存在",
+   "ok": true,
+   "detail": "rules-candidates.json"
+  },
+  {
+   "step": "S03",
+   "check": "來源編號連號且都有網址",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S03",
+   "check": "GitHub 來源至少 3 個，且都附 40 碼 commit",
+   "ok": true,
+   "detail": "12 個"
+  },
+  {
+   "step": "S03",
+   "check": "規則集不只一組（≥ 2）",
+   "ok": true,
+   "detail": "8 組"
+  },
+  {
+   "step": "S03",
+   "check": "每組規則都有來源、至少 3 條、編號正確",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "資料檔 readings/R1.json 存在",
+   "ok": true,
+   "detail": "readings/R1.json"
+  },
+  {
+   "step": "S04",
+   "check": "R1 的讀者代號",
+   "ok": true,
+   "detail": "IMP-R1"
+  },
+  {
+   "step": "S04",
+   "check": "R1 讀過每一條候選規則",
+   "ok": true,
+   "detail": "候選 61 條，讀了 61 條"
+  },
+  {
+   "step": "S04",
+   "check": "R1 每條都有判斷與解讀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "資料檔 readings/R2.json 存在",
+   "ok": true,
+   "detail": "readings/R2.json"
+  },
+  {
+   "step": "S04",
+   "check": "R2 的讀者代號",
+   "ok": true,
+   "detail": "IMP-R2"
+  },
+  {
+   "step": "S04",
+   "check": "R2 讀過每一條候選規則",
+   "ok": true,
+   "detail": "候選 61 條，讀了 61 條"
+  },
+  {
+   "step": "S04",
+   "check": "R2 每條都有判斷與解讀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S04",
+   "check": "資料檔 readings/R3.json 存在",
+   "ok": true,
+   "detail": "readings/R3.json"
+  },
+  {
+   "step": "S04",
+   "check": "R3 的讀者代號",
+   "ok": true,
+   "detail": "IMP-R3"
+  },
+  {
+   "step": "S04",
+   "check": "R3 讀過每一條候選規則",
+   "ok": true,
+   "detail": "候選 61 條，讀了 61 條"
+  },
+  {
+   "step": "S04",
+   "check": "R3 每條都有判斷與解讀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "資料檔 rules.json 存在",
+   "ok": true,
+   "detail": "rules.json"
+  },
+  {
+   "step": "S05",
+   "check": "資料檔 criteria.json 存在",
+   "ok": true,
+   "detail": "criteria.json"
+  },
+  {
+   "step": "S05",
+   "check": "資料檔 gaps.json 存在",
+   "ok": true,
+   "detail": "gaps.json"
+  },
+  {
+   "step": "S05",
+   "check": "定案規則集不只一組（≥ 2）",
+   "ok": true,
+   "detail": "8 組"
+  },
+  {
+   "step": "S05",
+   "check": "規則編號格式正確且不重複",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "三位讀者一致度在 0–3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "門檻編號 G1 起連號",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "準則編號 C1 起連號、排名 1..n 不重複",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "權重依 RS 公式重算相符",
+   "ok": true,
+   "detail": "C1:0.25/0.25 C2:0.2143/0.2143 C3:0.1786/0.1786 C4:0.1429/0.1429 C5:0.1071/0.1071 C6:0.0714/0.0714 C7:0.0357/0.0357"
+  },
+  {
+   "step": "S05",
+   "check": "權重加總 = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "達標門檻在 0–100",
+   "ok": true,
+   "detail": "75"
+  },
+  {
+   "step": "S05",
+   "check": "落差課題編號連號",
+   "ok": true,
+   "detail": "13 題"
+  },
+  {
+   "step": "S05",
+   "check": "每題都在兩組以上的規則之間",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S05",
+   "check": "每個選項的總分重算相符，決定 = 最高分",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S06",
+   "check": "資料檔 step-suggestions.json 存在",
+   "ok": true,
+   "detail": "step-suggestions.json"
+  },
+  {
+   "step": "S06",
+   "check": "建議編號連號",
+   "ok": true,
+   "detail": "18 條"
+  },
+  {
+   "step": "S06",
+   "check": "採用的建議都指定落在哪一步，且步驟存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "資料檔 checks/CHK-1.json 存在",
+   "ok": true,
+   "detail": "checks/CHK-1.json"
+  },
+  {
+   "step": "S07",
+   "check": "CHK-1 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "CHK-1 是否達標 = 分數 ≥ 門檻",
+   "ok": true,
+   "detail": "75 / 75"
+  },
+  {
+   "step": "S07",
+   "check": "CHK-1 用的門檻 = criteria.json",
+   "ok": true,
+   "detail": "75"
+  },
+  {
+   "step": "S07",
+   "check": "資料檔 reviews/ADV-1.json 存在",
+   "ok": true,
+   "detail": "reviews/ADV-1.json"
+  },
+  {
+   "step": "S07",
+   "check": "ADV-1 審查欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "資料檔 observations/OBS-1.json 存在",
+   "ok": true,
+   "detail": "observations/OBS-1.json"
+  },
+  {
+   "step": "S07",
+   "check": "OBS-1 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "OBS-1 記錄到目前為止的每一個步驟檔",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "OBS-1 數的子步驟數和實際相符",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S07",
+   "check": "OBS-1 不及格人數 = 紀錄裡不及格的數量",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "資料檔 iterations/V1-plan.json 存在",
+   "ok": true,
+   "detail": "iterations/V1-plan.json"
+  },
+  {
+   "step": "S08",
+   "check": "資料檔 iterations/V1-score.json 存在",
+   "ok": true,
+   "detail": "iterations/V1-score.json"
+  },
+  {
+   "step": "S08",
+   "check": "V1 規劃欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "V1 不需要回應上一輪",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "V1 每個門檻都有判定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "V1 每個準則都有 1–5 分與理由",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S08",
+   "check": "V1 總分重算相符",
+   "ok": true,
+   "detail": "77.15 / 77.15"
+  },
+  {
+   "step": "S08",
+   "check": "V1 最弱項重算相符",
+   "ok": true,
+   "detail": "C5 / C5"
+  },
+  {
+   "step": "S09",
+   "check": "資料檔 iterations/V2-plan.json 存在",
+   "ok": true,
+   "detail": "iterations/V2-plan.json"
+  },
+  {
+   "step": "S09",
+   "check": "資料檔 iterations/V2-score.json 存在",
+   "ok": true,
+   "detail": "iterations/V2-score.json"
+  },
+  {
+   "step": "S09",
+   "check": "V2 規劃欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S09",
+   "check": "V2 針對 V1 的最弱項（C5）改進",
+   "ok": true,
+   "detail": "C5"
+  },
+  {
+   "step": "S09",
+   "check": "V2 每個門檻都有判定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S09",
+   "check": "V2 每個準則都有 1–5 分與理由",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S09",
+   "check": "V2 總分重算相符",
+   "ok": true,
+   "detail": "90.71 / 90.71"
+  },
+  {
+   "step": "S09",
+   "check": "V2 最弱項重算相符",
+   "ok": true,
+   "detail": "C2 / C2"
+  },
+  {
+   "step": "S10",
+   "check": "資料檔 iterations/V3-plan.json 存在",
+   "ok": true,
+   "detail": "iterations/V3-plan.json"
+  },
+  {
+   "step": "S10",
+   "check": "資料檔 iterations/V3-score.json 存在",
+   "ok": true,
+   "detail": "iterations/V3-score.json"
+  },
+  {
+   "step": "S10",
+   "check": "V3 規劃欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S10",
+   "check": "V3 針對 V2 的最弱項（C2）改進",
+   "ok": true,
+   "detail": "C2"
+  },
+  {
+   "step": "S10",
+   "check": "V3 每個門檻都有判定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S10",
+   "check": "V3 每個準則都有 1–5 分與理由",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S10",
+   "check": "V3 總分重算相符",
+   "ok": true,
+   "detail": "95.71 / 95.71"
+  },
+  {
+   "step": "S10",
+   "check": "V3 最弱項重算相符",
+   "ok": true,
+   "detail": "C2 / C2"
+  },
+  {
+   "step": "S11",
+   "check": "資料檔 iterations/V4-plan.json 存在",
+   "ok": true,
+   "detail": "iterations/V4-plan.json"
+  },
+  {
+   "step": "S11",
+   "check": "資料檔 iterations/V4-score.json 存在",
+   "ok": true,
+   "detail": "iterations/V4-score.json"
+  },
+  {
+   "step": "S11",
+   "check": "V4 規劃欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S11",
+   "check": "V4 針對 V3 的最弱項（C2）改進",
+   "ok": true,
+   "detail": "C2"
+  },
+  {
+   "step": "S11",
+   "check": "V4 每個門檻都有判定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S11",
+   "check": "V4 每個準則都有 1–5 分與理由",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S11",
+   "check": "V4 總分重算相符",
+   "ok": true,
+   "detail": "100 / 100"
+  },
+  {
+   "step": "S11",
+   "check": "V4 最弱項重算相符",
+   "ok": true,
+   "detail": "C1 / C1"
+  },
+  {
+   "step": "S12",
+   "check": "資料檔 iterations/V5-plan.json 存在",
+   "ok": true,
+   "detail": "iterations/V5-plan.json"
+  },
+  {
+   "step": "S12",
+   "check": "資料檔 iterations/V5-score.json 存在",
+   "ok": true,
+   "detail": "iterations/V5-score.json"
+  },
+  {
+   "step": "S12",
+   "check": "V5 規劃欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S12",
+   "check": "V5 針對 V4 的最弱項（C1）改進",
+   "ok": true,
+   "detail": "C1"
+  },
+  {
+   "step": "S12",
+   "check": "V5 每個門檻都有判定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S12",
+   "check": "V5 每個準則都有 1–5 分與理由",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S12",
+   "check": "V5 總分重算相符",
+   "ok": true,
+   "detail": "100 / 100"
+  },
+  {
+   "step": "S12",
+   "check": "V5 最弱項重算相符",
+   "ok": true,
+   "detail": "C1 / C1"
+  },
+  {
+   "step": "S13",
+   "check": "資料檔 checks/CHK-2.json 存在",
+   "ok": true,
+   "detail": "checks/CHK-2.json"
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 是否達標 = 分數 ≥ 門檻，且獨立重評 ≥ 門檻",
+   "ok": true,
+   "detail": "100、90 / 75"
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 獨立重評的總分重算相符",
+   "ok": true,
+   "detail": "90 / 90"
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 用的門檻 = criteria.json",
+   "ok": true,
+   "detail": "75"
+  },
+  {
+   "step": "S13",
+   "check": "資料檔 reviews/ADV-2.json 存在",
+   "ok": true,
+   "detail": "reviews/ADV-2.json"
+  },
+  {
+   "step": "S13",
+   "check": "ADV-2 審查欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "資料檔 observations/OBS-2.json 存在",
+   "ok": true,
+   "detail": "observations/OBS-2.json"
+  },
+  {
+   "step": "S13",
+   "check": "OBS-2 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "OBS-2 記錄到目前為止的每一個步驟檔",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "OBS-2 數的子步驟數和實際相符",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "OBS-2 不及格人數 = 紀錄裡不及格的數量",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 選出的最佳迭代 = 門檻全過且總分最高",
+   "ok": true,
+   "detail": "應為 V4，寫 V4"
+  },
+  {
+   "step": "S13",
+   "check": "CHK-2 分數 = 最佳迭代總分",
+   "ok": true,
+   "detail": "100 / 100"
+  },
+  {
+   "step": "S14",
+   "check": "資料檔 final-plan.json 存在",
+   "ok": true,
+   "detail": "final-plan.json"
+  },
+  {
+   "step": "S14",
+   "check": "最終規劃依據 = 最佳迭代",
+   "ok": true,
+   "detail": "V4 / V4"
+  },
+  {
+   "step": "S14",
+   "check": "任務編號 T01 起連號，task_count = 任務數",
+   "ok": true,
+   "detail": "75 / 75"
+  },
+  {
+   "step": "S14",
+   "check": "每個任務的里程碑、規則、準則、驗收、驗證、相依都正確（相依只能指向前面的任務）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "資料檔 checks/CHK-3.json 存在",
+   "ok": true,
+   "detail": "checks/CHK-3.json"
+  },
+  {
+   "step": "S15",
+   "check": "CHK-3 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "CHK-3 是否達標 = 分數 ≥ 門檻，且門檻全過",
+   "ok": true,
+   "detail": "92.14 / 75"
+  },
+  {
+   "step": "S15",
+   "check": "CHK-3 自評分數重算相符",
+   "ok": true,
+   "detail": "92.14 / 92.14"
+  },
+  {
+   "step": "S15",
+   "check": "CHK-3 用的門檻 = criteria.json",
+   "ok": true,
+   "detail": "75"
+  },
+  {
+   "step": "S15",
+   "check": "資料檔 reviews/ADV-3.json 存在",
+   "ok": true,
+   "detail": "reviews/ADV-3.json"
+  },
+  {
+   "step": "S15",
+   "check": "ADV-3 審查欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "資料檔 observations/OBS-3.json 存在",
+   "ok": true,
+   "detail": "observations/OBS-3.json"
+  },
+  {
+   "step": "S15",
+   "check": "OBS-3 欄位齊全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "OBS-3 記錄到目前為止的每一個步驟檔",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "OBS-3 數的子步驟數和實際相符",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S15",
+   "check": "OBS-3 不及格人數 = 紀錄裡不及格的數量",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "S16",
+   "check": "資料檔 final-score.json 存在",
+   "ok": true,
+   "detail": "final-score.json"
+  },
+  {
+   "step": "S16",
+   "check": "最終分數用的是 CHK-3 分數",
+   "ok": true,
+   "detail": "92.14 / 92.14"
+  },
+  {
+   "step": "S16",
+   "check": "最終分數 = CHK-3 − 2 × 格式問題數",
+   "ok": true,
+   "detail": "92.14"
+  },
+  {
+   "step": "S16",
+   "check": "是否達標 = 最終分數 ≥ 門檻（且 CHK-3 門檻全過）",
+   "ok": true,
+   "detail": "92.14 / 75"
+  },
+  {
+   "step": "S16",
+   "check": "格式問題數 = 驗證程式數到的 S01～S15 格式問題數",
+   "ok": true,
+   "detail": "0 / 0"
+  }
+ ]
+}

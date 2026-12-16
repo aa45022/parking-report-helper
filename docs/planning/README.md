@@ -2,6 +2,14 @@
 
 這個資料夾是「接手專案並做最完整規劃」的全部紀錄。每一步都有自己的檔案，都可以單獨驗證。
 
+## 結果
+
+- **最終規劃**：[steps/S14-final-plan.md](steps/S14-final-plan.md)（14 個里程碑、75 個任務；資料在 [data/final-plan.json](data/final-plan.json)）。
+- **最終分數**：92.14（達標門檻 75；7 個門檻全過；格式問題 0）。算法見 [steps/S16-format-review.md](steps/S16-format-review.md)。
+- **開工前先處理**：[data/reviews/ADV-3.json](data/reviews/ADV-3.json) 的 `m1_start_items`（14 項，其中 2 項要在 T01 動工前改）。
+- **最大的剩餘風險**：臺北、桃園官方網站還沒實測，要靠第一週的每週實測清單。
+- **驗證**：562 項檢查全部通過（[steps/S17-verification.md](steps/S17-verification.md)）。
+
 ## 怎麼驗證
 
 ```bash
