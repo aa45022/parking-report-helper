@@ -1,0 +1,766 @@
+{
+ "step": "S05",
+ "author": "IMP-J",
+ "date": "2026-12-16",
+ "note": "定案的規則集。reader_agreement = 三位讀者（IMP-R1～R3）判斷「適用」的人數，直接由 readings/R*.json 的 applies 計算，沒有改動。decision 是本步驟的裁決（保留／修改），scope 標示規則管的是產品（App）、規劃，或兩者。",
+ "rule_sets": [
+  {
+   "id": "RS-A",
+   "name": "規劃方法（規格先行＋決策紀錄）",
+   "purpose": "規劃本身要長什麼樣子，才算完整。",
+   "source_ids": [
+    "SRC-01",
+    "SRC-03",
+    "SRC-02",
+    "SRC-06"
+   ],
+   "rules": [
+    {
+     "id": "RS-A-01",
+     "text": "每個要做的功能都寫成「使用者情境」，標上優先順序 P1、P2 或 P3，而且每個情境可以單獨測試、單獨交付。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "看規劃的每個任務是否對應到一個有優先順序的情境。",
+     "basis": "SRC-01 spec-template「User Scenarios & Testing」"
+    },
+    {
+     "id": "RS-A-02",
+     "text": "每個情境至少有一條「在什麼情況、做什麼、應該看到什麼」的驗收條件。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "抽查情境，確認都有驗收條件。",
+     "basis": "SRC-01 spec-template；SRC-06 需求與情境"
+    },
+    {
+     "id": "RS-A-03",
+     "text": "成功標準要寫成可以量的數字，而且不寫技術細節（例如「現場 90 秒內完成檢舉單」）；每個數字都寫明資料從哪裡來（例如案件的處理結果、CSV 匯出），「送出 5 分鐘」要把使用者本人處理驗證碼、認證信的時間分開記。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "規劃",
+     "check": "每個里程碑至少有一個數字型的成功標準，而且寫了資料來源。",
+     "basis": "SRC-01「Success Criteria」；S01 Q02、Q03",
+     "original_text": "成功標準要寫成可以量的數字，而且不寫技術細節（例如「現場 90 秒內完成檢舉單」）。",
+     "note": "依 S02 缺口 A09（成效指標沒有資料）補上「資料從哪裡來」；依 GAP-04 的決定，把不能自動化的時間分開記。"
+    },
+    {
+     "id": "RS-A-04",
+     "text": "每個里程碑開始前與結束後，都要逐條對照不可違反原則做一次檢查，並留下紀錄。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "規劃裡每個里程碑都有「原則檢查」這一項。",
+     "basis": "SRC-01 plan-template「Constitution Check」；CLAUDE.md"
+    },
+    {
+     "id": "RS-A-05",
+     "text": "每個需要取捨的決定都寫一份決策紀錄：背景、考慮過的選項、決定、後果、如何確認有照做。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "落差課題的每一題都有對應的決策紀錄。",
+     "basis": "SRC-03 adr-template"
+    },
+    {
+     "id": "RS-A-06",
+     "text": "任務清單依情境分階段，寫明先後順序與可以同時進行的任務；每個版本先補上這一版會動到的功能的測試，再改程式；最重要的 P1 情境完成後就能單獨發布試用。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "規劃",
+     "check": "任務清單有順序欄與「最小可用版本」標記。",
+     "basis": "SRC-01 tasks-template",
+     "original_text": "任務清單依情境分階段，寫明先後順序與可以同時進行的任務；最重要的 P1 情境完成後就能單獨發布試用。",
+     "note": "IMP-R1 衝突 10（先發布還是先補測試）；依 GAP-01 的決定。"
+    },
+    {
+     "id": "RS-A-07",
+     "text": "規劃要有「不做的事」「假設」「未解問題」「風險」「名詞表」五個清單。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "五個清單都存在且不是空的。",
+     "basis": "SRC-02 第 2、11、12 章；SRC-05「Unresolved questions」；SRC-07「Non-Goals」"
+    },
+    {
+     "id": "RS-A-08",
+     "text": "已經不採用的規劃（例如暫停的私人網站）不刪除，改成標示「已被哪個決定取代」。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "docs/PLAN.md 與現況衝突的段落都有標示。",
+     "basis": "SRC-04 決策生命週期；S02 缺口 A04"
+    }
+   ]
+  },
+  {
+   "id": "RS-B",
+   "name": "台灣法規與檢舉程序",
+   "purpose": "App 的判斷與產出的檢舉單，必須符合法規和警察局的受理條件。",
+   "source_ids": [
+    "SRC-14",
+    "SRC-15",
+    "SRC-17",
+    "SRC-18",
+    "SRC-19",
+    "SRC-10"
+   ],
+   "rules": [
+    {
+     "id": "RS-B-01",
+     "text": "App 只把「四輪以上汽車在騎樓以外的人行道或行人穿越道（斑馬線）停車或臨時停車」判定為可以檢舉。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "用機車、騎樓、紅線三種情況測試，App 都要回答「不能線上檢舉」。",
+     "basis": "SRC-14 第 7 條之 1 第 1 項第 14、16 款（2026-12-16 讀取）；S01 Q06"
+    },
+    {
+     "id": "RS-B-02",
+     "text": "App 用「違規當天算第 1 天」計算 7 天期限，並顯示最後送出日；超過期限的案件不能產生檢舉單。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "用 6/29 的照片測試，最後送出日應顯示 7/5。",
+     "basis": "SRC-14 第 7 條之 1 第 2 項；SRC-15 第 23 條第 1 款"
+    },
+    {
+     "id": "RS-B-03",
+     "text": "檢舉單一定包含：姓名、身分證字號、住址、電話、違規地點、日期、時間（到分）、違規事實、車牌號碼。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "產生的檢舉單逐欄對照這 9 項。",
+     "basis": "SRC-15 第 20 條"
+    },
+    {
+     "id": "RS-B-04",
+     "text": "同一車牌在 6 分鐘內、同一路段已有案件時，App 要提醒可能只會舉發一次；同一違規已送出過要提醒是重複檢舉。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "建立兩件相隔 5 分鐘的同車牌案件，應出現提醒。",
+     "basis": "SRC-14 第 7 條之 1 第 3 項；SRC-15 第 23 條第 2 款"
+    },
+    {
+     "id": "RS-B-05",
+     "text": "停車案件至少要有 2 張照片，並提醒拍到車牌、人行道或斑馬線、駕駛座；臨時停車案件要有相隔 3 分鐘以上的兩張照片或影片。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "只放 1 張照片時，App 要顯示證據不足的提醒。",
+     "basis": "docs/RESEARCH.md 1.2、1.3；S01 Q07"
+    },
+    {
+     "id": "RS-B-06",
+     "text": "交給使用者上傳的照片是 JPEG 原始檔、不修改內容、檔名只用英文和數字；縣市是否要求畫面上看得到拍攝時間，寫在縣市資料檔並標確認程度，官方明文要求時才另外產生有時間壓印的副本，還沒確認的只提醒使用者；隱私說明頁要寫明原始檔含拍攝時間與位置，會由使用者自己上傳給警察局。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "匯出照片後檢查副檔名、檔名，並和原檔比對內容；縣市資料檔有「畫面時間」欄位與確認程度。",
+     "basis": "docs/RESEARCH.md 1.3、2.2、2.4；S01 Q24",
+     "original_text": "交給使用者上傳的照片是 JPEG 原始檔、不修改內容、檔名只用英文和數字；縣市規格明文要求時才另外產生有時間壓印的副本。",
+     "note": "IMP-R1 衝突 5（原始檔含位置資訊）、IMP-R2 衝突 6、IMP-R3 衝突 12；依 GAP-10 的決定。"
+    },
+    {
+     "id": "RS-B-07",
+     "text": "國道、機場、科學園區等不屬於縣市警察局管轄的地點，App 要提示改向正確機關檢舉；例外路段清單寫在縣市資料檔（先放 docs/RESEARCH.md 2.3 已確認的桃園例外），只做提示，不自動判定分局。",
+     "reader_agreement": 2,
+     "readers": "IMP-R1:適用、IMP-R2:不適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "用桃園大園航站南路測試，應提示屬航空警察局；用龍潭龍園一路測試，應提示屬保二總隊。",
+     "basis": "docs/RESEARCH.md 2.3 管轄例外",
+     "original_text": "國道、機場、科學園區等不屬於縣市警察局管轄的地點，App 要提示改向正確機關檢舉。",
+     "note": "分歧裁決（2／3 適用）：保留，縮小成「只做提示、例外清單寫在資料檔」。IMP-R2 認為很少遇到，但桃園是第一批縣市，而 docs/RESEARCH.md 2.3 已確認大園 5 條、龍潭 6 條路段與國道屬其他機關。"
+    },
+    {
+     "id": "RS-B-08",
+     "text": "系統不代送檢舉、不填圖形驗證碼、不自動點 Email 認證連結、不自動按送出。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "搜尋程式碼，自動填表不得碰驗證碼欄位、不得觸發送出按鈕。",
+     "basis": "CLAUDE.md；S01 Q09、Q11"
+    }
+   ]
+  },
+  {
+   "id": "RS-C",
+   "name": "隱私與資安",
+   "purpose": "個人資料與照片不外流；就算手機被別人拿到也不容易讀出來。",
+   "source_ids": [
+    "SRC-08",
+    "SRC-09",
+    "SRC-16",
+    "SRC-21"
+   ],
+   "rules": [
+    {
+     "id": "RS-C-01",
+     "text": "姓名、身分證字號、電話、地址、Email 只存在使用者裝置，不出現在任何對外連線、送給 Claude 的內容、網址或紀錄（log）裡。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "列出程式裡所有對外連線與 sample 呼叫，逐一確認內容不含這五種資料。",
+     "basis": "CLAUDE.md；SRC-08 14.2.1、14.2.3、16.2.5；SRC-09 MASVS-STORAGE-2；S01 Q12"
+    },
+    {
+     "id": "RS-C-02",
+     "text": "設了隱私密碼時，個人資料一定經過 persistProfile()，用 AES-GCM 加密，金鑰由 PBKDF2-SHA256 跑 60 萬次產生；密碼與金鑰不儲存。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "看 localStorage 的 prh.profile.v1 是不是密文；搜尋程式確認次數是 600000。",
+     "basis": "CLAUDE.md；SRC-08 11.3.2、11.4.4；SRC-09 MASVS-CRYPTO"
+    },
+    {
+     "id": "RS-C-03",
+     "text": "每次加密都用新的隨機起始值（IV），不重複使用。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "同一份資料存兩次，兩次的密文要不同。",
+     "basis": "SRC-08 11.3.4"
+    },
+    {
+     "id": "RS-C-04",
+     "text": "離開 App 超過設定時間（預設 30 分鐘）自動上鎖；上鎖後記憶體裡的金鑰與明文個資要清掉。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "把時間設成 1 分鐘，切到別的 App 再回來，應要求輸入密碼。",
+     "basis": "SRC-08 14.3.1；SRC-09 MASVS-AUTH；S01 Q13"
+    },
+    {
+     "id": "RS-C-05",
+     "text": "使用者可以選擇不儲存身分證字號；要儲存身分證字號時必須先設隱私密碼，讓它一定加密存放；App 只收送出檢舉必要的資料，不多收。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "打開「不儲存身分證」後，備份檔與儲存空間都找不到身分證字號；沒設隱私密碼時，App 不讓身分證字號存進手機。",
+     "basis": "SRC-09 MASVS-PRIVACY-1；SRC-16 個資法（蒐集不逾越必要範圍，條號未逐條核對）；S01 Q15",
+     "original_text": "使用者可以選擇不儲存身分證字號；App 只收送出檢舉必要的資料，不多收。",
+     "note": "IMP-R2 衝突 3、IMP-R3 衝突 2（敏感資料放在瀏覽器儲存空間）；依 GAP-03 的決定，落實 Q15「預設加密儲存」。"
+    },
+    {
+     "id": "RS-C-06",
+     "text": "照片原檔只存在 App 的 IndexedDB（prh-photos）；只有使用者按「開始判讀」（車牌、地點、門牌在同一次判讀）才交給使用者自己帳號的 Claude，按下前列出要送的照片與用途，使用者可以取消不需要的照片；只有按「存到檔案」才交給手機。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "沒按這兩個按鈕時，不得有任何含照片的 sample 或 downloads 呼叫；sample 送出的照片張數等於使用者勾選的張數。",
+     "basis": "CLAUDE.md；S01 Q16、Q21、Q22",
+     "original_text": "照片原檔只存在 App 的 IndexedDB（prh-photos）；只有使用者按「開始判讀」才交給使用者自己帳號的 Claude，只有按「存到檔案」才交給手機。",
+     "note": "IMP-R1 衝突 3（門牌照也要交給 Claude）：程式現況 runAi() 已把門牌照放在同一次判讀；IMP-R3 衝突 11；依 GAP-09 的決定加上「送出前列出照片」。"
+    },
+    {
+     "id": "RS-C-07",
+     "text": "刪除案件或照片保存到期時，照片一併刪除；「全部清除」之後四個 localStorage 項目與 IndexedDB 都要是空的。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "刪除案件後檢查 prh-photos 的筆數；按全部清除後檢查儲存空間。",
+     "basis": "CLAUDE.md；SRC-08 14.2.7；S01 Q23"
+    },
+    {
+     "id": "RS-C-08",
+     "text": "新增任何送給 Claude 的內容或對外連線，同一個版本必須更新 App 裡的「隱私說明與保護」頁；外部函式庫要固定版本，換版本要留紀錄。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "比對程式裡的連線清單與隱私頁的清單，兩者要一致；外部函式庫網址含明確版本號。",
+     "basis": "CLAUDE.md；SRC-08 3.6.1、15.2.1；SRC-09 MASVS-PRIVACY"
+    }
+   ]
+  },
+  {
+   "id": "RS-D",
+   "name": "無障礙（WCAG 2.2 AA）",
+   "purpose": "視力不好、用螢幕閱讀器、在戶外強光下單手操作的人也能用。",
+   "source_ids": [
+    "SRC-13"
+   ],
+   "rules": [
+    {
+     "id": "RS-D-01",
+     "text": "三種外觀的一般文字與背景對比都至少 4.5:1，大字至少 3:1。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "用對比檢查工具量三種外觀的主要文字顏色。",
+     "basis": "SRC-13 成功準則 1.4.3；S02 缺口 A15"
+    },
+    {
+     "id": "RS-D-02",
+     "text": "按鈕邊框、輸入框邊框、圖示與背景對比至少 3:1；狀態不能只靠顏色表示，要同時有文字或圖示。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "量三種外觀的按鈕與狀態標籤；把畫面改成灰階仍看得懂狀態。",
+     "basis": "SRC-13 成功準則 1.4.1、1.4.11"
+    },
+    {
+     "id": "RS-D-03",
+     "text": "可以按的東西至少 44×44 點（WCAG 2.2 AA 的最低要求是 24×24，本專案採較嚴格的 44）。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "量最小的按鈕與圖示按鈕。",
+     "basis": "SRC-13 成功準則 2.5.8；S01 Q30"
+    },
+    {
+     "id": "RS-D-04",
+     "text": "每個按鈕、輸入框、圖示都有螢幕閱讀器讀得出來的名稱。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "打開 iPhone 的「旁白」把主要流程走一遍。",
+     "basis": "SRC-13 成功準則 1.3.1、4.1.2"
+    },
+    {
+     "id": "RS-D-05",
+     "text": "文字放大到 200% 時，內容不被切掉、不需要左右捲動。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "把 iPhone 文字大小調到最大後檢查每一頁。",
+     "basis": "SRC-13 成功準則 1.4.4、1.4.10"
+    },
+    {
+     "id": "RS-D-06",
+     "text": "錯誤訊息用文字說明哪一欄錯、怎麼改；每個輸入框都有看得見的標籤。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "故意輸入錯的身分證字號，看訊息是否指出欄位與改法。",
+     "basis": "SRC-13 成功準則 3.3.1、3.3.2、3.3.3"
+    },
+    {
+     "id": "RS-D-07",
+     "text": "解鎖不能只靠記憶：隱私密碼欄位要允許貼上與 iPhone 密碼自動填入（不可關掉自動填入）；自動上鎖時間要能調整。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "在密碼欄測試貼上與 iPhone 密碼自動填入；確認解鎖欄沒有設成 autocomplete=\"off\"；確認設定頁可改上鎖時間。",
+     "basis": "SRC-13 成功準則 3.3.8、2.2.1；S01 Q13",
+     "original_text": "解鎖不能只靠記憶：隱私密碼欄位要允許貼上與密碼管理工具自動填入；自動上鎖時間要能調整。",
+     "note": "依 GAP-02、GAP-03 的決定。prototype/index.html 第 925 行的解鎖欄目前是 autocomplete: 'off'，要改。"
+    },
+    {
+     "id": "RS-D-08",
+     "text": "同一個流程裡填過的資料不要求再填一次（自動帶入或可選取）；使用者自己選擇不儲存的資料（例如身分證字號），每件案件最多問一次。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "走完一件檢舉，記錄有沒有重複輸入同一項資料。",
+     "basis": "SRC-13 成功準則 3.3.7；S01 Q01",
+     "original_text": "同一個流程裡填過的資料不要求再填一次（自動帶入或可選取）。",
+     "note": "IMP-R1 衝突 1、IMP-R3 衝突 7；依 GAP-03 的決定。"
+    }
+   ]
+  },
+  {
+   "id": "RS-E",
+   "name": "平台限制與使用者偏好",
+   "purpose": "只能在 Claude 裡、用 iPhone、不靠其他網站服務把事情做完。",
+   "source_ids": [
+    "SRC-20",
+    "SRC-21"
+   ],
+   "rules": [
+    {
+     "id": "RS-E-01",
+     "text": "所有功能都要能在 iPhone 的 Claude App 裡、以私人 Artifact 的方式使用；不要求使用者註冊或登入任何其他網站服務。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "規劃的每個任務都不需要新帳號（Cloudflare、Email 驗證登入等）。",
+     "basis": "S01 Q17、Q18；CLAUDE.md"
+    },
+    {
+     "id": "RS-E-02",
+     "text": "發布時使用同一個檔案路徑，網址不變，一併帶上 data 資料檔、autofill.js 與拆出來的程式檔，權限只有 sample（含圖片）與 downloads。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "發布紀錄的網址與權限清單和 CLAUDE.md 一致。",
+     "basis": "CLAUDE.md",
+     "original_text": "發布時使用同一個檔案路徑，網址不變，一併帶上 data 資料檔與 autofill.js，權限只有 sample（含圖片）與 downloads。",
+     "note": "IMP-R2 衝突 10、IMP-R3 衝突 8；依 GAP-11 的決定（可測試的邏輯拆成獨立檔案一起發布）。"
+    },
+    {
+     "id": "RS-E-03",
+     "text": "費用是 0 元：不架設付費服務，判讀只用每位使用者自己的 Claude 帳號。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "規劃裡沒有任何需要付費或申請金鑰的項目。",
+     "basis": "S01 Q26、Q27、Q34、Q44"
+    },
+    {
+     "id": "RS-E-04",
+     "text": "App 內拍的照片沒有定位，所以地點一定要有不靠照片定位的取得方式：拍門牌由 Claude 讀、相簿選照片時打開「位置」、貼上「違停定位」捷徑的文字（由 parsePasted() 解析）。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "三種方式各測一次，都能填出地點。",
+     "basis": "S01 Q25；CLAUDE.md；docs/RESEARCH.md 4.1"
+    },
+    {
+     "id": "RS-E-05",
+     "text": "Face ID／指紋只能用 WebAuthn PRF 產生解鎖金鑰，不能只當開關；平台不支援時不提供（目前只做能力檢查），隱私密碼永遠保留。",
+     "reader_agreement": 2,
+     "readers": "IMP-R1:適用、IMP-R2:不適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "程式裡沒有「只比對成功就解鎖」的寫法；關掉生物辨識後仍可用密碼解鎖。",
+     "basis": "CLAUDE.md；SRC-21；S01 Q14",
+     "original_text": "Face ID／指紋只能用 WebAuthn PRF 產生解鎖金鑰，不能只當開關；平台不支援時不提供，隱私密碼永遠保留。",
+     "note": "分歧裁決（2／3 適用）：保留，寫明「目前只做能力檢查」。這是 CLAUDE.md 的不可違反原則，不能刪。"
+    },
+    {
+     "id": "RS-E-06",
+     "text": "App 內的資料可能被系統清掉，所以要提供備份與還原，並依 S01 的決定提醒每月備份一次；有隱私密碼時，備份檔裡的個人資料保持加密，沒有時要明白提醒備份檔含未加密的個資。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "超過 30 天沒備份時 App 顯示提醒；備份檔可以完整還原；有密碼時備份檔裡找不到明文個資。",
+     "basis": "SRC-20；S01 Q38；S02 缺口 A11",
+     "original_text": "App 內的資料可能被系統清掉，所以要提供備份與還原，並依 S01 的決定提醒每月備份一次。",
+     "note": "IMP-R2 對本條的解讀（備份檔含個資）。meBackup() 現在已經這樣做，寫進規則避免之後被改掉。"
+    },
+    {
+     "id": "RS-E-07",
+     "text": "App 在 Claude App 裡用，官方檢舉網站在 Safari 開；自動填表只在使用者自己的瀏覽器裡填欄位，不經過任何伺服器。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "自動填表的程式沒有任何對外連線。",
+     "basis": "S01 Q10、Q20；CLAUDE.md"
+    },
+    {
+     "id": "RS-E-08",
+     "text": "不使用 AGPL 授權的套件；讀照片資訊用 ExifReader，不用 exifr。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "檢查 package.json 與網頁引用的函式庫清單。",
+     "basis": "CLAUDE.md；docs/RESEARCH.md 4.1、4.3"
+    }
+   ]
+  },
+  {
+   "id": "RS-F",
+   "name": "工程品質（測試、版本、可驗證）",
+   "purpose": "每次修改都能證明沒有弄壞東西，而且使用者自己可以重做一次驗證。",
+   "source_ids": [
+    "SRC-01",
+    "SRC-11",
+    "SRC-12",
+    "SRC-04"
+   ],
+   "rules": [
+    {
+     "id": "RS-F-01",
+     "text": "修改 prototype/ 裡的程式（至少包含 autofill.js）之後一定要執行 npm test，全部通過才能發布。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "發布紀錄附上測試結果。",
+     "basis": "CLAUDE.md",
+     "original_text": "修改 prototype/autofill.js 之後一定要執行 npm test，全部通過才能發布。",
+     "note": "RS-F-02 把完整流程測試放進 npm test 之後，只有改 autofill.js 才跑就不夠；CLAUDE.md 的最低要求保留在括號裡。"
+    },
+    {
+     "id": "RS-F-02",
+     "text": "App 完整流程的自動測試要放進 repo，至少涵蓋：可檢舉判斷、7 天期限、加密存取、照片刪除、位置文字解析、檢舉單欄位。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "repo 裡有這些測試，npm test 會跑到它們。",
+     "basis": "S02 缺口 A01"
+    },
+    {
+     "id": "RS-F-03",
+     "text": "不可違反原則要有自動檢查（例如送給 Claude 的內容不含個資欄位名稱、自動填表不碰驗證碼與送出按鈕）。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "故意在測試分支違反一條原則，檢查要失敗。",
+     "basis": "SRC-04「把決策變成自動檢查」；CLAUDE.md"
+    },
+    {
+     "id": "RS-F-04",
+     "text": "每次發布都有版本號（主版號.次版號.修訂號）和寫給使用者看的變更說明；App 畫面、README、發布紀錄三處的版本號一致。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "比對三處版本號。",
+     "basis": "SRC-12；SRC-11；S01 Q39；S02 缺口 A12"
+    },
+    {
+     "id": "RS-F-05",
+     "text": "新增或修改畫面時，路標、夜巡、小綠人三種外觀都要檢查（含 RS-D-01、RS-D-02 的對比量測）並留下紀錄；對比不足時只調整該外觀的顏色變數，不取消外觀。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "發布紀錄有三種外觀的檢查結果或截圖，以及對比量測數字。",
+     "basis": "CLAUDE.md；S01 Q28",
+     "original_text": "新增或修改畫面時，路標、夜巡、小綠人三種外觀都要檢查並留下紀錄。",
+     "note": "IMP-R1 衝突 9、IMP-R2 衝突 9、IMP-R3 衝突 10；依 GAP-13 的決定。"
+    },
+    {
+     "id": "RS-F-06",
+     "text": "每個任務都寫「完成的定義」與「使用者怎麼自己驗證」（看哪個檔案、跑什麼指令、比對什麼）。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "抽查任務，兩個欄位都要有內容。",
+     "basis": "S01 Q43；docs/planning/FORMAT.md 第 3 節"
+    },
+    {
+     "id": "RS-F-07",
+     "text": "自動測試通過之後，還要在 iPhone 實機用真實情境驗收才算完成；沒有實機測過的功能要標示「未實機確認」；需要使用者本人做的實測集中成每週實測清單，不阻擋其他工作。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "功能清單的每一項都有「實機確認日期」或「未實機確認」。",
+     "basis": "S01 Q35；S02 缺口 A02、A07",
+     "original_text": "自動測試通過之後，還要在 iPhone 實機用真實情境驗收才算完成；沒有實機測過的功能要標示「未實機確認」。",
+     "note": "IMP-R1 衝突 7、IMP-R2 衝突 1、IMP-R3 衝突 6；依 GAP-07 的決定。"
+    },
+    {
+     "id": "RS-F-08",
+     "text": "測試資料只用假資料（例如王小明、A123456789），repo 與對話中不放真實個資。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "搜尋 repo，不得出現真實姓名、身分證字號、電話。",
+     "basis": "CLAUDE.md"
+    }
+   ]
+  },
+  {
+   "id": "RS-G",
+   "name": "資料治理（法規與縣市規格）",
+   "purpose": "法規和各縣市表單會變，資料要查得到來源、知道多久沒更新。",
+   "source_ids": [
+    "SRC-10",
+    "SRC-14",
+    "SRC-17",
+    "SRC-03"
+   ],
+   "rules": [
+    {
+     "id": "RS-G-01",
+     "text": "法規、縣市規格、文字範本一律寫在資料檔，不寫死在程式裡。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "程式裡搜尋不到條號、縣市網址或範本句子。",
+     "basis": "CLAUDE.md"
+    },
+    {
+     "id": "RS-G-02",
+     "text": "資料檔的每一筆都有來源網址與查證日期。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "用程式檢查每一筆都有這兩個欄位。",
+     "basis": "CLAUDE.md；S01 Q08"
+    },
+    {
+     "id": "RS-G-03",
+     "text": "查證日期超過 90 天的資料，App 要顯示「這份資料可能過期」；每季重新查證一次。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "把一筆資料的日期改成 100 天前，App 應顯示提醒。",
+     "basis": "S01 Q08；S02 缺口 A05"
+    },
+    {
+     "id": "RS-G-04",
+     "text": "每筆資料標示確認程度：官方網站親自確認、第三方來源、推論；不是親自確認的，App 要提醒使用者以官方網站為準。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品",
+     "check": "資料檔有「確認程度」欄位，且只用這三種值。",
+     "basis": "docs/RESEARCH.md 的 ✅ ⚠️ ❓ 標記；S02 缺口 A02、A06"
+    },
+    {
+     "id": "RS-G-05",
+     "text": "還不知道欄位的縣市（包含桃園第二步表單）不能假裝支援：不提供自動填表，只顯示官方網址；但仍提供 7 天期限、檢舉單 9 項內容、違規事實說明與逐欄複製。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "選一個只有網址的縣市，App 不應出現自動填表按鈕，但要顯示最後送出日與可以複製的檢舉單內容。",
+     "basis": "S02 缺口 A03、A06；AGENT-BRIEF 共同規則 7",
+     "original_text": "還不知道欄位的縣市（包含桃園第二步表單）不能假裝支援：只顯示官方網址與通用清單，不提供自動填表。",
+     "note": "IMP-R1 衝突 8（未支援的縣市要不要算期限）；依 GAP-06 的決定。"
+    },
+    {
+     "id": "RS-G-06",
+     "text": "取自其他開源專案的資料（例如取自 iroowu 的 taiwan_towns.geojson 與縣市規格）要註明出處與授權名稱，並依授權要求保留著作權聲明。",
+     "reader_agreement": 2,
+     "readers": "IMP-R1:適用、IMP-R2:不適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品",
+     "check": "資料檔或 README 有出處、授權名稱與著作權聲明。",
+     "basis": "SRC-10（MIT 授權）；docs/RESEARCH.md 2.4",
+     "original_text": "取自其他開源專案的資料要註明出處與授權。",
+     "note": "分歧裁決（2／3 適用）：IMP-R2 認為資料都是自行整理，但 prototype/README.md 寫明 taiwan_towns.geojson 取自 iroowu（MIT），docs/RESEARCH.md 也寫臺北、桃園規格來自 iroowu，所以現在就適用。"
+    },
+    {
+     "id": "RS-G-07",
+     "text": "使用者回報「官方表單和 App 不一樣」時，要有固定的紀錄方式，並在下一個版本更新資料檔與查證日期。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品與規劃",
+     "check": "規劃裡有回報流程與負責的人。",
+     "basis": "S01 Q08、Q36"
+    }
+   ]
+  },
+  {
+   "id": "RS-H",
+   "name": "溝通與流程（給使用者看得懂、不用使用者盯著）",
+   "purpose": "文件和畫面讓不懂技術的人看得懂；流程照格式走、數字可以重算。",
+   "source_ids": [
+    "SRC-05",
+    "SRC-02"
+   ],
+   "rules": [
+    {
+     "id": "RS-H-01",
+     "text": "所有文件、畫面文字、回報都用繁體中文（台灣用語），一步一步寫；必要的術語第一次出現時附白話解釋。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品與規劃",
+     "check": "抽查文件，術語第一次出現處有解釋。",
+     "basis": "CLAUDE.md；S01 Q29、Q40；SRC-05「Guide-level explanation」"
+    },
+    {
+     "id": "RS-H-02",
+     "text": "規劃與實作中需要選擇時，採用建議值並寫下理由，不停下來問使用者；每個採用的建議值都列出題號，方便使用者之後更改；需要使用者本人操作的事（例如實機驗收）不算「停下來問」，改排進每週實測清單。",
+     "reader_agreement": 2,
+     "readers": "IMP-R1:不適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "修改",
+     "scope": "產品與規劃",
+     "check": "規劃裡每個建議值都有理由與題號。",
+     "basis": "S01 Q42",
+     "original_text": "需要選擇時採用建議值並寫下理由，不停下來問使用者；每個採用的建議值都列出題號，方便使用者之後更改。",
+     "note": "分歧裁決（2／3 適用）：保留，範圍擴大到實作；和 RS-F-07 的取捨依 GAP-07 寫進條文。"
+    },
+    {
+     "id": "RS-H-03",
+     "text": "每個步驟分開交付，檔案完全照 FORMAT.md 的格式，並通過 verify-planning.mjs。",
+     "reader_agreement": 1,
+     "readers": "IMP-R1:不適用、IMP-R2:適用、IMP-R3:不適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "執行驗證程式，全部通過。",
+     "basis": "S01 Q43；docs/planning/FORMAT.md",
+     "note": "分歧裁決（1／3 適用）：保留，範圍標為「規劃」。不影響 App，但 S06～S17 仍要照做，S16 的「格式問題扣分」也以它為依據；迭代評分時不當成區分好壞的條件。"
+    },
+    {
+     "id": "RS-H-04",
+     "text": "分數、權重、總分都用 FORMAT.md 第 5 節的公式計算，任何人拿到資料檔都能重算出同樣的數字。",
+     "reader_agreement": 1,
+     "readers": "IMP-R1:不適用、IMP-R2:適用、IMP-R3:不適用",
+     "decision": "保留",
+     "scope": "規劃",
+     "check": "驗證程式重算的結果與檔案一致。",
+     "basis": "docs/planning/FORMAT.md 第 5 節；AGENT-BRIEF 共同規則 4",
+     "note": "分歧裁決（1／3 適用）：保留，範圍標為「規劃」。S08～S12 的評分要靠它才能被重算；迭代評分時不當成區分好壞的條件。"
+    },
+    {
+     "id": "RS-H-05",
+     "text": "不確定的事要寫「不確定」和原因，不編造；引用外部來源附網址，GitHub 來源附 40 碼 commit。",
+     "reader_agreement": 3,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
+     "decision": "保留",
+     "scope": "產品與規劃",
+     "check": "抽查引用，都有網址或 commit。",
+     "basis": "AGENT-BRIEF 共同規則 6、7"
+    },
+    {
+     "id": "RS-H-06",
+     "text": "上傳到 GitHub 的所有檔案（規劃檔、程式、說明文件）都不寫模型名稱，只寫角色代號。",
+     "reader_agreement": 2,
+     "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:不適用",
+     "decision": "修改",
+     "scope": "產品與規劃",
+     "check": "驗證程式的禁用字檢查通過；再用 git grep 搜尋整個 repo。",
+     "basis": "docs/planning/FORMAT.md 第 2 節",
+     "original_text": "上傳到 GitHub 的檔案不寫模型名稱，只寫角色代號。",
+     "note": "分歧裁決（2／3 適用）：範圍是所有上傳的檔案，不只規劃檔（IMP-R3 的讀法太窄）。"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "rule_sets": 8,
+  "rules": 61,
+  "kept_unchanged": 43,
+  "modified": 18,
+  "deleted": 0,
+  "agreement_3": 54,
+  "agreement_2": 5,
+  "agreement_1": 2,
+  "agreement_0": 0
+ }
+}
