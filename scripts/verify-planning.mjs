@@ -198,7 +198,10 @@ const checkers = {
       add(stepId, `CHK-${n} 欄位齊全`, c.check === `CHK-${n}` && c.step === stepId && isStr(c.standard) && Array.isArray(c.issues));
       // 檢查者另外獨立重評時（independent_total），兩個分數都要達到門檻才算達標
       const indep = typeof c.independent_total === 'number' ? c.independent_total : null;
-      add(stepId, `CHK-${n} 是否達標 = 分數 ≥ 門檻${indep != null ? '，且獨立重評 ≥ 門檻' : ''}`, c.pass === (c.score >= c.threshold && (indep == null || indep >= c.threshold)), `${c.score}${indep != null ? '、' + indep : ''} / ${c.threshold}`);
+      // 檢查者有逐一判定門檻（gates）時，門檻全過才算達標
+      const gatesOk = c.gates ? Object.values(c.gates).every(Boolean) : true;
+      add(stepId, `CHK-${n} 是否達標 = 分數 ≥ 門檻${indep != null ? '，且獨立重評 ≥ 門檻' : ''}${c.gates ? '，且門檻全過' : ''}`, c.pass === (gatesOk && c.score >= c.threshold && (indep == null || indep >= c.threshold)), `${c.score}${indep != null ? '、' + indep : ''} / ${c.threshold}`);
+      if (c.scores && criteria) add(stepId, `CHK-${n} 自評分數重算相符`, near(c.score, totalOf(c.scores), 0.011), `${c.score} / ${totalOf(c.scores)}`);
       if (indep != null && criteria && c.independent_scores) add(stepId, `CHK-${n} 獨立重評的總分重算相符`, near(indep, totalOf(c.independent_scores), 0.011), `${indep} / ${totalOf(c.independent_scores)}`);
       if (criteria) add(stepId, `CHK-${n} 用的門檻 = criteria.json`, c.threshold === criteria.threshold, c.threshold);
     }
@@ -265,12 +268,23 @@ const checkers = {
     const c3 = exists(D('checks/CHK-3.json')) ? readJSON(D('checks/CHK-3.json')) : {};
     add('S16', '最終分數用的是 CHK-3 分數', near(f.chk3_score, c3.score, 0.011), `${f.chk3_score} / ${c3.score}`);
     add('S16', '最終分數 = CHK-3 − 2 × 格式問題數', near(f.final_score, f.chk3_score - 2 * f.format_issues, 0.011), `${f.final_score}`);
-    if (criteria) add('S16', '是否達標 = 最終分數 ≥ 門檻', f.pass === (f.final_score >= criteria.threshold) && f.threshold === criteria.threshold, `${f.final_score} / ${criteria.threshold}`);
+    const g3 = c3.gates ? Object.values(c3.gates).every(Boolean) : true;
+    if (criteria) add('S16', '是否達標 = 最終分數 ≥ 門檻（且 CHK-3 門檻全過）', f.pass === (g3 && f.final_score >= criteria.threshold) && f.threshold === criteria.threshold, `${f.final_score} / ${criteria.threshold}`);
+    add('S16', '格式問題數 = 驗證程式數到的 S01～S15 格式問題數', f.format_issues === fmtCount, `${f.format_issues} / ${fmtCount}`);
   },
   S17() {}
 };
 // criteria 會被後面的步驟用到：範圍外也先讀進來
 if (exists(D('criteria.json'))) criteria = readJSON(D('criteria.json'));
+// S16 要知道 S01～S15 的格式問題數：不論檢查範圍，S01～S15 的步驟檔都先檢查格式（只計數，不列入結果）
+const fmtCount = (() => {
+  let n = 0;
+  for (const st of steps) if (num(st.id) <= 15) for (const fl of st.files) {
+    if (parsed[fl.file] !== undefined) { n += formatIssues[`${st.id}:${fl.file}`] || 0; continue; }
+    const before = results.length; checkStepFile(st, fl); n += results.slice(before).filter(r => !r.ok).length; results.length = before;
+  }
+  return n;
+})();
 for (const st of steps) {
   if (!inScope(st.id)) continue;
   const n = num(st.id);
@@ -278,8 +292,6 @@ for (const st of steps) {
   else if (st.id === 'S07') checkers.checkStep('S07', 1);
   else if (n >= 8 && n <= 12) checkers.iteration(st.id, n - 7);
 }
-// S16 要知道 S01～S15 的格式問題數
-const fmtCount = Object.entries(formatIssues).filter(([k]) => num(k.slice(0, 3)) <= 15).reduce((a, [, v]) => a + v, 0);
 
 /* ---------- 輸出 ---------- */
 const failed = results.filter(r => !r.ok);
