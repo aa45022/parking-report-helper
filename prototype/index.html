@@ -367,8 +367,18 @@ ol.steps li .row { margin-top: 6px; }
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/exifreader@4.46.0/dist/exif-reader.js"></script>
+<script src="lib/dates.js"></script>
+<script src="lib/rules.js"></script>
+<script src="lib/crypto.js"></script>
+<script src="lib/location.js"></script>
+<script src="lib/report.js"></script>
+<script src="lib/photos.js"></script>
 <script>
 'use strict';
+
+/* ================= 拆出去的程式檔（prototype/lib/） ================= */
+if (!window.PRH || !PRH.makeZip) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">程式檔沒有載入完成，請重新整理頁面。</p>'); throw new Error('prototype/lib 載入失敗'); }
+const { addDays, dayDiff, fmtDate, shortDate, minutesBetween, checkId, normPlate, checkPlate, plateKey, splitPlate, distM, COUNTIES, parsePasted, openProfile, deriveKey, makeZip } = PRH;
 
 /* ================= 基本工具 ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -413,86 +423,11 @@ function nowTaipei() {
   const m = s.match(/(\d{4})-(\d{2})-(\d{2}),?\s*(\d{2}):(\d{2})/);
   return m ? { date: `${m[1]}-${m[2]}-${m[3]}`, time: `${m[4] === '24' ? '00' : m[4]}:${m[5]}` } : { date: todayTaipei(), time: '' };
 }
-function addDays(ymd, n) { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
-function dayDiff(a, b) { const pa = a.split('-').map(Number), pb = b.split('-').map(Number); return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000); }
-function fmtDate(ymd) { if (!ymd) return ''; const [y, m, d] = ymd.split('-'); return `${y}/${m}/${d}`; }
-function shortDate(ymd) { if (!ymd) return ''; const [, m, d] = ymd.split('-'); return `${Number(m)}/${Number(d)}`; }
-function minutesBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 60000); }
-function daysLeft(c) { return c.form.date ? dayDiff(todayTaipei(), addDays(c.form.date, 6)) : null; }
-
-/* ================= 身分證、車牌 ================= */
-const ID_LETTERS = { A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17, I: 34, J: 18, K: 19, L: 20, M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25, S: 26, T: 27, U: 28, V: 29, W: 32, X: 30, Y: 31, Z: 33 };
-function checkId(raw) {
-  const s = (raw || '').trim().toUpperCase();
-  if (!s) return { ok: null, msg: '' };
-  if (!/^[A-Z][1289]\d{8}$/.test(s)) return { ok: false, msg: '格式應為 1 個英文字母加 9 個數字' };
-  const n = ID_LETTERS[s[0]], w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
-  const digits = [Math.floor(n / 10), n % 10, ...s.slice(1).split('').map(Number)];
-  return digits.reduce((a, d, i) => a + d * w[i], 0) % 10 === 0 ? { ok: true, msg: '檢核碼正確' } : { ok: false, msg: '檢核碼不對，請再核對一次' };
-}
-function normPlate(raw) {
-  const s = (raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
-  if (s.includes('-')) return s;
-  for (const re of [/^([A-Z]{3})(\d{4})$/, /^([A-Z]{2})(\d{4})$/, /^(\d{4})([A-Z]{2})$/, /^([A-Z]{3})(\d{3})$/, /^(\d{3})([A-Z]{3})$/, /^(\d[A-Z])(\d{4})$/, /^([A-Z]{2})(\d{2,3})$/]) {
-    const m = s.match(re); if (m) return `${m[1]}-${m[2]}`;
-  }
-  return s;
-}
-function checkPlate(p) {
-  if (!p) return { ok: null, msg: '' };
-  const s = p.replace(/-/g, '');
-  if (/^[A-HJ-NP-Z]{3}\d{4}$/.test(s)) return { ok: true, msg: '新式車牌格式' };
-  if ([/^[A-Z]{2}\d{4}$/, /^\d{4}[A-Z]{2}$/, /^[A-Z]{3}\d{3}$/, /^\d{3}[A-Z]{3}$/, /^\d[A-Z]\d{4}$/, /^[A-Z]{2}\d{2,3}$/].some(r => r.test(s))) return { ok: true, msg: '舊式車牌格式' };
-  return { ok: false, msg: '格式少見，請再核對照片' };
-}
-const plateKey = p => (p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-function splitPlate(p) { const i = (p || '').indexOf('-'); return i < 0 ? [p || '', ''] : [p.slice(0, i), p.slice(i + 1)]; }
+function daysLeft(c) { return PRH.daysLeftOn(todayTaipei(), c.form.date); }
 
 /* ================= 地理 ================= */
-function inRing(pt, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) inside = !inside;
-  }
-  return inside;
-}
-function inPolygon(pt, poly) { if (!inRing(pt, poly[0])) return false; for (let k = 1; k < poly.length; k++) if (inRing(pt, poly[k])) return false; return true; }
 async function loadTowns() { if (!S.data.towns) { try { S.data.towns = await (await fetch('data/taiwan_towns.geojson')).json(); } catch (e) {} } return S.data.towns; }
-function locateTown(lat, lng) {
-  const fc = S.data.towns; if (!fc) return null;
-  const pt = [lng, lat];
-  for (const f of fc.features) {
-    const g = f.geometry; if (!g) continue;
-    const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
-    if (polys.some(p => inPolygon(pt, p))) return { county: f.properties.COUNTYNAME, town: f.properties.TOWNNAME };
-  }
-  return null;
-}
-function distM(a, b) {
-  const R = 6371000, toR = x => x * Math.PI / 180;
-  const dLat = toR(b.lat - a.lat), dLng = toR(b.lng - a.lng);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-const COUNTIES = ['臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣'];
-function parsePasted(text) {
-  const out = {};
-  const t = String(text || '');
-  const m = t.match(/(-?\d{1,2}\.\d{3,})\s*[,，]\s*(-?\d{2,3}\.\d{3,})/);
-  if (m) { const a = +m[1], b = +m[2]; if (a > 21 && a < 27 && b > 118 && b < 123) { out.lat = a; out.lng = b; } }
-  // 地址的縣市、區、路、門牌各自找，不管順序（Apple 地圖常是「路、區、市」的順序）
-  let s = t.replace(/https?:\/\/\S+/g, ' ').replace(/台(?=[北中南東])/g, '臺').replace(/中華民國|臺灣|台灣|Taiwan/gi, ' ');
-  const cm = s.match(new RegExp(COUNTIES.join('|')));
-  if (cm) { out.county = cm[0]; s = s.replace(cm[0], ' '); }
-  const nm = s.match(/(?:\d+巷)?(?:\d+弄)?\d+(?:之\d+)?號/);
-  if (nm) { out.number = nm[0]; s = s.replace(nm[0], ' '); }
-  const tm = s.match(/[一-鿿]{1,3}?[區鄉鎮市]/);
-  if (tm) { out.town = tm[0]; s = s.replace(tm[0], ' '); }
-  const rm = s.match(/[一-鿿]{1,10}?(?:路|街|大道)(?:[一二三四五六七八九十]段)?/);
-  if (rm) out.road = rm[0];
-  return out;
-}
+function locateTown(lat, lng) { return PRH.townAt(S.data.towns, lat, lng); }
 
 /* ================= 照片 ================= */
 async function readMeta(file) {
@@ -624,17 +559,7 @@ try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () =
 new MutationObserver(() => { if (!S.settings.skin) applySkin(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 /* ================= 判斷規則 ================= */
-function verdict(c = S.cur) {
-  const a = c.answers, V = S.data.vio;
-  if (!V) return { state: 'pending' };
-  if (a.vehicle === 'motorcycle') return { state: 'no', text: V.not_reportable.motorcycle };
-  if (a.place === 'arcade') return { state: 'no', text: V.not_reportable.arcade };
-  if (a.place === 'roadside') return { state: 'no', text: V.not_reportable.roadside };
-  if (!a.vehicle || !a.place || !a.driver) return { state: 'pending' };
-  const base = a.place === 'sidewalk' ? 'sidewalk' : 'crosswalk';
-  if (a.driver === 'present') return { state: 'warn', ruleId: base + '_temp_stop' };
-  return { state: 'yes', ruleId: base + '_parking' };
-}
+function verdict(c = S.cur) { return PRH.verdictFor(c.answers, S.data.vio); }
 const ruleOf = (c = S.cur) => { const v = verdict(c); return v.ruleId ? S.data.vio.rules[v.ruleId] : null; };
 const jurOf = (c = S.cur) => S.data.jur && S.data.jur.jurisdictions[c.form.county];
 const reportable = (c = S.cur) => ['yes', 'warn'].includes(verdict(c).state);
@@ -659,17 +584,10 @@ function defaultDistrict(county, town) {
   return J && J.district_options && J.district_options.includes(town) ? town : '';
 }
 function buildDesc(c = S.cur) {
-  const f = c.form, r = ruleOf(c), a = c.answers;
+  const r = ruleOf(c);
   if (!r) return '';
-  const temp = verdict(c).state === 'warn';
-  const driver = a.driver === 'absent' ? '駕駛座無人，' : a.driver === 'present' ? '駕駛人在車上，' : '';
-  let s = `${f.vdesc || '車輛'} ${f.plate || '（車牌）'} ${temp ? '臨時停車' : '停放'}於${locText(c) || '（地點）'}之${r.place_word}上，${driver}占用${r.place_word}妨礙行人通行。`;
-  if (c.photos.length) {
-    const iv = intervalMinutes(c);
-    s += c.photos.map((p, i) => p.role === 'interval' && iv != null ? `照片${i + 1}為${iv}分鐘後同一位置` : `照片${i + 1}為${{ overview: '全景', plate: '車牌', driver_seat: '駕駛座', interval: '補拍', landmark: '門牌', other: '現場' }[p.role]}`).join('、') + '。';
-  }
-  const max = (jurOf(c) || {}).description_max_length || 200;
-  return s.length > max ? s.slice(0, max) : s;
+  return PRH.buildDescription({ vdesc: c.form.vdesc, plate: c.form.plate, temp: verdict(c).state === 'warn', location: locText(c), placeWord: r.place_word, driver: c.answers.driver,
+    photoRoles: c.photos.map(p => p.role), intervalMin: c.photos.length ? intervalMinutes(c) : null, maxLength: (jurOf(c) || {}).description_max_length || 200 });
 }
 function evidenceAuto(c = S.cur) {
   const ev = (c.ai && c.ai.evidence) || {}, iv = intervalMinutes(c);
@@ -798,10 +716,7 @@ async function loadCaseFiles(c) {
   return n;
 }
 function forgetPhotos(c) { for (const p of c.photos) { PhotoDB.del(p.id); delete S.files[p.id]; p.stored = false; } }
-function photosExpired(c) {
-  const r = S.settings.photoRetention;
-  return (r === 'result' && !!c.result) || (r === '60d' && Date.now() - Date.parse(c.createdAt) > 60 * 864e5);
-}
+function photosExpired(c) { return PRH.photosExpiredAt(c, S.settings.photoRetention, Date.now()); }
 /* 依「照片存放」設定刪掉到期的照片，並清掉沒有對應案件的照片 */
 async function photoHousekeeping() {
   const keep = new Set(S.cur.photos.map(p => p.id)); let changed = false;
@@ -824,33 +739,7 @@ async function exportable(p) {
   const c = await renderScaled(b, 4096);
   return { blob: await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)), ext: 'jpg' };
 }
-function photoFilename(c, p, i, ext) {
-  const stamp = (p.takenAt || '').slice(0, 16).replace(/[-:]/g, '').replace('T', '_') || todayTaipei().replace(/-/g, '');
-  return `${plateKey(c.form.plate) ? c.form.plate : 'PRH'}_${stamp}_${i + 1}.${ext}`;
-}
-/* 最簡單的 ZIP（不壓縮，照片本來就壓縮過），一次存好全部照片 */
-const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-async function makeZip(entries) {
-  const enc = new TextEncoder(), parts = [], central = [];
-  const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
-  let offset = 0;
-  for (const e of entries) {
-    const data = new Uint8Array(await e.blob.arrayBuffer()), name = enc.encode(e.name), crc = crc32(data);
-    const h = new DataView(new ArrayBuffer(30));
-    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, time, true); h.setUint16(12, date, true);
-    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
-    parts.push(h, name, data);
-    const ch = new DataView(new ArrayBuffer(46));
-    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true);
-    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
-    central.push(ch, name);
-    offset += 30 + name.length + data.length;
-  }
-  const size = central.reduce((a, x) => a + x.byteLength, 0), end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true); end.setUint32(12, size, true); end.setUint32(16, offset, true);
-  return new Blob([...parts, ...central, end], { type: 'application/zip' });
-}
+function photoFilename(c, p, i, ext) { return PRH.photoFilenameFor(c.form.plate, p.takenAt, i, ext, todayTaipei()); }
 async function savePhoto(c, p) {
   try {
     const x = await exportable(p);
@@ -886,22 +775,7 @@ async function saveFile(filename, data) {
  * 用隱私密碼經 PBKDF2（60 萬次）產生金鑰，再用 AES-GCM 加密個人資料。
  * 手機裡只存加密後的內容；密碼和金鑰都不會儲存，只在解鎖期間留在記憶體。 */
 const CRYPTO_OK = !!(window.crypto && crypto.subtle && window.TextEncoder);
-const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function deriveKey(pin, salt) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
-async function sealProfile(profile, key, salt) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(profile)));
-  return { enc: 1, kdf: 'PBKDF2-SHA256-600000', salt: b64(salt), iv: b64(iv), data: b64(data), filled: isFilled(profile) };
-}
-async function openProfile(blob, pin) {
-  const salt = unb64(blob.salt), key = await deriveKey(pin, salt);
-  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.data));
-  return { profile: JSON.parse(new TextDecoder().decode(plain)), key, salt };
-}
+async function sealProfile(profile, key, salt) { return PRH.sealProfileData(profile, key, salt, isFilled(profile)); }
 async function persistProfile() {
   const P = { ...S.profile };
   if (S.settings.storeId === false) P.idNumber = '';
@@ -1761,14 +1635,8 @@ function savePlace() {
 
 /* ---- 第 4 步：送出 ---- */
 function fieldValue(src) {
-  const f = S.cur.form, P = S.profile, J = jurOf() || {}, v = verdict(), r = ruleOf();
-  const [front, back] = splitPlate(f.plate);
-  return ({
-    'profile.name': P.name, 'profile.idNumber': S.settings.storeId === false ? '' : P.idNumber, 'profile.phone': P.phone, 'profile.email': P.email, 'profile.address': P.address,
-    'case.date': fmtDate(f.date), 'case.time': f.time, 'case.districtLabel': f.districtLabel || f.town, 'case.road': f.road, 'case.locationDetail': f.detail,
-    'case.vehicleTypeLabel': J.vehicle_type_label || '', 'case.plateFront': front, 'case.plateBack': back, 'case.plate': f.plate,
-    'case.violationLabel': J.violation_labels && v.ruleId ? J.violation_labels[v.ruleId] : r ? r.name : '', 'case.description': f.desc, 'case.fullLocation': locText()
-  })[src] || '';
+  const r = ruleOf();
+  return PRH.fieldValueFrom(src, { form: S.cur.form, profile: S.profile, storeId: S.settings.storeId, jur: jurOf(), ruleId: verdict().ruleId, ruleName: r ? r.name : '', location: locText() });
 }
 const GENERIC_KEYS = ['profile.name', 'profile.idNumber', 'profile.phone', 'profile.email', 'profile.address', 'case.date', 'case.time', 'case.districtLabel', 'case.road', 'case.locationDetail', 'case.fullLocation', 'case.plate', 'case.violationLabel', 'case.description'];
 const GENERIC_LABELS = { 'profile.name': '姓名', 'profile.idNumber': '身分證字號', 'profile.phone': '電話', 'profile.email': '電子信箱', 'profile.address': '地址', 'case.date': '違規日期', 'case.time': '違規時間', 'case.districtLabel': '鄉鎮市區', 'case.road': '路段', 'case.locationDetail': '門牌或地點說明', 'case.fullLocation': '違規地點', 'case.plate': '車牌', 'case.violationLabel': '違規事實', 'case.description': '說明' };
@@ -1777,22 +1645,7 @@ function submitFields() {
   if (J) return J.steps.flatMap(s => s.fields.map(fd => ({ ...fd, step: s.title })));
   return GENERIC_KEYS.map(k => ({ label: GENERIC_LABELS[k], source: k, step: '通用資料' }));
 }
-function autofillPayload() {
-  const f = S.cur.form;
-  let keys = submitFields().map(x => x.source).filter(s => s !== 'static');
-  if (keys.includes('case.plateFront')) keys = keys.filter(k => k !== 'case.plateFront' && k !== 'case.plateBack').concat('case.plate');
-  const [, m, d] = (f.date || '').split('-').map(Number), [hh, mm] = (f.time || '').split(':').map(Number);
-  const fields = S.data.fill.fields.filter(x => keys.includes(x.source)).map(x => {
-    const o = { name: x.name, labels: x.labels, value: fieldValue(x.source) };
-    if (x.prefer) o.prefer = x.prefer;
-    if (x.kind) o.kind = x.kind;
-    if (x.kind === 'date') Object.assign(o, { iso: f.date, m, d });
-    if (x.kind === 'time') Object.assign(o, { h: hh, min: mm });
-    if (x.kind === 'plate') o.parts = splitPlate(f.plate);
-    return o;
-  }).filter(o => o.value);
-  return JSON.stringify({ app: 'prh', v: 1, site: f.county, fields });
-}
+function autofillPayload() { return PRH.autofillPayloadFrom(S.cur.form, submitFields().map(x => x.source), S.data.fill.fields, fieldValue); }
 function step4(v) {
   const c = S.cur, f = c.form;
   const back = () => actionbar(el('button', { class: 'btn', type: 'button', onclick: () => toStep(3) }, icon('back', 18), '回檢舉單'));
