@@ -150,7 +150,7 @@
    "read_files": [
     "只取得 commit，內容以官方網站 https://keepachangelog.com/zh-TW/1.1.0/ 為準（本次確認可連線）"
    ],
-   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "verified": "2026-12-16 以 git ls-remote 取得 commit，未複製；內容以官方網站為準",
    "license": "MIT"
   },
   {
@@ -162,7 +162,7 @@
    "read_files": [
     "只取得 commit，內容以官方網站 https://semver.org/lang/zh-TW/ 為準（本次確認可連線）"
    ],
-   "verified": "2026-12-16 以 git clone --depth 1 讀取",
+   "verified": "2026-12-16 以 git ls-remote 取得 commit，未複製；內容以官方網站為準",
    "license": "CC BY 3.0"
   },
   {
@@ -296,7 +296,10 @@
     "SRC-01",
     "SRC-03",
     "SRC-02",
-    "SRC-06"
+    "SRC-06",
+    "SRC-04",
+    "SRC-05",
+    "SRC-07"
    ],
    "local_sources": [
     "docs/planning/FORMAT.md",
@@ -798,5 +801,8 @@
   "methods_evaluated": 7,
   "rule_sets": 8,
   "rules": 61
- }
+ },
+ "corrections": [
+  "2026-12-16（S07 審查後）：依 CHK-1 的 K11、K22 更正。RS-A 的 source_ids 補上 SRC-04、SRC-05、SRC-07（RS-A-07、RS-A-08 的依據有引用）；SRC-11、SRC-12 的 verified 改為只取得 commit、未複製。規則條文與編號沒有變動。"
+ ]
 }
