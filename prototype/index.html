@@ -964,7 +964,7 @@ function toStep(n) { S.focus = false; S.step = n; S.ui.photo = null; render(); w
 function startNew() {
   S.cur = newCase(); S.files = {}; S.isSample = false; S.timer = { start: null, fired: false }; S.tempId = {};
   S.ui = { open: {}, photo: null, camRole: null, busy: '' }; S.aiMsg = ''; S.aiErr = false;
-  go('report', { step: 1 });
+  go('report', { step: photoFirst() ? 2 : 1 });
 }
 async function openCase(id) {
   const c = S.cases.find(x => x.id === id); if (!c) return;
@@ -1042,7 +1042,7 @@ function hotspots() {
 function renderReport(v) {
   const c = S.cur;
   if (S.isSample) v.append(el('div', { class: 'banner', text: '這是範例，不是真實案件。按「新的一件」開始。' }));
-  const maxStep = reportable(c) ? 4 : 1;
+  const maxStep = reportable(c) ? 4 : photoFirst(c) && verdict(c).state === 'pending' ? 3 : 1;
   if (S.step > maxStep) S.step = 1;
   const n = ROLE_ORDER.filter(r => c.photos.some(p => p.role === r)).length;
   v.append(el('div', { class: 'flowhead' },
@@ -1271,7 +1271,7 @@ function openLibrary() { const i = $('#lib-input'); i.value = ''; i.click(); }
 async function addFiles(fileList, source, role) {
   const files = [...fileList]; if (!files.length) return;
   if (S.isSample) { S.cur = newCase(); S.isSample = false; }
-  if (S.view !== 'report') go('report', { step: reportable() ? 2 : 1 });
+  if (S.view !== 'report') go('report', { step: reportable() || photoFirst() ? 2 : 1 });
   S.ui.busy = '讀取照片中…'; render();
   const c = S.cur, fresh = [];
   for (const f of files) {
@@ -1353,6 +1353,9 @@ retake 請列出還在現場的話建議補拍什麼（每項一句，最多 3 �
 plate_candidates 最多 3 個，依可能性排序；confidence 介於 0 到 1。`;
 }
 const canAi = () => !!S.sample && S.sampleImgMax > 0;
+/* 拍照優先：可以請 Claude 判讀時，先拍照；「能不能檢舉」的 3 個問題由 Claude 從照片判斷，看不出來的才問你 */
+const photoFirst = (c = S.cur) => canAi() && !S.isSample && S.settings.photoFirst !== false && c.status === 'draft';
+const AI_ANSWER = { vehicle: { car: 'car', motorcycle: 'motorcycle' }, place: { sidewalk: 'sidewalk', crosswalk: 'crosswalk', arcade: 'arcade', roadside: 'roadside' }, driver: { no: 'absent', yes: 'present', unknown: 'unknown' } };
 const AI_PRIORITY = { overview: 0, plate: 1, driver_seat: 2, landmark: 3, interval: 4, other: 5 };
 /* 送給 Claude 的照片最多 4 張：超過時優先挑全景、車牌、駕駛座、門牌，再依拍攝順序排回去 */
 function usablePhotos(c = S.cur) {
@@ -1406,6 +1409,9 @@ function applyAi(r, used) {
   }
   if (r.road_text && !f.road) { f.road = String(r.road_text); f.locSource = 'ai'; }
   if (r.house_number_text && !f.detail) f.detail = String(r.house_number_text).replace(/前$/, '') + '前';
+  const a = c.answers, src = { vehicle: r.vehicle_class, place: r.location_type, driver: r.driver_present };
+  c.aiAnswered = c.aiAnswered || {};
+  for (const k of ['vehicle', 'place', 'driver']) { const v = AI_ANSWER[k][src[k]]; if (!a[k] && v) { a[k] = v; c.aiAnswered[k] = true; } }
 }
 function paintAi() {
   const box = $('#ai-box'); if (!box) return;
@@ -1428,6 +1434,9 @@ function paintAi() {
     const drv = tr({ yes: '駕駛座有人', no: '駕駛座沒人' }, r.driver_present); if (drv) bits.push(drv);
     const card = el('div', { class: 'card' }, el('h3', {}, el('span', { style: 'color:var(--accent-text)' }, icon('spark', 20)), 'Claude 看過照片了'),
       el('p', { class: 'hint', text: [bits.join('，'), r.notes].filter(Boolean).join('。') || '判讀完成，請核對下面的檢舉單。' }));
+    const auto = Object.keys(c.aiAnswered || {}).filter(k => c.aiAnswered[k] && a[k]);
+    if (auto.length) card.append(note('info', '「能不能檢舉」由 Claude 從照片判斷', auto.map(k => { const q = QUESTIONS.find(x => x.key === k), o = q.options.find(x => x[0] === a[k]); return `${q.label}：${o ? o[1] : ''}`; }).join('、') + '。不對的話按「改答案」。',
+      el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => toStep(1) }, '改答案'))));
     if (Array.isArray(r.retake) && r.retake.length) card.append(note('warn', '還在現場的話，建議補拍', ...r.retake.slice(0, 3).map(String)));
     if (r.vehicle_class === 'motorcycle' && a.vehicle === 'car') card.append(note('no', 'Claude 認為這是機車', '機車目前不能由民眾檢舉，請再確認。'));
     if (['arcade', 'roadside'].includes(r.location_type) && ['sidewalk', 'crosswalk'].includes(a.place)) card.append(note('warn', '停放位置可能不符', '騎樓或路邊違停不能檢舉，請再確認照片。'));
@@ -1443,9 +1452,24 @@ function paintAi() {
   }
 }
 const ROWS = [['plate', '車牌'], ['vehicle', '車輛'], ['place', '地點'], ['time', '時間'], ['rule', '違規'], ['desc', '說明']];
+/* 拍照優先時，第 3 步上方顯示「能不能檢舉」：判斷中、看不出來的問題（點一下回答）、或不能檢舉 */
+function verdictBox(c) {
+  const vd = verdict(c);
+  if (vd.state === 'no') return el('div', { class: 'stack' }, el('div', { class: 'verdict no' }, el('span', { class: 'vic' }, icon('x', 26, 3)), el('b', { text: '這種情況不能由民眾檢舉' }), el('p', { text: vd.text })),
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => toStep(1) }, '答案不對？自己回答'), el('a', { class: 'btn', href: 'tel:110' }, '撥打 110')));
+  if (vd.state !== 'pending') return null;
+  if (S.aiCtl) return note('info', 'Claude 正在判斷能不能檢舉', '看完照片會自動回答「車輛、位置、駕駛」三個問題。');
+  const q = QUESTIONS.find(x => !c.answers[x.key]);
+  if (!q) return null;
+  return el('div', { class: 'card' }, el('h3', { text: (c.ai ? 'Claude 看不出來，請點一下：' : '請點一下：') + q.title }),
+    el('div', { class: 'tiles' + (q.options.length === 3 ? ' three' : '') }, q.options.map(([val, label, sub, ic, bad]) =>
+      el('button', { class: 'tile', type: 'button', onclick: () => { c.answers[q.key] = val; save(); render(); } },
+        el('span', { class: 'pic' + (bad ? ' no' : '') }, icon(ic, 30)), el('b', { text: label }), sub ? el('small', { text: sub }) : null))));
+}
 function step3(v) {
   v.append(el('div', { id: 'ai-box', class: 'stack' }));
   const J = jurOf(), c = S.cur;
+  const vb = verdictBox(c); if (vb) v.append(vb);
   v.append(el('div', { class: 'ticket' },
     el('div', { class: 'head' }, el('b', { text: '檢舉單' }), el('span', { id: 't-agency', text: J ? J.agency : c.form.county ? `${c.form.county}警察局` : '依地點選警察局' })),
     el('div', { class: 'body' }, el('div', { id: 't-warn', class: 'stack' }), ...ROWS.map(([k, label]) => trow(k, label))),
@@ -1453,7 +1477,7 @@ function step3(v) {
     el('div', { class: 'body' }, el('b', { text: '證據' }), el('div', { id: 't-ev', class: 'evchips' }), el('div', { id: 't-deadline', class: 'stack' }))));
   v.append(actionbar(
     el('button', { class: 'btn', type: 'button', onclick: () => toStep(2) }, icon('back', 18), '拍照'),
-    el('button', { class: 'btn primary', type: 'button', onclick: () => toStep(4) }, '下一步：送出', icon('arrow', 18))));
+    el('button', { class: 'btn primary', type: 'button', disabled: !reportable(c), onclick: () => toStep(4) }, '下一步：送出', icon('arrow', 18))));
   paintAi();
   refreshTicket();
 }

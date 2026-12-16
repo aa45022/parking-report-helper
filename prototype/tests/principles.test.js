@@ -42,11 +42,9 @@ const serialize = call => JSON.stringify({ prompt: call.prompt, options: Object.
   S().sample = fakeSample; S().sampleImgMax = 4;
   S().profile = { ...FAKE };
 
-  // 判讀照片：拍兩張、回答三題，再請 Claude 判讀
+  // 判讀照片：拍兩張（拍照優先：不先回答問題），再請 Claude 判讀
   click('我看到違停', '.cta-btn');
   await pick('#cam-input', [file('gps.jpg', 'image.jpg')]);
-  click('汽車', '.tile'); click('斑馬線', '.tile'); click('沒人', '.tile');
-  click('下一步：拍照');
   await pick('#lib-input', [file('stripped.jpg', 'b.jpg')]);
   S().cur.form.plate = 'ABC-1234';
   await w.__T.runAi();

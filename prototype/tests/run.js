@@ -15,6 +15,7 @@ const CATEGORIES = [
   ['版本號三處一致', 'version.test.js'],
   ['不可違反原則', 'principles.test.js'],
   ['個資保存與清除', 'privacy-store.test.js'],
+  ['只拍照流程', 'quick-flow.test.js'],
 ];
 
 const failed = [];
