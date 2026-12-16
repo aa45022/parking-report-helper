@@ -88,7 +88,7 @@ async function photoCase(county, town, n = 2) {
     t.click('下一步：送出'); eq(t.$('#ds-level').textContent, '第三方來源');
     const o = await submitPage({ county: '臺北市', town: '信義區', road: '市府路' }, D('2026-12-16'), S => { S.data.jur.jurisdictions['臺北市'].site_test.date = '2026-12-20'; });
     o.click('下一步：送出'); eq(o.$('#ds-level').textContent, '官方網站親自確認');
-    const g = await submitPage({ county: '臺東縣', town: '臺東市', road: '中華路' }, D('2026-12-16'), S => { delete S.data.channels.counties['臺東縣']; });
+    const g = await submitPage({ county: '臺東縣', town: '臺東市', road: '中華路' }, D('2026-12-16'), S => { delete S.data.channels.counties['臺東縣']; delete S.data.jur.jurisdictions['臺東縣']; });
     g.click('下一步：送出'); eq(g.$('#ds-level').textContent, '推論');
   });
   await test('隱私說明頁寫明原檔含拍攝時間與位置、由你自己上傳；壓印副本只存在 App', async () => {

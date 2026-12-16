@@ -22,6 +22,7 @@ const CATEGORIES = [
   ['成案率與檢舉單檢查', 'outcomes.test.js'],
   ['資料治理與縣市擴充', 'governance.test.js'],
   ['名詞表', 'glossary.test.js'],
+  ['全部縣市試用', 'counties.test.js'],
 ];
 
 const failed = [];

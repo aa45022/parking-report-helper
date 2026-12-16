@@ -5,10 +5,15 @@
  * 貼上 App 複製的「自動填表資料」，程式依欄位標籤找到對應的格子並填入。
  *
  * 原則：不填驗證碼、不勾同意條款、不上傳檔案、不按送出。
+ * 第 2 版（2026-12-16）：全部縣市試用。違規事實找不到原文時用關鍵字與條號比對；違規事實是單選框或勾選框時勾那一項
+ * （標籤像「同意、閱讀、聲明」的一律不碰）；「縣市」小選單；選了行政區才出現的路段選單，會自動再試兩次。
  */
 (function () {
   'use strict';
-  var SKIP = /驗證碼|captcha|密碼|password|附件|上傳|檔案/i;
+  var SKIP = /驗證碼|認證碼|captcha|vaildcode|validcode|人機|密碼|password|附件|上傳|檔案/i;
+  var CONSENT = /同意|閱讀|聲明|確認|個資|已詳|保證|切結|注意事項/;
+  var ADDRESS = /地址|住址|通訊|戶籍|居住/;
+  var RETRY_MS = [700, 1600];
   var PANEL_ID = 'prh-autofill-panel';
 
   function norm(s) {
@@ -105,11 +110,34 @@
       return null;
     }
     var v = norm(f.value);
-    if (!v) return null;
-    for (i = 0; i < opts.length; i++) if (norm(opts[i].text) === v || norm(opts[i].value) === v) return opts[i];
+    if (!v && !f.match) return null;
+    if (v) for (i = 0; i < opts.length; i++) if (norm(opts[i].text) === v || norm(opts[i].value) === v) return opts[i];
     if (f.kind === 'time') return null; // 時間只接受完全相同，避免「14:32」誤選到「14」
-    for (i = 0; i < opts.length; i++) { var o = norm(opts[i].text); if (o.length >= 2 && (o.indexOf(v) >= 0 || v.indexOf(o) >= 0)) return opts[i]; }
+    var minLen = f.kind === 'choice' ? 6 : 2; // 違規事實不接受太短的選項，避免「停車」這種字誤選
+    if (v) for (i = 0; i < opts.length; i++) { var o = norm(opts[i].text); if (o.length >= minLen && (o.indexOf(v) >= 0 || v.indexOf(o) >= 0)) return opts[i]; }
+    if (f.match) {
+      for (i = 0; i < opts.length; i++) if (keywordHit(opts[i].text, f.match)) return opts[i];
+      for (i = 0; i < opts.length; i++) if (codeHit(opts[i].text, f.match)) return opts[i];
+    }
     return null;
+  }
+
+  /* 關鍵字：all 每一組至少有一個詞、none 一個都不能有（資料在 data/autofill.json 的 violation_match） */
+  function noneHit(t, m) { return (m.none || []).some(function (w) { return t.indexOf(norm(w)) >= 0; }); }
+  function keywordHit(text, m) {
+    var t = norm(text);
+    if (!m.all || !m.all.length || noneHit(t, m)) return false;
+    return m.all.every(function (group) { return group.some(function (w) { return t.indexOf(norm(w)) >= 0; }); });
+  }
+  /* 條號：例如 56-1-1，後面不能再接數字（避免 56-1-10 身障車位） */
+  function codeHit(text, m) {
+    var t = norm(text);
+    if (noneHit(t, m)) return false;
+    return (m.codes || []).some(function (c) {
+      var k = norm(c), i = t.indexOf(k);
+      while (i >= 0) { if (!/[0-9]/.test(t.charAt(i + k.length))) return true; i = t.indexOf(k, i + 1); }
+      return false;
+    });
   }
 
   function looksLikeRange(sel, max) {
@@ -178,10 +206,49 @@
     el.style.backgroundColor = '#e3f3ea';
   }
 
-  function fill(data) {
+  /* 單選框、勾選框旁邊的文字 */
+  function choiceLabel(el) {
+    var t = [];
+    if (el.id) { var l = document.querySelector('label[for="' + cssEsc(el.id) + '"]'); if (l) t.push(txt(l)); }
+    var pl = el.closest('label');
+    if (pl) t.push(txt(pl));
+    var s = '', sib = el.nextSibling;
+    while (sib && s.length < 120) {
+      if (sib.nodeType === 1 && /^(INPUT|SELECT|TEXTAREA|BR)$/.test(sib.tagName)) break;
+      s += sib.textContent || ''; sib = sib.nextSibling;
+    }
+    if (s.trim()) t.push(s.trim());
+    return t.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  /* 違規事實是單選框或勾選框時：勾最像的那一項；像「同意、閱讀、聲明」的框一律不碰 */
+  function fillChoice(f, used) {
+    var items = Array.prototype.slice.call(document.querySelectorAll('input[type=radio], input[type=checkbox]')).filter(function (b) {
+      return !b.closest('#' + PANEL_ID) && !b.disabled && visible(b) && used.indexOf(b) < 0;
+    }).map(function (b) { return { el: b, text: choiceLabel(b) }; }).filter(function (it) { return it.text && !CONSENT.test(it.text); });
+    var list = items.map(function (it) { return { text: it.text, value: '' }; });
+    var opt = pickOption({ options: list }, f);
+    if (!opt) return null;
+    var hit = items[list.indexOf(opt)].el;
+    hit.checked = true;
+    ['input', 'change'].forEach(function (ev) { hit.dispatchEvent(new Event(ev, { bubbles: true })); });
+    mark(hit.closest('label') || hit);
+    return hit;
+  }
+  /* 「縣市」這種只有幾個選項的小選單（例如新北的「新北市／非新北市」）：標籤對不上時，找選項完全相同的那一個 */
+  function fillSmallSelect(f, used) {
+    var v = norm(f.value), sels = Array.prototype.slice.call(document.querySelectorAll('select'));
+    for (var i = 0; i < sels.length; i++) {
+      var sel = sels[i];
+      if (used.indexOf(sel) >= 0 || sel.closest('#' + PANEL_ID) || !visible(sel) || sel.options.length > 6) continue;
+      for (var j = 0; j < sel.options.length; j++) if (norm(sel.options[j].text) === v) { setValue(sel, sel.options[j].value); return sel; }
+    }
+    return null;
+  }
+
+  function fill(data, used) {
     var els = candidates();
     var info = els.map(function (el) { return { el: el, text: labelText(el) }; });
-    var used = [];
+    used = used || [];
     var report = [];
     var fields = (data.fields || []).filter(function (f) { return f && f.value; }).slice();
     fields.sort(function (a, b) {
@@ -193,6 +260,7 @@
       var best = null, bestScore = 0;
       info.forEach(function (it) {
         if (used.indexOf(it.el) >= 0 || SKIP.test(it.text)) return;
+        if (f.selectOnly && (it.el.tagName !== 'SELECT' || ADDRESS.test(it.text))) return;
         var s = score(it.text, f.labels);
         if (s && f.prefer && it.el.tagName.toLowerCase() === f.prefer) s += 3;
         if (s > bestScore) { bestScore = s; best = it; }
@@ -202,9 +270,29 @@
         try { ok = fillOne(best.el, f); } catch (e) { ok = false; }
         if (ok) { used.push(best.el); mark(best.el); }
       }
+      if (!ok && f.smallSelect) { var ss = fillSmallSelect(f, used); if (ss) { used.push(ss); mark(ss); ok = true; } }
+      if (!ok && f.kind === 'choice') { var cb = fillChoice(f, used); if (cb) { used.push(cb); ok = true; } }
       report.push({ name: f.name || f.labels[0], ok: ok });
     });
     return report;
+  }
+  /* 選了行政區才載入的路段選單：沒填到的欄位，隔一下再試（最多 2 次），已填好的格子不會再動 */
+  function fillWithRetry(data, onUpdate, delays) {
+    var used = [], report = fill(data, used);
+    if (onUpdate) onUpdate(report);
+    var names = function () { return report.filter(function (r) { return !r.ok; }).map(function (r) { return r.name; }); };
+    var waits = delays || RETRY_MS;
+    var step = function (i) {
+      if (i >= waits.length || !names().length) return Promise.resolve(report);
+      return new Promise(function (res) { setTimeout(res, waits[i]); }).then(function () {
+        var miss = names();
+        var again = fill({ fields: (data.fields || []).filter(function (f) { return miss.indexOf(f.name || f.labels[0]) >= 0; }) }, used);
+        again.forEach(function (r) { if (r.ok) report.forEach(function (x) { if (x.name === r.name) x.ok = true; }); });
+        if (onUpdate) onUpdate(report);
+        return step(i + 1);
+      });
+    };
+    return step(0);
   }
 
   function panel() {
@@ -225,6 +313,7 @@
     var okN = report.filter(function (r) { return r.ok; }).length;
     var miss = report.filter(function (r) { return !r.ok; }).map(function (r) { return r.name; });
     var body = p.querySelector('[data-body]');
+    var clip = body.querySelector('[data-clip]');
     body.innerHTML = '';
     var h = document.createElement('p');
     h.style.margin = '8px 0';
@@ -241,6 +330,7 @@
     n.style.margin = '0';
     n.textContent = '請檢查內容，再自己輸入驗證碼、上傳照片、按送出。如果頁面換到下一步，可以再點一次書籤繼續填。';
     body.appendChild(n);
+    if (clip) body.appendChild(clip);
   }
 
   function parse(t) {
@@ -259,7 +349,7 @@
       var d = parse(ta.value);
       if (!d) return;
       ta.value = '';  // 個資不留在網頁上的輸入框
-      showReport(p, fill(d));
+      fillWithRetry(d, function (r) { showReport(p, r); });
       clearClipboard(p);
     };
     ta.addEventListener('input', go);
@@ -288,5 +378,5 @@
     } catch (e) { say('剪貼簿沒能自動清除，請回 App 按「清除剪貼簿」。'); }
   }
 
-  if (window.__PRH_TEST__) window.__PRH_FILL__ = fill; else start();
+  if (window.__PRH_TEST__) { window.__PRH_FILL__ = fill; window.__PRH_FILL_RETRY__ = fillWithRetry; } else start();
 })();

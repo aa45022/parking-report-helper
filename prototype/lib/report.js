@@ -37,6 +37,11 @@
    *       photoRoles（每張照片的用途）, intervalMin（全景與補拍相隔分鐘）, maxLength（字數上限） } */
   const ROLE_WORDS = { overview: '全景', plate: '車牌', driver_seat: '駕駛座', interval: '補拍', landmark: '門牌', other: '現場' };
   function buildDescription(x) {
+    /* 字數上限很短的縣市（例如新北「補充說明」20 字）：只寫車號和停在哪裡，不會被切成半句 */
+    if (x.maxLength < 60) {
+      const short = `${x.plate || '（車牌）'}${x.temp ? '臨時停車' : '停'}於${x.placeWord}，妨礙行人通行`;
+      return (short.length + 1 <= x.maxLength ? short + '。' : short).slice(0, x.maxLength);
+    }
     const driver = x.driver === 'absent' ? '駕駛座無人，' : x.driver === 'present' ? '駕駛人在車上，' : '';
     let s = `${x.vdesc || '車輛'} ${x.plate || '（車牌）'} ${x.temp ? '臨時停車' : '停放'}於${x.location || '（地點）'}之${x.placeWord}上，${driver}占用${x.placeWord}妨礙行人通行。`;
     if (x.photoRoles.length) {
@@ -48,32 +53,54 @@
 
   /* ---------- 官方網站欄位 ----------
    * x = { form, profile, storeId, jur（該縣市規格）, ruleId, ruleName, location } */
+  /* 縣市要的日期、時間格式（資料檔 date_format、time_format、datetime_format） */
+  function dateFor(J, ymd) {
+    if (!ymd) return '';
+    const [y, m, d] = ymd.split('-');
+    if (J.date_format === 'roc7') return `${String(Number(y) - 1911).padStart(3, '0')}${m}${d}`;
+    if (J.date_format === 'dash') return ymd;
+    return fmtDate(ymd);
+  }
+  function timeFor(J, f) {
+    if (!f.time) return '';
+    if (J.datetime_format) return f.date ? `${f.date} ${f.time}${/ss$/.test(J.datetime_format) ? ':00' : ''}` : '';
+    if (J.time_format === 'hhmm') return f.time.replace(':', '');
+    return f.time;
+  }
   function fieldValueFrom(src, x) {
     const f = x.form, P = x.profile, J = x.jur || {};
     const [front, back] = splitPlate(f.plate);
+    const violation = J.violation_labels && x.ruleId ? J.violation_labels[x.ruleId] : x.ruleName || '';
     return ({
       'profile.name': P.name, 'profile.idNumber': x.storeId === false ? '' : P.idNumber, 'profile.phone': P.phone, 'profile.email': P.email, 'profile.address': P.address,
-      'case.date': fmtDate(f.date), 'case.time': f.time, 'case.districtLabel': f.districtLabel || f.town, 'case.road': f.road, 'case.locationDetail': f.detail,
-      'case.vehicleTypeLabel': J.vehicle_type_label || '', 'case.plateFront': front, 'case.plateBack': back, 'case.plate': f.plate,
-      'case.violationLabel': J.violation_labels && x.ruleId ? J.violation_labels[x.ruleId] : x.ruleName || '', 'case.description': f.desc, 'case.fullLocation': x.location
+      'case.date': J.datetime_format ? '' : dateFor(J, f.date), 'case.time': timeFor(J, f), 'case.county': f.county, 'case.districtLabel': f.districtLabel || f.town, 'case.road': f.road, 'case.locationDetail': f.detail,
+      'case.vehicleTypeLabel': J.vehicle_type_label || '', 'case.plateTypeLabel': J.plate_type_label || '', 'case.plateFront': front, 'case.plateBack': back, 'case.plate': f.plate,
+      'case.violationLabel': violation, 'case.subject': violation && f.plate ? `${x.ruleName || violation} ${f.plate}` : '', 'case.description': f.desc, 'case.fullLocation': x.location
     })[src] || '';
   }
   /* 自動填表資料（使用者複製後，在官方網頁用書籤貼上）。
-   * sources = 這個縣市要填的欄位來源；fillFields = data/autofill.json 的 fields；valueOf(source) 回傳該欄的值 */
-  function autofillPayloadFrom(form, sources, fillFields, valueOf) {
+   * sources = 這個縣市要填的欄位來源；fillFields = data/autofill.json 的 fields；valueOf(source) 回傳該欄的值
+   * opts = { match（違規事實找不到原文時的關鍵字與條號）, extraLabels（縣市資料檔的 extra_labels）, datetime（日期時間同一格） } */
+  const DATETIME_LABELS = ['違規日期時間', '日期時間', '違規日期', '發生日期'];
+  function autofillPayloadFrom(form, sources, fillFields, valueOf, opts = {}) {
     let keys = sources.filter(s => s !== 'static');
     if (keys.includes('case.plateFront')) keys = keys.filter(k => k !== 'case.plateFront' && k !== 'case.plateBack').concat('case.plate');
     const [, m, d] = (form.date || '').split('-').map(Number), [hh, mm] = (form.time || '').split(':').map(Number);
     const fields = fillFields.filter(x => keys.includes(x.source)).map(x => {
-      const o = { name: x.name, labels: x.labels, value: valueOf(x.source) };
+      const extra = (opts.extraLabels || {})[x.source] || [];
+      const o = { name: x.name, labels: extra.concat(x.labels), value: valueOf(x.source) };
+      if (x.source === 'case.time' && opts.datetime) { o.name = '違規日期時間'; o.labels = DATETIME_LABELS.concat(o.labels); }
       if (x.prefer) o.prefer = x.prefer;
       if (x.kind) o.kind = x.kind;
+      if (x.select_only) o.selectOnly = true;
+      if (x.small_select) o.smallSelect = true;
+      if (x.kind === 'choice' && opts.match) o.match = opts.match;
       if (x.kind === 'date') Object.assign(o, { iso: form.date, m, d });
       if (x.kind === 'time') Object.assign(o, { h: hh, min: mm });
       if (x.kind === 'plate') o.parts = splitPlate(form.plate);
       return o;
     }).filter(o => o.value);
-    return JSON.stringify({ app: 'prh', v: 1, site: form.county, fields });
+    return JSON.stringify({ app: 'prh', v: 2, site: form.county, fields });
   }
 
   /* ---------- 官方表單欄位分類（SC6）----------
@@ -107,7 +134,7 @@
     return (list || []).flatMap((x, i) => COPY_ONLY_KEYS.filter(k => !x || !String(x[k] || '').trim()).map(k => `第 ${i + 1} 筆缺少「${k}」`));
   }
 
-  const api = { ID_LETTERS, checkId, normPlate, checkPlate, plateKey, splitPlate, buildDescription, fieldValueFrom, autofillPayloadFrom, classifyFields, copyOnlyErrors };
+  const api = { ID_LETTERS, checkId, normPlate, checkPlate, plateKey, splitPlate, buildDescription, dateFor, timeFor, fieldValueFrom, autofillPayloadFrom, classifyFields, copyOnlyErrors };
   root.PRH = Object.assign(root.PRH || {}, api);
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

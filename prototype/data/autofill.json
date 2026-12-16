@@ -4,7 +4,8 @@
     "last_updated": "2026-10-17",
     "note": "目前還沒有在官方網頁實測過，第一次使用後依實際結果調整。",
     "categories": "每個欄位的 category 只有兩種：「自動填」（書籤會填）或「本人步驟」（owner_steps：驗證碼、Email 認證連結、上傳照片、按送出）。沒辦法自動填、要逐欄複製的欄位不在這裡，記在 data/copy-only-fields.json。",
-    "categories_added": "2026-12-16（最終規劃 T29）"
+    "categories_added": "2026-12-16（最終規劃 T29）",
+    "all_counties_added": "2026-12-16：使用者要求全部縣市一次開放，新增縣市、車牌種類、主旨三個欄位，違規事實可以勾選單選框或勾選框，並加上 violation_match（找不到選項原文時用關鍵字與條號比對）。"
   },
   "fields": [
     { "source": "profile.name", "name": "姓名", "labels": ["檢舉人姓名", "真實姓名", "姓名", "name"], "category": "自動填" },
@@ -18,11 +19,21 @@
     { "source": "case.road", "name": "路段", "labels": ["違規路段", "路段", "路名", "道路名稱", "road"], "category": "自動填" },
     { "source": "case.locationDetail", "name": "門牌或地點備註", "labels": ["巷弄號或公里數", "地點備註", "詳細地點", "地點說明", "巷弄號", "門牌"], "category": "自動填" },
     { "source": "case.fullLocation", "name": "違規地點", "labels": ["違規地點", "發生地點", "地點", "location"], "category": "自動填" },
+    { "source": "case.county", "name": "縣市", "prefer": "select", "select_only": true, "small_select": true, "labels": ["違規縣市", "發生縣市", "縣市別", "縣市"], "category": "自動填" },
     { "source": "case.vehicleTypeLabel", "name": "車種", "prefer": "select", "labels": ["車輛種類", "違規車種", "車種", "車型"], "category": "自動填" },
-    { "source": "case.plate", "name": "車號", "kind": "plate", "labels": ["違規車號", "車牌號碼", "牌照號碼", "車號", "車牌", "carno", "plate"], "category": "自動填" },
-    { "source": "case.violationLabel", "name": "違規事實", "prefer": "select", "labels": ["違規事實", "違規項目", "違規行為", "違規條款", "法條"], "category": "自動填" },
+    { "source": "case.plateTypeLabel", "name": "車牌種類", "prefer": "select", "select_only": true, "labels": ["車牌類型", "車牌種類", "牌照種類", "牌照類別"], "category": "自動填" },
+    { "source": "case.plate", "name": "車號", "kind": "plate", "prefer": "input", "labels": ["違規車號", "車牌號碼", "牌照號碼", "車號", "車牌", "carno", "plate"], "category": "自動填" },
+    { "source": "case.violationLabel", "name": "違規事實", "kind": "choice", "prefer": "select", "labels": ["違規事實", "違規項目", "違規行為", "違規條款", "法條"], "category": "自動填" },
+    { "source": "case.subject", "name": "主旨", "labels": ["主旨", "標題"], "category": "自動填" },
     { "source": "case.description", "name": "違規事實說明", "prefer": "textarea", "labels": ["違規事實說明", "檢舉內容", "補充說明", "內容說明", "事實說明", "說明", "content", "memo"], "category": "自動填" }
   ],
+  "violation_match": {
+    "_note": "各縣市官方選單的文字不一樣。書籤先找和縣市資料檔原文相同的一項；找不到時，用這裡的關鍵字（all 每一組至少有一個詞、none 一個都不能有）或條號找最像的一項。整理自 iroowu counties.json 22 縣市的選項原文（2026-09-26），條文依道路交通管理處罰條例第 55、56 條（2026-12-16 查證）。",
+    "sidewalk_parking": { "all": [["人行道"], ["停車"]], "none": ["臨時", "臨停", "行駛", "身障", "身心", "併排", "順行", "交岔", "公車", "消防"], "codes": ["56-1-1", "第56條第1項第1款", "第五十六條第一項第一款"] },
+    "crosswalk_parking": { "all": [["穿越道", "斑馬線"], ["停車"]], "none": ["臨時", "臨停", "行駛", "身障", "身心", "併排", "順行", "交岔", "公車", "消防", "減速"], "codes": ["56-1-1", "第56條第1項第1款", "第五十六條第一項第一款"] },
+    "sidewalk_temp_stop": { "all": [["人行道"], ["臨時停車", "臨停"]], "none": ["行駛", "身障", "身心", "併排", "順行", "交岔", "公車", "消防"], "codes": ["55-1-1", "第55條第1項第1款", "第五十五條第一項第一款"] },
+    "crosswalk_temp_stop": { "all": [["穿越道", "斑馬線"], ["臨時停車", "臨停"]], "none": ["行駛", "身障", "身心", "併排", "順行", "交岔", "公車", "消防", "減速"], "codes": ["55-1-1", "第55條第1項第1款", "第五十五條第一項第一款"] }
+  },
   "owner_steps": [
     { "name": "驗證碼", "category": "本人步驟", "labels": ["圖形驗證碼", "驗證碼", "captcha"], "why": "依規定由本人輸入，系統不填" },
     { "name": "Email 認證連結", "category": "本人步驟", "labels": ["發送認證信", "發送驗證信", "認證信箱", "驗證信"], "why": "依規定由本人按、到信箱點連結，系統不自動點" },

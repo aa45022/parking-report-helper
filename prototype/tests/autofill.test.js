@@ -97,4 +97,90 @@ test('瀏覽器不允許清除剪貼簿時，提醒回 App 清除', () => {
   assert.ok(W.document.querySelector('[data-clip]').textContent.includes('請回 App 按「清除剪貼簿」'));
 });
 
-if (failed) { console.log(`\n${failed} 個測試失敗`); process.exit(1); } else console.log('\n全部通過');
+/* ---------- 全部縣市試用（第 2 版書籤，2026-12-16） ---------- */
+const match = JSON.parse(fs.readFileSync(path.join(root, 'data/autofill.json'), 'utf8')).violation_match;
+/* 和 App（lib/report.js）一樣把資料檔的 select_only、small_select 轉成書籤用的寫法 */
+const field = (source, value, extra = {}) => {
+  const l = labels.find(x => x.source === source), o = { ...l, value, ...extra };
+  if (l.select_only) o.selectOnly = true;
+  if (l.small_select) o.smallSelect = true;
+  return o;
+};
+function page(html) {
+  const dom = new JSDOM(`<body>${html}</body>`, { runScripts: 'outside-only' });
+  dom.window.__PRH_TEST__ = true;
+  dom.window.eval(src);
+  const read = () => { const g = {}; for (const e of dom.window.document.querySelectorAll('[data-k]')) g[e.dataset.k] = e.type === 'radio' || e.type === 'checkbox' ? e.checked : e.tagName === 'SELECT' ? (e.options[e.selectedIndex] || {}).text || '' : e.value; return g; };
+  return { W: dom.window, read };
+}
+const opts = list => list.map(t => `<option>${t}</option>`).join('');
+
+test('違規事實找不到原文時，用關鍵字選「人行道停車」，不會選到臨時停車、行駛人行道', () => {
+  const { W, read } = page(item('違規事實', `<select data-k=law>${opts(['請選擇', '駕車行駛人行道', '人行道臨時停車', '在人行道違規停車', '交岔路口十公尺內停車'])}</select>`));
+  const r = W.__PRH_FILL__({ fields: [field('case.violationLabel', '汽車在人行道上停車', { match: match.sidewalk_parking })] });
+  assert.strictEqual(read().law, '在人行道違規停車');
+  assert.ok(r[0].ok);
+});
+test('關鍵字對不到時用條號；56-1-1 不會選到 56-1-10（身障車位）', () => {
+  const { W, read } = page(item('違規事實', `<select data-k=law>${opts(['請選擇', '56-1-10 佔用身障停車格', '56-1-1 違規停放'])}</select>`));
+  W.__PRH_FILL__({ fields: [field('case.violationLabel', '汽車在斑馬線（行人穿越道）上停車', { match: match.crosswalk_parking })] });
+  assert.strictEqual(read().law, '56-1-1 違規停放');
+});
+test('違規事實是單選框（類似花蓮）：點選斑馬線停車那一項；同意框不碰', () => {
+  const v = '【限定4輪以上汽車】於行人穿越道(非騎樓) 停車(第56條第1項第1款)';
+  const { W, read } = page(`<label><input type=checkbox data-k=agree> 我已閱讀並同意個資蒐集說明</label>
+    <div><input type=radio name=law data-k=r1> 【限定4輪以上汽車】於人行道(非騎樓)停車 (第56條第1項第1款)</div>
+    <div><input type=radio name=law data-k=r2> ${v}</div>
+    <div><input type=radio name=law data-k=r3> 不依順行之方向臨時停車(第55條第1項第4款)</div>`);
+  const r = W.__PRH_FILL__({ fields: [field('case.violationLabel', v, { match: match.crosswalk_parking })] });
+  assert.deepStrictEqual(read(), { agree: false, r1: false, r2: true, r3: false });
+  assert.ok(r[0].ok);
+});
+test('違規項目是勾選框（類似彰化）：只勾違規那一項，「我同意」不勾', () => {
+  const { W, read } = page(`<input type=checkbox id=ok data-k=agree><label for=ok>我已詳細閱讀並同意遵守</label>
+    <input type=checkbox id=a data-k=a><label for=a>人行道臨時停車（第五十五條第一項第一款）</label>
+    <input type=checkbox id=b data-k=b><label for=b>人行道停車（第五十六條第一項第一款）</label>`);
+  W.__PRH_FILL__({ fields: [field('case.violationLabel', '人行道停車（第五十六條第一項第一款）', { match: match.sidewalk_parking })] });
+  assert.deepStrictEqual(read(), { agree: false, a: false, b: true });
+});
+test('縣市小選單（類似新北「新北市／非新北市」）：標籤對不上也會選；檢舉人地址的縣市選單不碰', () => {
+  const { W, read } = page(item('通訊地址縣市', `<select data-k=home>${opts(['請選擇', '臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市', '基隆市'])}</select>`) +
+    item('違規地點', `<select data-k=where>${opts(['請選擇', '新北市', '非新北市'])}</select>`));
+  W.__PRH_FILL__({ fields: [field('case.county', '新北市')] });
+  assert.deepStrictEqual(read(), { home: '請選擇', where: '新北市' });
+});
+test('驗證碼的各種寫法（認證碼、VaildCode）都不填', () => {
+  const { W, read } = page(item('姓名', '<input data-k=name>') + item('認證碼(四碼大寫英文字母)', '<input data-k=c1>') + '<input name="VaildCode" data-k=c2>');
+  W.__PRH_FILL__({ fields: [field('profile.name', '王小明'), field('case.plate', 'ABC-1234')] });
+  const g = read();
+  assert.strictEqual(g.name, '王小明'); assert.strictEqual(g.c1, ''); assert.strictEqual(g.c2, '');
+});
+test('民國 7 碼日期與 4 碼時間（類似臺中）原樣填入文字欄', () => {
+  const { W, read } = page(item('違規日期', '<input data-k=d placeholder="YYYMMDD">') + item('違規時間', '<input data-k=t placeholder="HHMM">'));
+  W.__PRH_FILL__({ fields: [field('case.date', '1151216', { iso: '2026-12-16', m: 12, d: 16 }), field('case.time', '1432', { h: 14, min: 32 })] });
+  assert.deepStrictEqual(read(), { d: '1151216', t: '1432' });
+});
+
+/* 非同步：選了行政區才載入的路段選單 */
+const later = [];
+later.push(['路段選單選了行政區才出現：書籤自動再試，已填好的格子不會被改', async () => {
+  const { W, read } = page(item('行政區', `<select data-k=dist>${opts(['請選擇', '板橋區', '中和區'])}</select>`) + item('路段', '<select data-k=road><option>請先選行政區</option></select>') + item('姓名', '<input data-k=name>'));
+  const dist = W.document.querySelector('[data-k=dist]'), road = W.document.querySelector('[data-k=road]');
+  dist.addEventListener('change', () => setTimeout(() => { road.innerHTML = opts(['請選擇', '文化路一段', '文化路二段']); }, 100));
+  const updates = [];
+  const r = await W.__PRH_FILL_RETRY__({ fields: [field('profile.name', '王小明'), field('case.districtLabel', '板橋區'), field('case.road', '文化路一段')] }, x => updates.push(x.filter(y => y.ok).length), [250, 250]);
+  assert.deepStrictEqual(read(), { dist: '板橋區', road: '文化路一段', name: '王小明' });
+  assert.ok(r.every(x => x.ok), JSON.stringify(r));
+  assert.deepStrictEqual(updates, [2, 3], '第一次 2 欄，再試後 3 欄');
+}]);
+later.push(['再試兩次還是沒有的欄位，就列在「請自己填」', async () => {
+  const { W } = page(item('姓名', '<input data-k=name>'));
+  const r = await W.__PRH_FILL_RETRY__({ fields: [field('profile.name', '王小明'), field('case.road', '文化路一段')] }, null, [20, 20]);
+  assert.deepStrictEqual([...r].map(x => x.ok), [true, false]);
+}]);
+
+(async () => {
+  for (const [name, fn] of later) { try { await fn(); console.log('✓', name); } catch (e) { failed++; console.log('✗', name, '\n ', e.message); } }
+  if (failed) { console.log(`\n${failed} 個測試失敗`); process.exit(1); } else console.log('\n全部通過');
+})();
+

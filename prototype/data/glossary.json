@@ -26,6 +26,7 @@
     { "term": "捷徑", "aka": ["違停定位"], "group": "App 功能", "plain": "iPhone 內建的「捷徑」App。裝好「違停定位」捷徑後，在現場按一下就會複製「緯度,經度 街道」，回到 App 貼上就有位置。", "source": { "name": "本專案定位說明（CLAUDE.md）" }, "verified": "2026-12-16" },
     { "term": "EXIF", "aka": ["拍攝資訊"], "group": "App 功能", "plain": "照片檔裡藏的拍攝時間和地點。App 用它自動帶出日期、時間和位置；有些傳過的照片會被清掉，這時要用捷徑補位置。", "source": { "name": "ExifReader 讀取照片資訊（CLAUDE.md）" }, "verified": "2026-12-16" },
     { "term": "壓印副本", "aka": [], "group": "App 功能", "plain": "App 另外做一張在照片角落印上拍攝時間和地點的副本，給要求照片上要有時間的縣市用。原檔不變，副本也只存在 App 裡。", "source": { "name": "各縣市官方網站研究（docs/OFFICIAL-CHANNELS.md）" }, "verified": "2026-12-16" },
+    { "term": "試用", "aka": ["試用縣市"], "group": "App 功能", "plain": "這個縣市的自動填表是照第三方整理的資料先做好的，還沒在官方網站實際試過。可以用，但送出前請逐欄核對；你回報實測結果後，就會改成「官方網站親自確認」。", "source": { "name": "本專案縣市開放計畫（docs/COUNTY-ROLLOUT.md）" }, "verified": "2026-12-16" },
     { "term": "確認程度", "aka": [], "group": "App 功能", "plain": "縣市資料的可信程度：「官方網站親自確認」最可靠，其次是「第三方來源」，最後是「推論」。程度低的地方請以官方網站為準。", "source": { "name": "本專案資料治理（docs/COUNTY-ROLLOUT.md）" }, "verified": "2026-12-16" },
     { "term": "隱私密碼", "aka": [], "group": "隱私與加密", "plain": "你自己設的一組密碼。設了之後個人資料會加密才存進手機，別人拿到手機也看不到。密碼不會被存起來，忘記了就只能清除重填。", "source": { "name": "本專案不可違反原則（CLAUDE.md）" }, "verified": "2026-12-16" },
     { "term": "上鎖", "aka": ["自動上鎖"], "group": "隱私與加密", "plain": "把解開的個人資料從記憶體清掉，要再輸入隱私密碼（或 Face ID）才能看到。一段時間沒用會自動上鎖。", "source": { "name": "本專案不可違反原則（CLAUDE.md）" }, "verified": "2026-12-16" },

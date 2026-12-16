@@ -61,12 +61,55 @@ const FORM = { date: '2026-10-17', time: '14:32', county: '臺北市', town: '�
   await test('自動填表資料：車牌合成一欄、日期與時間拆開、空欄不送', () => {
     const sources = jur.steps.flatMap(s => s.fields.map(f => f.source));
     const p = JSON.parse(R.autofillPayloadFrom(FORM, sources, fill, src => R.fieldValueFrom(src, ctx)));
-    eq([p.app, p.v, p.site], ['prh', 1, '臺北市']);
+    eq([p.app, p.v, p.site], ['prh', 2, '臺北市']);
     const byName = Object.fromEntries(p.fields.map(f => [f.name, f]));
     eq(byName['車號'].parts, ['ABC', '1234']);
     eq([byName['違規日期'].iso, byName['違規日期'].m, byName['違規日期'].d], ['2026-10-17', 10, 17]);
     eq([byName['違規時間'].h, byName['違規時間'].min], [14, 32]);
     assert(p.fields.every(f => f.value), '有空白欄位被送出');
+  });
+  /* ---------- 全部縣市試用（2026-12-16）：各縣市的日期、時間格式與新欄位 ---------- */
+  const trial = data('counties-trial.json').jurisdictions;
+  const tf = { ...FORM, date: '2026-12-16', time: '14:32' };
+  const val = (J, src, extra = {}) => R.fieldValueFrom(src, { form: { ...tf, ...extra }, profile: FAKE, storeId: true, jur: J, ruleId: 'sidewalk_parking', ruleName: '汽車在人行道上停車', location: '新北市板橋區文化路一段100號前' });
+  await test('臺中：民國年 7 碼日期、4 碼時間', () => {
+    eq(val(trial['臺中市'], 'case.date'), '1151216');
+    eq(val(trial['臺中市'], 'case.time'), '1432');
+    eq(val(trial['臺中市'], 'case.date', { date: '2027-01-05' }), '1160105');
+  });
+  await test('苗栗、高雄：日期時間同一格（苗栗到秒）；日期欄不另外送', () => {
+    eq(val(trial['苗栗縣'], 'case.time'), '2026-12-16 14:32:00');
+    eq(val(trial['高雄市'], 'case.time'), '2026-12-16 14:32');
+    eq(val(trial['高雄市'], 'case.date'), '');
+    const p = JSON.parse(R.autofillPayloadFrom(tf, ['case.date', 'case.time'], fill, s => val(trial['高雄市'], s), { datetime: true }));
+    eq(p.fields.map(x => x.name), ['違規日期時間']);
+    assert(p.fields[0].labels.includes('違規日期'), '日期時間一格的欄位標籤也可能只寫「違規日期」');
+  });
+  await test('花蓮：日期用 2026-12-16；其他縣市預設 2026/12/16', () => {
+    eq(val(trial['花蓮縣'], 'case.date'), '2026-12-16');
+    eq(val(trial['南投縣'], 'case.date'), '2026/12/16');
+  });
+  await test('新北：縣市、車牌種類、主旨；說明 20 字內不切成半句', () => {
+    const J = trial['新北市'];
+    eq(val(J, 'case.county', { county: '新北市' }), '新北市');
+    eq(val(J, 'case.plateTypeLabel'), '一般');
+    eq(val(J, 'case.subject'), '汽車在人行道上停車 ABC-1234');
+    const d = R.buildDescription({ ...base, maxLength: J.description_max_length });
+    eq(d, 'ABC-1234停於人行道，妨礙行人通行');
+    eq(R.buildDescription({ ...base, maxLength: 50 }), 'ABC-1234停於人行道，妨礙行人通行。');
+    assert(d.length <= 20, d.length);
+  });
+  await test('違規事實：有原文用原文；沒有原文（新北）送法規名稱＋比對關鍵字', () => {
+    eq(val(trial['臺南市'], 'case.violationLabel'), '道交56-1-1汽車在騎樓以外之人行道、行人穿越道停車(不含騎樓與機車)');
+    eq(val(trial['新北市'], 'case.violationLabel'), '汽車在人行道上停車');
+    const m = data('autofill.json').violation_match.sidewalk_parking;
+    const p = JSON.parse(R.autofillPayloadFrom(tf, ['case.violationLabel'], fill, s => val(trial['新北市'], s), { match: m, extraLabels: trial['新北市'].extra_labels }));
+    eq(p.fields[0].kind, 'choice');
+    eq(p.fields[0].match.codes[0], '56-1-1');
+  });
+  await test('縣市資料的額外標籤排在前面（例如新北的「補充地點」）', () => {
+    const p = JSON.parse(R.autofillPayloadFrom(tf, ['case.locationDetail'], fill, () => '100號前', { extraLabels: trial['新北市'].extra_labels }));
+    eq(p.fields[0].labels[0], '補充地點');
   });
   await test('測試檔只用假資料：找到的身分證字號都在假資料清單裡', () => {
     const ALLOWED = new Set(['A123456789', 'A123456788']);

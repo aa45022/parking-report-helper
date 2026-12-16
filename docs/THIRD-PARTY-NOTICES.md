@@ -9,6 +9,8 @@
 | 檔案 | 來源 | 授權 | 我們怎麼用 |
 |---|---|---|---|
 | `prototype/data/jurisdictions.json` | iroowu/traffic-violation-reporter 的 `references/counties.json`（作者查證日 2026-09-26），再加上本專案 2026-12-16 的查證 | MIT（全文見下方） | 改寫成本專案的欄位格式，加上 site_test、steps、例外路段 |
+| `docs/research/iroowu-counties-2026-09-26.json` | iroowu/traffic-violation-reporter 的 `references/counties.json` 原檔（未修改） | MIT（全文見下方） | `scripts/build-counties.mjs` 的輸入 |
+| `prototype/data/counties-trial.json` | 由 `scripts/build-counties.mjs` 從上一列與 `channels.json` 產生：18 縣市的網址、欄位、選單原文、提醒 | MIT（衍生自 iroowu） | 18 縣市試用自動填表 |
 | `prototype/data/taiwan_towns.geojson` | 內政部國土測繪中心「鄉(鎮、市、區)界線(TWD97經緯度)」1140318 版，取自政府資料開放平臺 https://data.gov.tw/dataset/7441 ；本專案取自 iroowu/traffic-violation-reporter 的簡化版 | 政府資料開放授權條款－第 1 版（需標示出處）；簡化檔來自 MIT 專案 | 從 GPS 離線判斷縣市與鄉鎮市區 |
 | `prototype/data/violations.json` | 全國法規資料庫「道路交通管理處罰條例」第 3、7-1、55、56 條（2026-12-16 查證） | 法律條文不受著作權保護（著作權法第 9 條） | 可檢舉判斷、7 天期限、6 分鐘規則 |
 | `prototype/data/glossary.json` | 本專案撰寫；法規名詞以全國法規資料庫為準 | 本專案 | App 內名詞表 |

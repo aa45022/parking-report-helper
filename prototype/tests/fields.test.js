@@ -105,8 +105,21 @@ function mockFill(county) {
     assert(t.includes('這欄無法自動填：請用逐欄複製') && t.includes('檢舉人性別'), t);
     eq(a.$('#sc6').textContent, 'SC6 未達標');
   });
-  await test('沒有逐欄規格的縣市（基隆）：沒有「自動填表」按鈕，只有官方網址、期限與逐欄複製', async () => {
+  await test('試用縣市（基隆）：有自動填表，標「尚未在官方網站確認」，並列出這個縣市的小提醒', async () => {
     const a = await submitPage('基隆市', '仁愛區');
+    assert(a.$$('button').some(b => b.textContent.includes('複製自動填表資料')), '要有自動填表');
+    assert(a.text().includes('尚未在官方網站確認、送出前請逐欄核對') && a.text().includes('第三方資料'), '要標試用');
+    assert(a.$('#county-tips').textContent.includes('4 個大寫英文字母'), '基隆的小提醒');
+    assert(!!a.$('#pre-submit'), '有規格就有分類清單');
+    eq(a.errors, []);
+  });
+  await test('花蓮：依鄉鎮給對應網址，並提醒網站沒有加密', async () => {
+    const a = await submitPage('花蓮縣', '吉安鄉');
+    assert(a.text().includes('violationtype_id=109'), '吉安鄉是 109');
+    assert(a.text().includes('這個官方網站沒有加密'), 'http 提醒');
+  });
+  await test('沒有逐欄規格的縣市（把基隆的規格拿掉來測）：沒有「自動填表」按鈕，只有官方網址、期限與逐欄複製', async () => {
+    const a = await submitPage('基隆市', '仁愛區', S => { delete S.data.jur.jurisdictions['基隆市']; });
     assert(!a.$$('button').some(b => b.textContent.includes('複製自動填表資料')), '不該有自動填表');
     assert(a.text().includes('基隆市還沒有逐欄規格') && a.text().includes('24:00 前送出'), '說明與期限');
     assert(a.$$('button').some(b => b.textContent.includes('開始逐欄複製')), '要有逐欄複製');

@@ -19,3 +19,4 @@
 - 使用者不想透過其他網站服務（例如 Cloudflare 帳號、Email 驗證登入）。v0.4 私人網站暫停；在 Claude 裡用 iPhone「捷徑」App 的「違停定位」捷徑取得現場位置（文字格式「緯度,經度 街道」，複製後在 App 貼上，由 `parsePasted()` 解析）。
 - 不使用 AGPL 授權的套件（例如 Ultralytics）。
 - 照片 EXIF 用 ExifReader，不用 exifr（HEIC 讀取有 bug）。
+- 臺北、桃園以外 18 縣市的試用規格 `prototype/data/counties-trial.json` 由 `node scripts/build-counties.mjs` 產生（來源 `docs/research/iroowu-counties-2026-09-26.json`），不要手改；改完跑 `npm test`。

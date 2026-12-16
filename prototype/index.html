@@ -381,7 +381,7 @@ ol.steps li .row { margin-top: 6px; }
 <header class="top">
   <div class="wrap">
     <div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M12 7.5l-3 4.5 2.5 1L10 21"/><path d="M12 7.5l2.5 3.5 3 1"/><path d="M11.5 13l3 3 .5 5"/></svg></div>
-    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.9.1</span></div>
+    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.10.0</span></div>
     <button class="iconbtn" id="lock-btn" type="button" hidden aria-label="立即上鎖個人資料"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="zebra" aria-hidden="true"></div>
@@ -414,7 +414,7 @@ ol.steps li .row { margin-top: 6px; }
 /* ================= 拆出去的程式檔（prototype/lib/） ================= */
 if (!window.PRH || !PRH.makeZip) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">程式檔沒有載入完成，請重新整理頁面。</p>'); throw new Error('prototype/lib 載入失敗'); }
 /* 版本號：和 README、CHANGELOG.md（發布紀錄）一致，npm test 會檢查 */
-const APP_VERSION = 'v0.9.1', APP_RELEASED = '2026-12-16';
+const APP_VERSION = 'v0.10.0', APP_RELEASED = '2026-12-16';
 const { addDays, dayDiff, fmtDate, shortDate, minutesBetween, checkId, normPlate, checkPlate, plateKey, splitPlate, distM, COUNTIES, parsePasted, openProfile, deriveKey, makeZip } = PRH;
 
 /* ================= 基本工具 ================= */
@@ -556,7 +556,7 @@ const SKINS = [
 const LOCK_OPTIONS = [[5, '離開 App 5 分鐘後'], [30, '離開 App 30 分鐘後（建議）'], [0, '只有完全關掉 App 時']];
 const RETENTION = [['result', '記下處理結果後刪除（建議）'], ['60d', '拍攝 60 天後刪除'], ['keep', '一直保留，自己刪除']];
 /* 書籤程式（autofill.js）的版本：改了 autofill.js 就加 1，提醒使用者重新複製書籤（書籤存的是舊程式的副本） */
-const AUTOFILL_VERSION = 2;
+const AUTOFILL_VERSION = 3;
 const bookmarkOld = () => S.settings.autofillReady && (S.settings.autofillVer || 1) < AUTOFILL_VERSION;
 const DEFAULT_SETTINGS = { autofillReady: false, gpsTest: null, storeId: true, skin: null, autoLockMin: 30, photoRetention: 'result' };
 const S = {
@@ -1835,7 +1835,8 @@ function submitFields() {
   return GENERIC_KEYS.map(k => ({ label: GENERIC_LABELS[k], source: k, step: '通用資料', autofill: true }));
 }
 /* 只放「這一步提供自動填表」的欄位（資料檔 steps[].autofill 為 false 的步驟只給逐欄複製） */
-function autofillPayload() { return PRH.autofillPayloadFrom(S.cur.form, submitFields().filter(x => x.autofill).map(x => x.source), S.data.fill.fields, fieldValue); }
+function payloadOpts(J, ruleId) { J = J || {}; return { match: (S.data.fill.violation_match || {})[ruleId], extraLabels: J.extra_labels, datetime: !!J.datetime_format }; }
+function autofillPayload() { return PRH.autofillPayloadFrom(S.cur.form, submitFields().filter(x => x.autofill).map(x => x.source), S.data.fill.fields, fieldValue, payloadOpts(jurOf(), verdict().ruleId)); }
 function step4(v) {
   const c = S.cur, f = c.form;
   const back = () => actionbar(el('button', { class: 'btn', type: 'button', onclick: () => toStep(3) }, icon('back', 18), '回檢舉單'));
@@ -1843,7 +1844,7 @@ function step4(v) {
   if (!f.county) { v.append(note('warn', '還沒有填縣市', '請回檢舉單填寫地點，這裡才會列出該縣市官方網站要填的欄位。'), back()); return; }
   if (S.lock && !S.unlocked) { v.append(unlockCard(), back()); return; }
   if (S.focus) { focusMode(v); return; }
-  const J = jurOf(), url = J ? J.url : S.data.jur.others[f.county];
+  const J = jurOf(), url = J ? (J.town_urls && J.town_urls[f.town]) || J.url : S.data.jur.others[f.county];
   const nine = PRH.missingNine({ ...S.profile, idNumber: caseIdNumber() }, f, fieldValue('case.violationLabel') || (ruleOf() || {}).name || '');
   if (nine.miss.length) v.append(el('div', { id: 'nine-missing' }, note('no', `缺少：${nine.miss.join('、')}`, '這 9 項是實名檢舉一定要有的資料，補齊才能產生要送出的資料。')));
   if (nine.emailMissing) v.append(note('info', '官方網站需要 Email', '這不在 9 項實名資料裡，但多數縣市要用 Email 認證，請到「我的 → 個人資料」填寫。'));
@@ -1852,6 +1853,8 @@ function step4(v) {
     J ? el('p', { class: 'hint', text: J.auth_summary }) : el('p', { class: 'hint', text: `${f.county}的欄位還沒整理，自動填表會依欄位名稱盡量比對。` }),
     J && J.special_jurisdiction_note ? el('p', { class: 'hint', text: J.special_jurisdiction_note }) : null));
   if (J && !(J.site_test && J.site_test.date)) v.append(note('warn', '尚未在官方網站確認、送出前請逐欄核對', (J.site_test && J.site_test.note) || '這個縣市的欄位還沒在官方網站實測過。'));
+  if (J && J.insecure_http) v.append(note('warn', '這個官方網站沒有加密（網址是 http 開頭）', '你填的個人資料在傳送途中可能被別人看到。請用手機網路或家裡的 Wi-Fi 送出，不要用公共 Wi-Fi。'));
+  if (J && J.tips && J.tips.length) v.append(el('div', { id: 'county-tips' }, note('info', `${f.county}的小提醒`, el('ul', { class: 'stack', style: 'margin:4px 0 0;padding-left:20px' }, J.tips.map(t => el('li', { text: t }))))));
 
   for (const h of jurisdictionHints(f)) v.append(h);
   const ds = dataStatus(f.county);
@@ -1868,7 +1871,7 @@ function step4(v) {
   const steps = el('div', { class: 'card', id: 'submit-steps' }, el('h3', { text: '照著做，5 分鐘送出' }),
     J ? null : note('info', `${f.county}還沒有逐欄規格`, `這個縣市不提供自動填表（官方網站的欄位還沒確認，不假裝支援）。請用下面的「一欄一欄複製」，最晚 ${f.date ? fmtDate(addDays(f.date, 6)) : '（先填違規日期）'} 24:00 前送出。`),
     !J ? null : step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', disabled: nine.miss.length > 0, onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
-      bookmarkOld() ? note('warn', '書籤有新版本', '新版會在填好後自動清除剪貼簿。請到「自動填表設定」重新複製一次程式碼，貼到原本的書籤。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '去更新書籤'))) : null,
+      bookmarkOld() ? note('warn', '書籤有新版本', '新版可以填全部 20 個縣市的網站（試用），也會在填好後自動清除剪貼簿。請到「自動填表設定」重新複製一次程式碼，貼到原本的書籤。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '去更新書籤'))) : null,
       S.settings.autofillReady ? null : note('warn', '還沒設定書籤', '只要設定一次。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '一步一步設定')))),
     photos.length ? step(++n, '把照片存到「檔案」',
       el('span', { class: 'hint', text: '官方網站上傳照片時，從「檔案」選。手機會跳出分享選單，請選「儲存到檔案」，再選 iCloud 雲碟；用 Google 雲端硬碟的話，選 Google 雲端硬碟 App。' }),
@@ -2375,7 +2378,7 @@ async function meAutofill(v) {
   v.append(box, testFillCard());
   const code = el('textarea', { id: 'bm-code', readonly: true, style: 'width:100%;min-height:90px;font-size:12px;border:1.5px solid var(--line-strong);border-radius:10px;padding:8px;background:var(--surface-2)' });
   const copyBtn = el('button', { class: 'btn primary', type: 'button', disabled: true }, '載入中…');
-  box.append(el('h4', { text: '第一次設定（約 2 分鐘）' }),
+  box.append(...[el('h4', { text: '第一次設定（約 2 分鐘）' }),
     el('ol', { class: 'steps' },
       el('li', {}, '按下面的「複製書籤程式碼」', el('div', { class: 'row' }, copyBtn)),
       el('li', {}, '打開 Safari，隨便開一個網頁，例如 google.com'),
@@ -2392,7 +2395,7 @@ async function meAutofill(v) {
     note('info', '第一次實際使用時', '這個功能還沒在官方網站實測。如果有欄位沒填到，畫面會列出來，請告訴我是哪幾欄，我會調整。'),
     bookmarkOld() ? note('warn', '書籤有新版本', '照上面第 1 步重新複製程式碼，到 Safari 書籤「違停自動填表」把網址整個換掉，再按下面的「我更新好了」。',
       el('div', { class: 'row' }, el('button', { class: 'btn small primary', type: 'button', onclick: () => { S.settings.autofillVer = AUTOFILL_VERSION; saveSettings(); toast('已記下'); render(); } }, '我更新好了'))) : null,
-    el('button', { class: 'btn block', type: 'button', onclick: () => { S.settings.autofillReady = !S.settings.autofillReady; S.settings.autofillVer = AUTOFILL_VERSION; saveSettings(); render(); } }, S.settings.autofillReady ? '已設定 ✓（按一下取消）' : '我設定好了'));
+    el('button', { class: 'btn block', type: 'button', onclick: () => { S.settings.autofillReady = !S.settings.autofillReady; S.settings.autofillVer = AUTOFILL_VERSION; saveSettings(); render(); } }, S.settings.autofillReady ? '已設定 ✓（按一下取消）' : '我設定好了')].filter(Boolean));
   try {
     if (!S.autofillSrc) S.autofillSrc = await (await fetch('autofill.js')).text();
     const bm = 'javascript:' + encodeURIComponent(S.autofillSrc.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
@@ -2402,21 +2405,34 @@ async function meAutofill(v) {
 }
 /* 官方網站實測（每週實測清單 W01、W02）用：假的個資＋範例案件，不用手機裡的個人資料，也不做任何連線 */
 const TEST_PROFILE = { name: '王小明', idNumber: 'A123456789', phone: '0912345678', email: 'wang@example.com', address: '臺北市信義區市府路1號' };
-const TEST_PLACES = { '臺北市': ['大安區', '忠孝東路四段', '與敦化南路一段口'], '桃園市': ['中壢區', '中正路', '100號前'] };
+const TEST_PLACES = { '臺北市': ['大安區', '忠孝東路四段', '與敦化南路一段口'], '桃園市': ['中壢區', '中正路', '100號前'],
+  '新北市': ['板橋區', '文化路一段', '100號前'], '基隆市': ['仁愛區', '愛一路', '10號前'], '新竹市': ['東區', '光復路二段', '100號前'], '新竹縣': ['竹北市', '光明六路', '100號前'],
+  '宜蘭縣': ['宜蘭市', '中山路三段', '100號前'], '苗栗縣': ['苗栗市', '中正路', '100號前'], '臺中市': ['西屯區', '臺灣大道三段', '100號前'], '彰化縣': ['彰化市', '中山路二段', '100號前'],
+  '南投縣': ['南投市', '中興路', '100號前'], '雲林縣': ['斗六市', '中山路', '100號前'], '嘉義市': ['東區', '中山路', '100號前'], '嘉義縣': ['太保市', '祥和一路東段', '1號前'],
+  '臺南市': ['東區', '東門路一段', '100號前'], '高雄市': ['苓雅區', '四維三路', '2號前'], '屏東縣': ['屏東市', '自由路', '100號前'], '花蓮縣': ['花蓮市', '中山路', '100號前'],
+  '臺東縣': ['臺東市', '中山路', '100號前'], '澎湖縣': ['馬公市', '中正路', '100號前'] };
 function testPayload(county) {
   const J = S.data.jur.jurisdictions[county], [town, road, detail] = TEST_PLACES[county], ruleId = 'crosswalk_parking', rule = S.data.vio.rules[ruleId];
   const form = { date: todayTaipei(), time: '14:32', county, town, districtLabel: town, road, detail, plate: 'AAA-0001', vdesc: '白色自用小客車' };
   const location = county + town + road + detail;
   form.desc = PRH.buildDescription({ vdesc: form.vdesc, plate: form.plate, temp: false, location, placeWord: '行人穿越道', driver: 'absent', photoRoles: ['overview', 'plate', 'driver_seat'], intervalMin: null, maxLength: J.description_max_length || 200 });
   const sources = J.steps.filter(st => st.autofill !== false).flatMap(st => st.fields.map(fd => fd.source));
-  return PRH.autofillPayloadFrom(form, sources, S.data.fill.fields, src => PRH.fieldValueFrom(src, { form, profile: TEST_PROFILE, storeId: true, jur: J, ruleId, ruleName: rule ? rule.name : '', location }));
+  return PRH.autofillPayloadFrom(form, sources, S.data.fill.fields, src => PRH.fieldValueFrom(src, { form, profile: TEST_PROFILE, storeId: true, jur: J, ruleId, ruleName: rule ? rule.name : '', location }), payloadOpts(J, ruleId));
 }
 function testFillCard() {
-  const counties = Object.keys(TEST_PLACES).filter(k => S.data.jur && S.data.jur.jurisdictions[k]);
-  return el('div', { class: 'card' }, el('h3', { text: '官方網站實測（用假資料）' }),
-    el('p', { class: 'hint', text: '照「每週實測清單」的 W01（臺北）、W02（桃園第一頁）實測時用。這裡複製的是假資料（王小明、A123456789）和範例案件，不會用到你手機裡的個人資料。' }),
+  const has = k => S.data.jur && S.data.jur.jurisdictions[k];
+  const counties = Object.keys(TEST_PLACES).filter(has), main = counties.filter(k => ['臺北市', '桃園市'].includes(k)), rest = counties.filter(k => !main.includes(k));
+  const pick = el('select', { id: 'tf-county' }, rest.map(k => el('option', { value: k, selected: S.ui.tfCounty === k }, k)));
+  pick.addEventListener('change', e => { S.ui.tfCounty = e.target.value; });
+  const urlOf = k => { const J = has(k); return (J.town_urls && J.town_urls[TEST_PLACES[k][0]]) || J.url; };
+  return el('div', { class: 'card', id: 'test-fill' }, el('h3', { text: '官方網站實測（用假資料）' }),
+    el('p', { class: 'hint', text: '照「每週實測清單」的 W01（臺北）、W02（桃園第一頁）、W12（其他縣市）實測時用。這裡複製的是假資料（王小明、A123456789）和範例案件，不會用到你手機裡的個人資料。' }),
     note('warn', '只填到送出前', '不要按送出，也不要按「發送認證信」或「發送驗證信」，避免把假資料送進警察局的系統。'),
-    el('div', { class: 'row' }, counties.map(k => el('button', { class: 'btn', type: 'button', onclick: e => copyText(testPayload(k), e.currentTarget) }, icon('copy', 18), `複製${k}試填資料`))));
+    el('div', { class: 'row' }, main.map(k => el('button', { class: 'btn', type: 'button', onclick: e => copyText(testPayload(k), e.currentTarget) }, icon('copy', 18), `複製${k}試填資料`))),
+    rest.length ? el('div', { class: 'field' }, el('label', { for: 'tf-county' }, '其他縣市（試用）'), pick) : null,
+    rest.length ? el('div', { class: 'row' },
+      el('button', { class: 'btn', id: 'tf-copy', type: 'button', onclick: e => copyText(testPayload(pick.value), e.currentTarget) }, icon('copy', 18), '複製這個縣市的試填資料'),
+      el('button', { class: 'btn small', type: 'button', onclick: e => copyText(urlOf(pick.value), e.currentTarget) }, icon('copy', 16), '複製官方網址')) : null);
 }
 function meGuide(v) {
   const items = [
@@ -2620,7 +2636,9 @@ $('#lib-input').addEventListener('change', e => { const fl = [...e.target.files]
 (async function boot() {
   render();
   try {
-    const [jur, vio, fill] = await Promise.all(['data/jurisdictions.json', 'data/violations.json', 'data/autofill.json'].map(p => fetch(p).then(r => r.json())));
+    const [jur, vio, fill, trial] = await Promise.all(['data/jurisdictions.json', 'data/violations.json', 'data/autofill.json', 'data/counties-trial.json'].map(p => fetch(p).then(r => r.json())));
+    /* 臺北、桃園是逐欄整理過的規格；其他 18 縣市是試用規格（scripts/build-counties.mjs 產生），兩者同名時以前者為準 */
+    jur.jurisdictions = { ...trial.jurisdictions, ...jur.jurisdictions };
     S.data.jur = jur; S.data.vio = vio; S.data.fill = fill;
     fetch('data/channels.json').then(r => r.json()).then(d => { S.data.channels = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
     fetch('data/copy-only-fields.json').then(r => r.json()).then(d => { S.data.copyOnly = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});

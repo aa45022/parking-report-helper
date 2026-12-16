@@ -1,0 +1,2392 @@
+{
+  "_meta": {
+    "description": "臺北、桃園以外 18 個網頁表單縣市的「試用」自動填表規格（由 scripts/build-counties.mjs 產生，請不要手改）。每個縣市都還沒在官方網站實測；App 會顯示「尚未在官方網站確認、送出前請逐欄核對」。",
+    "source": "docs/research/iroowu-counties-2026-09-26.json（iroowu/traffic-violation-reporter，MIT 授權，作者查證日 2026-09-26）＋ prototype/data/channels.json（2026-12-16）",
+    "generated": "2026-12-16",
+    "decision": "2026-12-16 使用者要求「全部縣市一次做」，原本「確認一個、開一個」（T65～T74）改成全部一起以試用開放；實測回報後再逐縣市改成「官方網站親自確認」。",
+    "next_verify": "2027-03-16"
+  },
+  "jurisdictions": {
+    "新北市": {
+      "id": "newtaipei",
+      "agency": "新北市政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://tvrs.ntpd.gov.tw/Home/Report_Add",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "新北市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每次（30 分鐘內有效）。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "vehicle_type_label": "汽車",
+      "plate_type_label": "一般",
+      "extra_labels": {
+        "case.vehicleTypeLabel": [
+          "違規類型"
+        ],
+        "case.locationDetail": [
+          "補充地點"
+        ]
+      },
+      "description_max_length": 20,
+      "tips": [
+        "違規地點要先選「新北市」，再選行政區和街道；街道選單要等一下才出現，書籤會自動再試兩次。",
+        "「補充說明」只能寫 20 個字，App 會給你短版說明。",
+        "Email 要先按「認證信箱」收信認證；同一個信箱連續要求會鎖 10 分鐘，Yahoo 信箱可能收不到。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "縣市",
+              "source": "case.county"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車牌種類",
+              "source": "case.plateTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，書籤會找最像的一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 20 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每次（30 分鐘內有效）"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 100 個檔案、合計 80 MB 內（官方頁面明載）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項未列全（報告只列主要選項；代碼 VC22 至 VC67）",
+        "法條選項總數未明",
+        "補充說明欄是否必填未明",
+        "最少檔案數未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://tvrs.ntpd.gov.tw/",
+        "https://tvrs.ntpd.gov.tw/Home/Report"
+      ]
+    },
+    "基隆市": {
+      "id": "keelung",
+      "agency": "基隆市警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://tptv.klg.gov.tw/reportcase/ReportIndex.aspx",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "基隆市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形 4 碼；Email 認證：每案（送出前）。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "56-1-1 人行道行人穿越道違規停車",
+        "crosswalk_parking": "56-1-1 人行道行人穿越道違規停車",
+        "sidewalk_temp_stop": "55-1-1 人行道行人穿越道違規臨停",
+        "crosswalk_temp_stop": "55-1-1 人行道行人穿越道違規臨停"
+      },
+      "vehicle_type_label": "汽車",
+      "extra_labels": {
+        "case.description": [
+          "備註"
+        ]
+      },
+      "description_max_length": 150,
+      "tips": [
+        "驗證碼是 4 個大寫英文字母。",
+        "違規地點用「街道地址」：行政區 → 路名 → 巷弄號；路名選單要等一下才出現，書籤會自動再試。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 150 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形 4 碼"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案（送出前）"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 4 個檔案、合計 80 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項未列全（約 50 項，報告只列例示）",
+        "法條選項總數只知「約 50 項」",
+        "月曆是否程式限制只能選近 7 天未明（僅旁註提醒）",
+        "備註欄是否必填未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://tptv.klg.gov.tw/reportcase/index.aspx",
+        "https://tptv.klg.gov.tw/reportcase/ReportIndex.aspx"
+      ]
+    },
+    "新竹市": {
+      "id": "hsinchucity",
+      "agency": "新竹市警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://tra6.hccp.gov.tw/new/new.php",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "新竹市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：無；Email 認證：綁定一次。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "vehicle_type_label": "汽車",
+      "description_max_length": 100,
+      "tips": [
+        "入口會自動轉到新網址；日期是下拉選單，只列最近 7 天。",
+        "路段選單可以打字搜尋，選了區域才會出現。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，書籤會找最像的一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 100 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：綁定一次"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、每個 100 MB 內、合計 100 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項為報告的條號歸納寫法，非網站逐項原文（總數 49 項已知）",
+        "違規事實說明欄是否必填未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://tra2.hccp.gov.tw/new/",
+        "https://tra6.hccp.gov.tw/new/"
+      ]
+    },
+    "新竹縣": {
+      "id": "hsinchucounty",
+      "agency": "新竹縣政府警察局",
+      "status": "trial",
+      "last_verified": "2026-10-03（實際檢舉時抄錄第三步欄位與法條選單）",
+      "url": "https://traffic.hchpb.gov.tw/ReportStep1.aspx",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "新竹縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：Turnstile；Email 認證：每案（送出後）。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "56-1-1-人行道及行人穿越道停車(不含機車及騎樓)",
+        "crosswalk_parking": "56-1-1-人行道及行人穿越道停車(不含機車及騎樓)",
+        "sidewalk_temp_stop": "55-1-1-於人行道及行人穿越道臨時停車(不含機車及騎樓)",
+        "crosswalk_temp_stop": "55-1-1-於人行道及行人穿越道臨時停車(不含機車及騎樓)"
+      },
+      "description_max_length": 50,
+      "tips": [
+        "共 5 個步驟（注意事項 → 檢舉人 → 檢舉內容 → 檢核表 → 送出），換到下一頁時再點一次書籤。",
+        "人機驗證是 Cloudflare 的勾選框，請自己勾。",
+        "說明最多 50 字。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "縣市",
+              "source": "case.county"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 50 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：Turnstile"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案（送出後）"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 4 個檔案、每個 50 MB 內、合計 50 MB 內（官方頁面明載）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "車種欄位查不到（程式未見）",
+        "地址是否程式強制必填未明（聲明要求但程式未檢查）",
+        "最少檔案數未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://traffic.hchpb.gov.tw/",
+        "https://traffic.hchpb.gov.tw/ReportStep1.aspx"
+      ]
+    },
+    "宜蘭縣": {
+      "id": "yilan",
+      "agency": "宜蘭縣政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://ppl.report.ilcpb.gov.tw/index.php?catid=11",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "宜蘭縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形 5 碼；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "人行道行人穿越道違規停車",
+        "crosswalk_parking": "人行道行人穿越道違規停車",
+        "sidewalk_temp_stop": "人行道行人穿越道臨時停車",
+        "crosswalk_temp_stop": "人行道行人穿越道臨時停車"
+      },
+      "description_max_length": 200,
+      "tips": [
+        "打開表單後 10 分鐘內要送出（頁面的安全金鑰會失效），先把照片準備好再開表單；送出後 24 小時內要到信箱點認證連結。",
+        "官方提醒這個系統是給電腦用的，用手機上傳可能出問題；不行的話改用電腦。",
+        "日期只能選最近 7 天，時、分用下拉選單；地址一定要寫到門牌號碼（例如 283 號）。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形 5 碼"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、合計 100 MB 內（官方頁面明載）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項未列全（報告寫共 41 項，只列出 38 項）",
+        "有無違規說明文字欄未明（報告未提）",
+        "最少檔案數未明",
+        "影片秒數上限查不到",
+        "五個檢舉人欄位表單本身未標星號，「必填」是依說明頁推定的實質要求"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://ppl.report.ilcpb.gov.tw/index.php?catid=10",
+        "https://ppl.report.ilcpb.gov.tw/index.php?catid=11"
+      ]
+    },
+    "苗栗縣": {
+      "id": "miaoli",
+      "agency": "苗栗縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://trv.mpb.gov.tw/Home/Report",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "苗栗縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：無。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "datetime_format": "YYYY-MM-DD HH:mm:ss",
+      "violation_labels": {
+        "sidewalk_parking": "人行道及行人穿越道停車",
+        "crosswalk_parking": "人行道及行人穿越道停車",
+        "sidewalk_temp_stop": "人行道及行人穿越道臨時停車（機車及騎樓不在此限）",
+        "crosswalk_temp_stop": "人行道及行人穿越道臨時停車（機車及騎樓不在此限）"
+      },
+      "vehicle_type_label": "汽車",
+      "description_max_length": 200,
+      "tips": [
+        "違規時間是一格，格式像「2026-12-16 14:32:00」，App 已經照這個格式給你。",
+        "地點要寫路段和門牌，不能只寫座標。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期時間",
+              "source": "case.time",
+              "note": "一格，格式 YYYY-MM-DD HH:mm:ss"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 4 個檔案、合計 80 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項未列全（共 51 項，報告只列例示）",
+        "日期是否程式限制近 7 天未明",
+        "最少檔案數未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://trv.mpb.gov.tw/Home/Index",
+        "https://trv.mpb.gov.tw/Home/Report"
+      ]
+    },
+    "臺中市": {
+      "id": "taichung",
+      "agency": "臺中市政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://tvrweb.police.taichung.gov.tw/wCase",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "臺中市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：Turnstile；Email 認證：每案（送出後）。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "roc7",
+      "time_format": "hhmm",
+      "vehicle_type_label": "一般",
+      "plate_type_label": "一般",
+      "description_max_length": 200,
+      "tips": [
+        "日期是民國年 7 碼（例如 1151216）、時間是 4 碼（例如 1432），App 已經照這個格式給你。",
+        "人機驗證是 Cloudflare 的勾選框，請自己勾；送出後 30 分鐘內要到信箱點認證連結。",
+        "路段選單要選了行政區才會出現，書籤會自動再試兩次。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date",
+              "note": "民國年 7 碼"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time",
+              "note": "4 碼，例如 1432"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車牌種類",
+              "source": "case.plateTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，書籤會找最像的一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：Turnstile"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案（送出後）"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、合計 100 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "法條選項未列全（共 62 項，報告只列例示的歸納寫法）",
+        "影片秒數上限查不到",
+        "欄位規格來自前端程式碼與 API 回傳，未實際送出檢舉，伺服器端可能另有檢查"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://tvrweb.police.taichung.gov.tw/",
+        "https://tvrweb.police.taichung.gov.tw/wCase/Initial"
+      ]
+    },
+    "彰化縣": {
+      "id": "changhua",
+      "agency": "彰化縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://traffic.chpb.gov.tw/ViolatePetition/C005400/Form",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "彰化縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "人行道停車（第五十六條第一項第一款）",
+        "crosswalk_parking": "人行道停車（第五十六條第一項第一款）",
+        "sidewalk_temp_stop": "人行道臨時停車（第五十五條第一項第一款）",
+        "crosswalk_temp_stop": "人行道臨時停車（第五十五條第一項第一款）"
+      },
+      "description_max_length": 300,
+      "tips": [
+        "進表單前要先勾「我已詳細閱讀並同意遵守」，請自己勾（書籤不勾同意）。",
+        "違規項目是勾選框，書籤會勾違規的那一項，請確認只勾了一項。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 300 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、每個 60 MB 內、合計 60 MB 內（官方頁面明載）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "「60M」是單檔上限或合計上限查不到（頁面與前端程式都沒寫，兩欄暫填 60）",
+        "法條選項未列全（共 50 項＋其他，報告只列例示）",
+        "日期是否程式限制近 7 天未明",
+        "最少檔案數未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://traffic.chpb.gov.tw/ViolatePetition/C005400",
+        "https://traffic.chpb.gov.tw/ViolatePetition/C005400/Form"
+      ]
+    },
+    "南投縣": {
+      "id": "nantou",
+      "agency": "南投縣政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://jiaowei.ncpd.gov.tw/sc11/rwd/rincase3.aspx",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "南投縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "vehicle_type_label": "小客車",
+      "description_max_length": 200,
+      "tips": [
+        "官方說明這個系統不支援手機和蘋果系統（建議用電腦的 Chrome）；用 iPhone 可能打不開或送不出，打不開時請改用電腦。",
+        "表單要先按兩次「同意」才會出現，請自己按，再點書籤。",
+        "只有 1 個檔案欄位（100 MB 內）：先在「檔案」App 把照片長按選「壓縮」變成一個 ZIP 再選檔。",
+        "車種預設填「小客車」，不是的話請自己改。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，書籤會找最像的一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 1 個檔案、每個 100 MB 內、合計 100 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "允許的檔案格式清單查不到（頁面只寫「影片或照片檔案」）",
+        "法條選項未列全（共 51 項，報告只列例示的歸納寫法）",
+        "日期是否程式限制近 7 天未明（僅提示「7 天內」）",
+        "五個檢舉人欄位 HTML 未標星號，「必填」是依聲明頁與伺服器端驗證推定",
+        "影片秒數上限查不到",
+        "表單頁（rincase3.aspx）不能直接開，須循序按兩次同意"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://jiaowei.ncpd.gov.tw/sc11/rwd/rincase1.aspx",
+        "https://jiaowei.ncpd.gov.tw/sc11/rwd/casesearch.aspx"
+      ]
+    },
+    "雲林縣": {
+      "id": "yunlin",
+      "agency": "雲林縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://trv.ylhpb.gov.tw/Home/Report",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "雲林縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：ALTCHA（＋圖形？）；Email 認證：每案（抄驗證碼）。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "人行道及行人穿越道停車",
+        "crosswalk_parking": "人行道及行人穿越道停車",
+        "sidewalk_temp_stop": "人行道及行人穿越道臨時停車（機車及騎樓不在此限）",
+        "crosswalk_temp_stop": "人行道及行人穿越道臨時停車（機車及騎樓不在此限）"
+      },
+      "vehicle_type_label": "汽車",
+      "description_max_length": 200,
+      "tips": [
+        "最多 2 個檔案、每個 20 MB。人機驗證是勾選式，請自己勾。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：ALTCHA（＋圖形？）"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案（抄驗證碼）"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 2 個檔案、每個 20 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "檔案合計上限頁面未另寫（只知每檔 20MB、最多 2 檔）",
+        "法條選項未列全（共 51 項，報告只列例示）",
+        "日期是否程式限制近 7 天未明",
+        "最少檔案數未明",
+        "影片秒數上限查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://trv.ylhpb.gov.tw/",
+        "https://trv.ylhpb.gov.tw/Home/Report"
+      ]
+    },
+    "嘉義市": {
+      "id": "chiayicity",
+      "agency": "嘉義市政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://trn.ccpb.gov.tw/",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "嘉義市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：未確認；Email 認證：未確認。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "description_max_length": 200,
+      "tips": [
+        "要先用 MyData（政府的身分驗證服務）登入才看得到表單；表單欄位還沒有人整理過，書籤會依欄位名稱盡量比對。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，書籤會找最像的一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：未確認"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：未確認"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，每個 80 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "填表頁網址、欄位、必填標記查不到（需 MyData 登入）",
+        "法條選項查不到（需登入）",
+        "圖形驗證碼查不到（首頁載入 captcha-api.js，推測有，未證實）",
+        "送出後是否有 Email 確認信查不到",
+        "地址欄、國籍欄查不到",
+        "檔案數量上限、總大小上限、照片格式與大小、影片秒數上限查不到",
+        "時間精確度、行政區選擇、車種分類查不到（規則頁只寫時間到「時分」）",
+        "簡訊驗證查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://trn.ccpb.gov.tw/",
+        "https://trn.ccpb.gov.tw/service/2"
+      ]
+    },
+    "嘉義縣": {
+      "id": "chiayicounty",
+      "agency": "嘉義縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://www.cypd.gov.tw/TrafficMailbox/Create",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "嘉義縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "在人行道、行人穿越道違規停車（不包含機車、騎樓）",
+        "crosswalk_parking": "在人行道、行人穿越道違規停車（不包含機車、騎樓）",
+        "sidewalk_temp_stop": "在人行道、行人穿越道臨時停車（不包含機車、騎樓）",
+        "crosswalk_temp_stop": "在人行道、行人穿越道臨時停車（不包含機車、騎樓）"
+      },
+      "description_max_length": 200,
+      "tips": [
+        "日期是下拉選單（最近 7 天），時、分各一個下拉；說明必填。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、合計 50 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "每檔上限查不到（頁面只寫總量 50MB）",
+        "影片長度限制查不到",
+        "行政區下拉是否必填不確定（原始碼未加必填屬性）",
+        "至少要上傳幾個檔案未寫（min_files 填 null）"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://www.cypd.gov.tw/TrafficMailbox/f21e7f75-04e2-082d-d2ae-1d038340ed7b",
+        "https://www.cypd.gov.tw/TrafficMailbox/Create"
+      ]
+    },
+    "臺南市": {
+      "id": "tainan",
+      "agency": "臺南市政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://tr.tnpd.gov.tw/TrafficMailbox/Create",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "臺南市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "道交56-1-1汽車在騎樓以外之人行道、行人穿越道停車(不含騎樓與機車)",
+        "crosswalk_parking": "道交56-1-1汽車在騎樓以外之人行道、行人穿越道停車(不含騎樓與機車)",
+        "sidewalk_temp_stop": "道交55-1-1汽車在騎樓以外之人行道、行人穿越道臨時停車(不含騎樓與機車)",
+        "crosswalk_temp_stop": "道交55-1-1汽車在騎樓以外之人行道、行人穿越道臨時停車(不含騎樓與機車)"
+      },
+      "description_max_length": 200,
+      "tips": [
+        "「主旨」必填，App 會用「違規事實＋車號」當主旨。",
+        "違規路段要選了區域才會出現（可以打字搜尋），書籤會自動再試兩次。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "路段",
+              "source": "case.road",
+              "note": "下拉選單，選了行政區才出現"
+            },
+            {
+              "label": "巷弄號或地點備註",
+              "source": "case.locationDetail"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "主旨",
+              "source": "case.subject"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 6 個檔案、合計 60 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "每檔上限查不到（只寫加總 60MB）",
+        "影片長度限制查不到",
+        "違規路段下拉內容依區域動態載入，未全數抄錄"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://tr.tnpd.gov.tw/",
+        "https://tr.tnpd.gov.tw/TrafficMailbox/Index/92929b01-cf5e-99d6-2539-bee668350a6d"
+      ]
+    },
+    "高雄市": {
+      "id": "kaohsiung",
+      "agency": "高雄市政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://policemail.kcg.gov.tw/Mail.aspx",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "高雄市的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "datetime_format": "YYYY-MM-DD HH:mm",
+      "violation_labels": {
+        "sidewalk_parking": "違規停車(特定地點)(第56條)",
+        "crosswalk_parking": "違規停車(特定地點)(第56條)",
+        "sidewalk_temp_stop": "違規臨時停車(第55條)",
+        "crosswalk_temp_stop": "違規臨時停車(第55條)"
+      },
+      "vehicle_type_label": "汽車",
+      "description_max_length": 200,
+      "tips": [
+        "進表單前有 4 個勾選框（法令依據、應具備資料、違規事實認定、備註）要自己勾，再按「我要檢舉」。",
+        "日期時間是一格，格式像「2026-12-16 14:32」，App 已經照這個格式給你。",
+        "違規事實先選大類，細項選單要等一下才出現，請自己選「人行道」那一項。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期時間",
+              "source": "case.time",
+              "note": "一格，格式 YYYY-MM-DD HH:mm"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車種",
+              "source": "case.vehicleTypeLabel"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，合計 60 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "每檔上限查不到",
+        "影片長度限制查不到",
+        "第二層「細項」下拉內容查不到（需在瀏覽器選了大類才動態載入）",
+        "日期時間選擇器可選範圍未寫（date_range_days 填 null）"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://policemail.kcg.gov.tw/CP.aspx?n=1",
+        "https://policemail.kcg.gov.tw/Statement.aspx"
+      ]
+    },
+    "屏東縣": {
+      "id": "pingtung",
+      "agency": "屏東縣政府警察局（交通警察隊）",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://trafficmailbox.ptpolice.gov.tw/traffic_write.jsp",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "屏東縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：未見。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "datetime_format": "YYYY-MM-DD HH:mm",
+      "violation_labels": {
+        "sidewalk_parking": "(56-1-1)人行道、穿越道停車(不含騎樓機車)",
+        "crosswalk_parking": "(56-1-1)人行道、穿越道停車(不含騎樓機車)",
+        "sidewalk_temp_stop": "(55-1-1)人行道、穿越道臨時停車(不含騎樓機車)",
+        "crosswalk_temp_stop": "(55-1-1)人行道、穿越道臨時停車(不含騎樓機車)"
+      },
+      "extra_labels": {
+        "case.description": [
+          "內容"
+        ]
+      },
+      "description_max_length": 500,
+      "tips": [
+        "日期時間是一格，格式像「2026-12-16 14:32」，只能選最近 7 天。",
+        "「資料蒐集同意」請自己勾。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期時間",
+              "source": "case.time",
+              "note": "一格，格式 YYYY-MM-DD HH:mm"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 500 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：未見"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 4 個檔案、合計 50 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "每檔上限查不到（JS 只檢查總容量）",
+        "影片長度限制查不到",
+        "Email 確認信機制查不到（結案通知信功能異常中）"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://trafficmailbox.ptpolice.gov.tw/",
+        "https://trafficmailbox.ptpolice.gov.tw/traffic_write.jsp"
+      ]
+    },
+    "花蓮縣": {
+      "id": "hualien",
+      "agency": "花蓮縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=108",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "花蓮縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：無。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "dash",
+      "violation_labels": {
+        "sidewalk_parking": "【限定4輪以上汽車】於人行道(非騎樓)停車 (第56條第1項第1款)",
+        "crosswalk_parking": "【限定4輪以上汽車】於行人穿越道(非騎樓) 停車(第56條第1項第1款)",
+        "sidewalk_temp_stop": "【限定4輪以上汽車】於人行道(非騎樓)臨時停車 (第55條第1項第1款)",
+        "crosswalk_temp_stop": "【限定4輪以上汽車】於行人穿越道(非騎樓) 臨時停車(第55條第1項第1款)"
+      },
+      "extra_labels": {
+        "case.description": [
+          "內容"
+        ]
+      },
+      "insecure_http": true,
+      "town_urls": {
+        "花蓮市": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=108",
+        "吉安鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=109",
+        "壽豐鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=110",
+        "秀林鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=111",
+        "新城鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=112",
+        "光復鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=113",
+        "萬榮鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=114",
+        "瑞穗鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=115",
+        "鳳林鎮": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=116",
+        "豐濱鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=117",
+        "玉里鎮": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=118",
+        "卓溪鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=119",
+        "富里鄉": "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=120"
+      },
+      "description_max_length": 200,
+      "tips": [
+        "入口要先選鄉鎮市才會進表單；App 依你填的鄉鎮給你對應的網址（第三方資料）。",
+        "違規項目是單選，書籤會點選違規的那一項。",
+        "官方說明寫違停時間要到「秒」：請在「內容」最後補上秒數，或上傳畫面上有時間的照片。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 4 個檔案、每個 40 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "日期欄可選範圍未寫（date_range_days 填 null）",
+        "案件編號格式查不到（未登入看不見）",
+        "副檔名後端是否擋不確定（前端檢查已註解）",
+        "影片長度限制查不到",
+        "手機瀏覽器能否選影片為推測"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "http://hlpb.twgov.mobi/order/index.php",
+        "http://hlpb.twgov.mobi/order/iframviolation_list.php?dir=order2&menu=&typeid=2936&violationtype_id=108"
+      ]
+    },
+    "臺東縣": {
+      "id": "taitung",
+      "agency": "臺東縣警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://www.ttcpb.gov.tw/chinese/home.jsp?serno=201108090002&&contlink=ap/mail1_1.jsp",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "臺東縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：未見。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "汽車駕駛人，於人行道及行人穿越道停車。(機車與騎樓除外)",
+        "crosswalk_parking": "汽車駕駛人，於人行道及行人穿越道停車。(機車與騎樓除外)",
+        "sidewalk_temp_stop": "汽車駕駛人，在人行道及行人穿越道臨時停車。(機車與騎樓除外)",
+        "crosswalk_temp_stop": "汽車駕駛人，在人行道及行人穿越道臨時停車。(機車與騎樓除外)"
+      },
+      "extra_labels": {
+        "case.description": [
+          "內容"
+        ]
+      },
+      "description_max_length": 200,
+      "tips": [
+        "說明（內容）必填；不要用 %、& 這類符號。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號",
+              "source": "case.plate"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            },
+            {
+              "label": "違規事實說明",
+              "source": "case.description",
+              "note": "最多 200 字"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 3 個檔案、合計 40 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "單檔上限未寫",
+        "影片長度未寫",
+        "案號格式查不到",
+        "違規日期可選範圍未寫（date_range_days 填 null）",
+        "上傳大小後端是否擋查不到"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://www.ttcpb.gov.tw/chinese/home.jsp?mserno=201105170007&serno=201108090002&contlink=ap/mail1.jsp",
+        "https://www.ttcpb.gov.tw/chinese/home.jsp?serno=201108090002&&contlink=ap/mail1_1.jsp"
+      ]
+    },
+    "澎湖縣": {
+      "id": "penghu",
+      "agency": "澎湖縣政府警察局",
+      "status": "trial",
+      "last_verified": "2026-09-26",
+      "url": "https://www.phpb.gov.tw/home.jsp?id=404",
+      "url_check": {
+        "date": "2026-12-16",
+        "result": "不確定",
+        "note": "開發環境連不上或沒有實測這個網站，網址沿用第三方資料（iroowu 2026-09-26）。"
+      },
+      "site_test": {
+        "date": null,
+        "how": "「我的 → 自動填表設定 → 官方網站實測」用假資料先試一次（每週實測 W12）",
+        "note": "澎湖縣的欄位是第三方資料（iroowu，2026-09-26 查證）整理的，還沒在官方網站實測。書籤會盡量填，沒填到的欄位畫面會列出來；請逐欄核對再送出。"
+      },
+      "auth_summary": "人機驗證：圖形；Email 認證：每案。驗證碼、認證連結、上傳照片、按送出都由你自己做。",
+      "date_format": "slash",
+      "violation_labels": {
+        "sidewalk_parking": "四輪以上汽車在騎樓外之人行道、行人穿越道臨時停車或停車",
+        "crosswalk_parking": "四輪以上汽車在騎樓外之人行道、行人穿越道臨時停車或停車",
+        "sidewalk_temp_stop": "四輪以上汽車在騎樓外之人行道、行人穿越道臨時停車或停車",
+        "crosswalk_temp_stop": "四輪以上汽車在騎樓外之人行道、行人穿越道臨時停車或停車"
+      },
+      "description_max_length": 200,
+      "tips": [
+        "「我同意」個資說明請自己勾。",
+        "沒有說明欄，違規內容靠「違規項目」選單；檔案合計 30 MB 內。"
+      ],
+      "steps": [
+        {
+          "title": "第 1 步：檢舉人資料",
+          "fields": [
+            {
+              "label": "姓名",
+              "source": "profile.name"
+            },
+            {
+              "label": "身分證字號",
+              "source": "profile.idNumber"
+            },
+            {
+              "label": "聯絡電話",
+              "source": "profile.phone"
+            },
+            {
+              "label": "地址",
+              "source": "profile.address"
+            },
+            {
+              "label": "電子信箱",
+              "source": "profile.email"
+            }
+          ]
+        },
+        {
+          "title": "第 2 步：違規內容",
+          "fields": [
+            {
+              "label": "違規日期",
+              "source": "case.date"
+            },
+            {
+              "label": "違規時間",
+              "source": "case.time"
+            },
+            {
+              "label": "行政區",
+              "source": "case.districtLabel",
+              "note": "下拉選單"
+            },
+            {
+              "label": "違規地點",
+              "source": "case.fullLocation"
+            },
+            {
+              "label": "車號（前段）",
+              "source": "case.plateFront"
+            },
+            {
+              "label": "車號（後段）",
+              "source": "case.plateBack"
+            },
+            {
+              "label": "違規事實",
+              "source": "case.violationLabel",
+              "note": "選單，選這一項"
+            }
+          ]
+        },
+        {
+          "title": "第 3 步：本人要做的事",
+          "fields": [
+            {
+              "label": "驗證碼（人機驗證）",
+              "source": "static",
+              "value": "請自己處理：圖形"
+            },
+            {
+              "label": "認證信箱（Email 認證）",
+              "source": "static",
+              "value": "請自己到信箱點連結：每案"
+            },
+            {
+              "label": "附件（上傳照片）",
+              "source": "static",
+              "value": "從「檔案」選原始照片，最多 5 個檔案、合計 30 MB 內（第三方資料）。"
+            }
+          ]
+        }
+      ],
+      "known_gaps": [
+        "單檔上限未寫",
+        "影片長度未寫",
+        "總量上限同頁寫 30MB 與 50MB 不一致（採 30）",
+        "違規日期可選範圍未寫（date_range_days 填 null）",
+        "7 日起算是否含當日未寫"
+      ],
+      "sources": [
+        "https://github.com/iroowu/traffic-violation-reporter",
+        "https://www.phpb.gov.tw/home.jsp?id=404"
+      ]
+    }
+  }
+}
