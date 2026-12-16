@@ -57,6 +57,7 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
     await until(() => clip.text.startsWith('{'));
     const payload = JSON.parse(clip.text);
     eq(payload.fields.map(f => `${f.name}=${f.value}`), EXPECTED_FIELDS);
+    assert(text().includes('尚未在官方網站確認、送出前請逐欄核對'), '臺北還沒實測，應提醒逐欄核對');
   });
 
   await test('照片存到檔案：單張用英數檔名，全部存成一個 ZIP', async () => {
@@ -115,6 +116,42 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
   await test('範例案件可以打開檢舉單', async () => {
     w.__T.loadSample();
     eq($('#tv-plate').textContent.slice(0, 8), 'AAA-0001');
+  });
+
+  await test('桃園：提醒尚未實測；自動填表只填第一頁，第二頁只給逐欄複製', async () => {
+    S().cur.form.county = '桃園市'; S().cur.form.town = '中壢區';
+    w.__T.render();
+    click('下一步：送出');
+    assert(text().includes('尚未在官方網站確認、送出前請逐欄核對'), '應提醒逐欄核對');
+    assert(text().includes('第二頁的欄位還沒確認，不提供自動填表'), '桃園的小提醒');
+    clip.text = '';
+    click('複製自動填表資料');
+    await until(() => clip.text.startsWith('{'));
+    const p = JSON.parse(clip.text);
+    eq(p.site, '桃園市');
+    const names = p.fields.map(f => f.name);
+    assert(names.includes('姓名') && names.includes('電子信箱'), '第一頁的欄位要有：' + names);
+    for (const n of ['違規日期', '違規時間', '車號', '違規事實', '違規事實說明']) assert(!names.includes(n), `第二頁的「${n}」不該自動填`);
+    click('開始逐欄複製');
+    const total = Number(text().match(/1 \/ (\d+)/)[1]);
+    eq(total, 13, '桃園兩頁共 13 欄（含驗證碼與上傳照片的提示）');
+  });
+
+  await test('官方網站實測用的試填資料：只有假資料，不用手機裡的個人資料', async () => {
+    S().profile.name = '林測試';
+    $$('.tabbar button')[3].click();
+    $$('.menu button').find(x => x.textContent.includes('自動填表設定')).click();
+    await app.sleep(20);
+    for (const [county, plateField] of [['臺北市', '車號'], ['桃園市', null]]) {
+      clip.text = '';
+      click(`複製${county}試填資料`);
+      await until(() => clip.text.startsWith('{'));
+      assert(!clip.text.includes('林測試'), '不該用到手機裡的個人資料');
+      const p = JSON.parse(clip.text), byName = Object.fromEntries(p.fields.map(f => [f.name, f.value]));
+      eq([p.site, byName['姓名'], byName['身分證字號']], [county, '王小明', 'A123456789']);
+      if (plateField) eq(byName[plateField], 'AAA-0001');
+      else assert(!('違規日期' in byName), '桃園第二頁不自動填');
+    }
   });
 
   await test('過程中沒有任何錯誤訊息', async () => { eq(errors, []); });

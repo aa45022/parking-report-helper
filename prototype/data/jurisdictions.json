@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "各縣市交通違規檢舉網站規格。status：verified＝實際操作確認；partial＝部分欄位已知；url_only＝只有網址。",
+    "description": "各縣市交通違規檢舉網站規格。status：verified＝實際操作確認；partial＝部分欄位已知；url_only＝只有網址。site_test＝用假資料在官方網站逐欄實測的紀錄（date 為 null 表示還沒實測，App 會提醒「尚未在官方網站確認、送出前請逐欄核對」）。steps[].autofill＝false 表示這一步不提供自動填表，只提供官方網址與逐欄複製。",
     "spec_version": "2026-10-17",
     "primary_source": "iroowu/traffic-violation-reporter references/counties.json（MIT 授權，作者查證日 2026-09-26）",
     "primary_source_url": "https://github.com/iroowu/traffic-violation-reporter"
@@ -12,6 +12,13 @@
       "status": "partial",
       "last_verified": "2026-09-26",
       "url": "https://prsweb.tcpd.gov.tw/",
+      "site_test": {
+        "date": null,
+        "how": "每週實測清單 W01（docs/WEEKLY-TESTS.md）：Safari 用假資料按書籤自動填表，只填到送出前",
+        "note": "臺北的欄位還沒用假資料在官方網站逐欄實測過。自動填表後，請對照下面的「全部欄位一覽」逐欄看一次再送出。",
+        "status_checked": "2026-12-16",
+        "source": "docs/planning 最終規劃 T06（收到 W01 回報後由 T59 填入日期）"
+      },
       "auth_summary": "沒有圖形驗證碼。第一次要按「發送認證信」，30 分鐘內到信箱點連結；同一個信箱認證過，之後就不用再認證。",
       "district_options": ["中正一區", "中正二區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山一區", "文山二區", "捷運站"],
       "district_split_note": "中正區、文山區在官方選單分成「一區、二區」，依警察分局轄區劃分，系統還無法自動判斷，請自己選。",
@@ -66,6 +73,13 @@
       "status": "partial",
       "last_verified": "2026-09-26",
       "url": "https://tvrweb.typd.gov.tw:3444/TTPB/D0101",
+      "site_test": {
+        "date": null,
+        "how": "每週實測清單 W02（第一步）與 W03（第二步，下次真實檢舉時截圖）",
+        "note": "桃園的欄位還沒用假資料在官方網站逐欄實測過。自動填表後，請對照下面的「全部欄位一覽」逐欄看一次再送出。",
+        "status_checked": "2026-12-16",
+        "source": "docs/planning 最終規劃 T06、T07（收到 W02、W03 回報後由 T59、T60 更新）"
+      },
       "auth_summary": "第一步要輸入 5 碼圖形驗證碼，並完成信箱驗證，之後才會出現第二步表單。驗證碼請自己輸入。",
       "violation_labels": {
         "sidewalk_parking": "汽車於人行道停車",
@@ -89,6 +103,8 @@
         },
         {
           "title": "第 2 步：違規內容（欄位待確認）",
+          "autofill": false,
+          "autofill_note": "第二步的欄位名稱還沒確認（等每週實測清單 W03 的塗黑截圖，由 T60 更新），這一步只提供官方網址與逐欄複製，不提供自動填表。（2026-12-16，最終規劃 T07）",
           "fields": [
             { "label": "違規日期", "source": "case.date" },
             { "label": "違規時間", "source": "case.time" },
