@@ -117,6 +117,22 @@ const openMe = (a, label) => { a.$$('.tabbar button')[3].click(); if (label) a.$
     eq(a.S().profile.name, '王小明');
   });
 
+  /* ---------- T17 解鎖欄可貼上 ---------- */
+  await test('解鎖欄可貼上：允許 iPhone 密碼自動填入（current-password），貼上不會被擋', async () => {
+    const a = await boot({});
+    a.S().profile = { ...FAKE };
+    await a.w.__T.setPin('abc123');
+    a.w.__T.lockNow(); openMe(a, '個人資料');
+    const pin = a.$('#unlock-pin');
+    eq(pin.getAttribute('autocomplete'), 'current-password');
+    const ev = new a.w.Event('paste', { bubbles: true, cancelable: true });
+    pin.dispatchEvent(ev);
+    eq(ev.defaultPrevented, false, '貼上不能被擋');
+    pin.value = 'abc123'; a.click('解鎖');
+    await a.until(() => a.S().unlocked, 20000);
+    assert(!JSON.stringify(a.w.localStorage).includes('abc123'), 'App 不能存密碼');
+  });
+
   /* ---------- T14 全部清除與照片到期刪除 ---------- */
   await test('全部清除：4 個儲存位置與照片資料庫都清空，「我的」頁顯示「儲存空間 0 筆」', async () => {
     const a = await boot({});

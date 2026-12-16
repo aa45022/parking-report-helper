@@ -823,7 +823,9 @@ async function setPin(pin) {
 async function removePin() { S.lock = null; S.unlocked = true; return persistProfile(); }
 function lockText() { const m = S.settings.autoLockMin; return m > 0 ? `離開 App 超過 ${m} 分鐘會自動再上鎖。` : '完全關掉 App 後會自動上鎖。'; }
 function unlockCard() {
-  const pin = el('input', { id: 'unlock-pin', type: 'password', autocomplete: 'off', placeholder: '輸入隱私密碼' });
+  const pin = el('input', { id: 'unlock-pin', type: 'password', name: 'password', autocomplete: 'current-password', placeholder: '輸入隱私密碼' });
+  // 給 iPhone 密碼自動填入辨認用的帳號名稱（固定文字，不是個資）
+  const acct = el('input', { type: 'text', name: 'username', autocomplete: 'username', value: '違停檢舉助手', readonly: true, tabindex: '-1', 'aria-hidden': 'true', style: 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none' });
   const msg = el('span', { class: 'sub', id: 'unlock-msg', 'aria-live': 'polite' });
   const doUnlock = async () => {
     if (!pin.value) return;
@@ -834,7 +836,8 @@ function unlockCard() {
   pin.addEventListener('keydown', e => { if (e.key === 'Enter') doUnlock(); });
   return el('div', { class: 'card' }, el('h3', {}, icon('lock', 20), '個人資料已上鎖'),
     el('p', { class: 'hint', text: '輸入隱私密碼才會顯示個人資料，並用在自動填表。' + lockText() }),
-    el('div', { class: 'field' }, el('label', { for: 'unlock-pin' }, '隱私密碼'), pin, msg),
+    el('div', { class: 'field' }, acct, el('label', { for: 'unlock-pin' }, '隱私密碼'), pin, msg),
+    el('p', { class: 'hint', text: '可以貼上密碼，也可以讓 iPhone 的密碼自動填入（要不要讓 iPhone 記住由你決定）。' }),
     el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: doUnlock }, '解鎖'), el('button', { class: 'btn ghost', type: 'button', onclick: () => go('me', { sub: 'privacy' }) }, '忘記密碼？')));
 }
 let hiddenAt = 0;
@@ -2009,12 +2012,13 @@ function mePrivacy(v) {
   // 隱私密碼
   const card = el('div', { class: 'card' }, el('h3', {}, '隱私密碼', S.lock ? el('span', { class: 'pill ok', text: '已啟用' }) : el('span', { class: 'pill warn', text: '未啟用' })));
   const msg = el('span', { class: 'sub', id: 'pin-msg', 'aria-live': 'polite' });
-  const pinPair = (a, b) => [el('div', { class: 'field' }, el('label', { for: a }, '新的隱私密碼（至少 6 個字）'), el('input', { id: a, type: 'password', autocomplete: 'new-password' })),
+  const pinPair = (a, b) => [el('input', { type: 'text', name: 'username', autocomplete: 'username', value: '違停檢舉助手', readonly: true, tabindex: '-1', 'aria-hidden': 'true', style: 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none' }),
+    el('div', { class: 'field' }, el('label', { for: a }, '新的隱私密碼（至少 6 個字）'), el('input', { id: a, type: 'password', autocomplete: 'new-password' })),
     el('div', { class: 'field' }, el('label', { for: b }, '再輸入一次'), el('input', { id: b, type: 'password', autocomplete: 'new-password' }))];
   const readPair = (a, b) => { const p1 = $('#' + a).value, p2 = $('#' + b).value; if (p1.length < 6) { msg.className = 'sub bad'; msg.textContent = '密碼至少要 6 個字。'; return null; } if (p1 !== p2) { msg.className = 'sub bad'; msg.textContent = '兩次輸入的密碼不一樣。'; return null; } return p1; };
   if (!CRYPTO_OK) card.append(note('warn', '這個畫面不支援加密', '請改用最新版的 Safari 或 Claude App。'));
   else if (!S.lock) {
-    card.append(el('p', { class: 'hint', text: '設定後，個人資料會用這個密碼加密存放。要複製或自動填表時輸入一次。密碼不會儲存在任何地方，忘記了只能清除個人資料重新填寫。' }),
+    card.append(el('p', { class: 'hint', text: '設定後，個人資料會用這個密碼加密存放。要複製或自動填表時輸入一次。這個 App 不會儲存密碼和金鑰；要不要讓 iPhone 的「密碼」（鑰匙圈）記住它，由你決定。忘記了只能清除個人資料重新填寫。' }),
       ...pinPair('pin-a', 'pin-b'), msg,
       el('button', { class: 'btn primary', type: 'button', onclick: async () => { const p = readPair('pin-a', 'pin-b'); if (!p) return; msg.className = 'sub'; msg.textContent = '加密中…'; await setPin(p); toast('已啟用隱私密碼'); render(); } }, '啟用隱私密碼'));
   } else if (!S.unlocked) {
