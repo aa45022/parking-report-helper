@@ -30,7 +30,8 @@ function loadLib(...names) {
 }
 
 /* ---------- 在 jsdom 裡啟動整個 App ---------- */
-function bootApp() {
+/* opts.seed：啟動前先放進手機儲存空間（localStorage）的資料，用來模擬舊版留下的資料 */
+function bootApp(opts = {}) {
   const { JSDOM, VirtualConsole } = require('jsdom');
   const FDB = require('fake-indexeddb');
   const html = fs.readFileSync(path.join(PROTO, 'index.html'), 'utf8');
@@ -58,6 +59,7 @@ function bootApp() {
   const clip = { text: '' };
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async t => { clip.text = t; } } });
   w.addEventListener('error', e => errors.push('window error: ' + e.message));
+  for (const [k, v] of Object.entries(opts.seed || {})) w.localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
   for (const l of libs) w.eval(fs.readFileSync(path.join(PROTO, l), 'utf8'));
   w.eval(inline + '\nwindow.__T = { S, go, PhotoDB, loadSample, render, runAi, writeLetter, persistProfile, lockNow, setPin, store, K };');
   const counts = { cam: 0, lib: 0 };

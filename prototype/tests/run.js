@@ -14,6 +14,7 @@ const CATEGORIES = [
   ['App 完整流程', 'app-flow.test.js'],
   ['版本號三處一致', 'version.test.js'],
   ['不可違反原則', 'principles.test.js'],
+  ['個資保存與清除', 'privacy-store.test.js'],
 ];
 
 const failed = [];

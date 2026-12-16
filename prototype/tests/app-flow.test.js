@@ -53,6 +53,11 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
     w.__T.S.profile = { name: '王小明', idNumber: 'A123456789', phone: '0912345678', email: 'wang@example.com', address: '臺北市信義區市府路1號' };
     click('下一步：送出');
     S().downloads = { saved: [], save: async ({ filename, data }) => { S().downloads.saved.push({ filename, data }); return { status: 'saved' }; } };
+    // 沒有隱私密碼時身分證字號不能存：這一件問一次，只放記憶體
+    assert(!!$('#case-id'), '應該出現「這一件的身分證字號」');
+    type('#case-id', 'a123456789'); click('用在這一件');
+    assert(text().includes('A12****789'), '輸入後只顯示遮住的號碼');
+    assert(!w.localStorage.getItem('prh.cases.v1').includes('A123456789'), '這一件的身分證字號不能存進手機');
     click('複製自動填表資料');
     await until(() => clip.text.startsWith('{'));
     const payload = JSON.parse(clip.text);
@@ -97,12 +102,24 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
   await test('隱私密碼：加密後手機裡看不到明文，錯的密碼解不開，對的密碼解得開', async () => {
     $$('.tabbar button')[3].click();
     $$('.menu button').find(x => x.textContent.includes('個人資料')).click();
-    type('#p-name', '王小明'); type('#p-id', 'A123456789'); type('#p-phone', '0912345678'); type('#p-email', 'wang@example.com'); type('#p-address', '臺北市信義區市府路1號');
+    assert(!$('#p-id'), '沒有隱私密碼時不該有身分證字號欄');
+    assert(text().includes('身分證字號：不儲存（每件檢舉最多問一次）'));
+    type('#p-name', '王小明'); type('#p-phone', '0912345678'); type('#p-email', 'wang@example.com'); type('#p-address', '臺北市信義區市府路1號');
     click('儲存'); await app.sleep(30);
     $$('.tabbar button')[3].click();
+    eq($('#st-profile').textContent, '未加密（身分證字號未儲存）');
     $$('.menu button').find(x => x.textContent.includes('隱私說明')).click();
+    assert($('#no-id').disabled && $('#no-id').checked, '沒有密碼時只能「不儲存」');
     $('#pin-a').value = 'abc123'; $('#pin-b').value = 'abc123'; click('啟用隱私密碼');
     await until(() => (JSON.parse(w.localStorage.getItem('prh.profile.v1')) || {}).enc === 1, 20000);
+    // 設了密碼後才能存身分證字號
+    $$('.tabbar button')[3].click();
+    $$('.menu button').find(x => x.textContent.includes('個人資料')).click();
+    type('#p-id', 'A123456789'); click('儲存');
+    await until(() => /已加密儲存/.test(($('#p-status') || {}).textContent || ''), 20000);
+    $$('.tabbar button')[3].click();
+    eq($('#st-profile').textContent, '已加密（含身分證字號）');
+    $$('.menu button').find(x => x.textContent.includes('隱私說明')).click();
     const blob = w.localStorage.getItem('prh.profile.v1');
     assert(!blob.includes('王小明') && !blob.includes('A123456789'), '加密後仍看得到明文');
     click('立即上鎖');

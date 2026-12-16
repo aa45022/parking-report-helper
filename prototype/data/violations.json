@@ -1,52 +1,106 @@
 {
   "_meta": {
-    "description": "可檢舉判斷規則。依道路交通管理處罰條例第 7 條之 1（2024-06-30 施行版）。",
-    "last_verified": "2026-10-17",
+    "description": "可檢舉判斷規則。依道路交通管理處罰條例第 7 條之 1、第 55 條、第 56 條（全國法規資料庫現行條文）。",
+    "last_verified": "2026-12-16",
+    "next_verify": "2027-03-16",
+    "verify_note": "2026-12-16 讀全國法規資料庫：本條例最近一次修正為 2026-08-17（民國 115 年），尚未生效的條文是第 18-1、21、21-1、35、67、73、85-2、85-3、92-2 條，不含第 7-1、55、56 條，所以下列條文是現行有效版本。罰鍰以條文的法定範圍為準；實際裁罰金額依「違反道路交通管理事件統一裁罰基準表」，本次沒有查到官方表格，標「不確定」。",
     "sources": [
       "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012",
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=55",
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=56",
       "https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=33324&pid=240917",
       "https://www.cna.com.tw/news/ahel/202406280052.aspx",
       "https://github.com/iroowu/traffic-violation-reporter"
-    ]
+    ],
+    "sources_note": "ly.gov.tw 與 cna.com.tw 是 2024-06-30 民眾檢舉範圍縮減的說明（2026-10-17 讀取）；條文本身以全國法規資料庫為準。"
   },
   "rules": {
     "sidewalk_parking": {
       "name": "汽車在人行道上停車",
       "law": "第 56 條第 1 項第 1 款",
       "basis": "第 7 條之 1 第 1 項第 16 款（機車及騎樓除外）",
-      "fine": "小型車 900 元、大型車 1,200 元",
+      "fine": "新臺幣 600～1,200 元（法定範圍）",
       "place_word": "人行道",
-      "evidence": ["plate", "context", "driver_seat"],
-      "recommended": ["interval", "landmark"]
+      "evidence": [
+        "plate",
+        "context",
+        "driver_seat"
+      ],
+      "recommended": [
+        "interval",
+        "landmark"
+      ],
+      "fine_note": "第 56 條第 1 項：處新臺幣 600 元以上 1,200 元以下罰鍰；實際金額依統一裁罰基準表（不確定）",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=56",
+      "basis_text": "第 7 條之 1 第 1 項第 16 款：第五十六條第一項第一款於人行道及行人穿越道停車。但機車及騎樓不在此限。",
+      "basis_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+      "verified": "2026-12-16"
     },
     "crosswalk_parking": {
       "name": "汽車在斑馬線（行人穿越道）上停車",
       "law": "第 56 條第 1 項第 1 款",
       "basis": "第 7 條之 1 第 1 項第 16 款（機車及騎樓除外）",
-      "fine": "小型車 900 元、大型車 1,200 元",
+      "fine": "新臺幣 600～1,200 元（法定範圍）",
       "place_word": "行人穿越道",
-      "evidence": ["plate", "context", "driver_seat"],
-      "recommended": ["interval", "landmark"]
+      "evidence": [
+        "plate",
+        "context",
+        "driver_seat"
+      ],
+      "recommended": [
+        "interval",
+        "landmark"
+      ],
+      "fine_note": "第 56 條第 1 項：處新臺幣 600 元以上 1,200 元以下罰鍰；實際金額依統一裁罰基準表（不確定）",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=56",
+      "basis_text": "第 7 條之 1 第 1 項第 16 款：第五十六條第一項第一款於人行道及行人穿越道停車。但機車及騎樓不在此限。",
+      "basis_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+      "verified": "2026-12-16"
     },
     "sidewalk_temp_stop": {
       "name": "汽車在人行道上臨時停車",
       "law": "第 55 條第 1 項第 1 款",
       "basis": "第 7 條之 1 第 1 項第 14 款（機車及騎樓除外）",
-      "fine": "600 元",
+      "fine": "新臺幣 300～600 元（法定範圍）",
       "place_word": "人行道",
-      "evidence": ["plate", "context", "driver_seat"],
-      "recommended": ["stop_and_leave", "landmark"],
-      "warning": "臨時停車要同時有「上下客貨」「停止未滿 3 分鐘（停車與駛離各一張）」「妨礙人車通行」的照片或影片，否則常被勸導免罰。"
+      "evidence": [
+        "plate",
+        "context",
+        "driver_seat"
+      ],
+      "recommended": [
+        "stop_and_leave",
+        "landmark"
+      ],
+      "warning": "臨時停車要同時有「上下客貨」「停止未滿 3 分鐘（停車與駛離各一張）」「妨礙人車通行」的照片或影片，否則常被勸導免罰。",
+      "fine_note": "第 55 條第 1 項：處新臺幣 300 元以上 600 元以下罰鍰；實際金額依統一裁罰基準表（不確定）",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=55",
+      "basis_text": "第 7 條之 1 第 1 項第 14 款：第五十五條第一項第一款於人行道及行人穿越道臨時停車。但機車及騎樓不在此限。",
+      "basis_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+      "verified": "2026-12-16"
     },
     "crosswalk_temp_stop": {
       "name": "汽車在斑馬線（行人穿越道）上臨時停車",
       "law": "第 55 條第 1 項第 1 款",
       "basis": "第 7 條之 1 第 1 項第 14 款（機車及騎樓除外）",
-      "fine": "600 元",
+      "fine": "新臺幣 300～600 元（法定範圍）",
       "place_word": "行人穿越道",
-      "evidence": ["plate", "context", "driver_seat"],
-      "recommended": ["stop_and_leave", "landmark"],
-      "warning": "臨時停車要同時有「上下客貨」「停止未滿 3 分鐘（停車與駛離各一張）」「妨礙人車通行」的照片或影片，否則常被勸導免罰。"
+      "evidence": [
+        "plate",
+        "context",
+        "driver_seat"
+      ],
+      "recommended": [
+        "stop_and_leave",
+        "landmark"
+      ],
+      "warning": "臨時停車要同時有「上下客貨」「停止未滿 3 分鐘（停車與駛離各一張）」「妨礙人車通行」的照片或影片，否則常被勸導免罰。",
+      "fine_note": "第 55 條第 1 項：處新臺幣 300 元以上 600 元以下罰鍰；實際金額依統一裁罰基準表（不確定）",
+      "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=55",
+      "basis_text": "第 7 條之 1 第 1 項第 14 款：第五十五條第一項第一款於人行道及行人穿越道臨時停車。但機車及騎樓不在此限。",
+      "basis_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+      "verified": "2026-12-16"
     }
   },
   "not_reportable": {
@@ -62,5 +116,25 @@
     "landmark": "拍到路名牌、門牌或明顯地標",
     "stop_and_leave": "有停車和駛離的畫面"
   },
-  "deadline_rule": "違規當天算第 1 天，第 7 天 24:00 前要送出。"
+  "deadline_rule": "違規當天算第 1 天，第 7 天 24:00 前要送出。",
+  "not_reportable_source": {
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+    "verified": "2026-12-16",
+    "text": "第 7 條之 1 第 1 項只列出可由民眾檢舉的條款；人行道、行人穿越道的停車與臨時停車都寫明「但機車及騎樓不在此限」，紅黃線等路邊違停（第 55、56 條其他款）不在列舉之中。"
+  },
+  "deadline_source": {
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+    "verified": "2026-12-16",
+    "text": "第 7 條之 1 第 2 項：行為終了日起逾七日之檢舉，不予舉發。"
+  },
+  "six_minute_rule": {
+    "text": "同一輛車違反同一規定，違規時間相隔未逾 6 分鐘且沒有行駛經過一個路口以上，只舉發一次。",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=7-1",
+    "verified": "2026-12-16"
+  },
+  "temp_stop_definition": {
+    "text": "臨時停車：車輛因上、下人、客，裝卸物品，停止時間未滿 3 分鐘，保持立即行駛之狀態；停車：停放於道路兩側或停車場所，而不立即行駛。",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=3",
+    "verified": "2026-12-16"
+  }
 }

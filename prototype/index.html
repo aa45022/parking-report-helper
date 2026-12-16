@@ -523,7 +523,8 @@ const S = {
   timer: { start: null, fired: false }, audio: null,
   rec: { filter: 'all', q: '' },
   ui: { open: {}, photo: null, camRole: null, busy: '' },
-  photoDb: true, isSample: false, autofillSrc: null
+  photoDb: true, isSample: false, autofillSrc: null,
+  tempId: {}  // 沒有加密儲存時，這一件要用的身分證字號（只在記憶體，不存檔）
 };
 function newCase() {
   return {
@@ -543,9 +544,19 @@ function emptyProfile() { return { name: '', idNumber: '', phone: '', email: '',
 (function initProfile() {
   const sp = store.get(K.profile, null);
   if (sp && sp.enc) { S.lock = { blob: sp, key: null, salt: null }; S.unlocked = false; S.profile = emptyProfile(); }
-  else S.profile = { ...emptyProfile(), ...(sp || {}) };
+  else {
+    S.profile = { ...emptyProfile(), ...(sp || {}) };
+    if (S.profile.idNumber) { S.profile.idNumber = ''; store.set(K.profile, S.profile); S.settings.idRemoved = true; store.set(K.settings, S.settings); }
+  }
 })();
-function isFilled(P) { return !!(P.name && P.phone && P.email && P.address && (S.settings.storeId === false || P.idNumber)); }
+/* 身分證字號只有設了隱私密碼（加密存放）而且沒選「不儲存」時才能存；否則每件檢舉最多問一次，只放在記憶體 */
+const idStorable = () => !!S.lock && S.settings.storeId !== false;
+const caseIdNumber = (c = S.cur) => idStorable() ? S.profile.idNumber : ((c && S.tempId[c.id]) || '');
+function isFilled(P) { return !!(P.name && P.phone && P.email && P.address && (!idStorable() || P.idNumber)); }
+function profileStatus() {
+  if (S.lock) return '已加密' + (S.unlocked ? (S.profile.idNumber ? '（含身分證字號）' : '（身分證字號未儲存）') : '（已上鎖）');
+  return Object.values(S.profile).some(Boolean) ? '未加密（身分證字號未儲存）' : '未儲存';
+}
 const profileReady = () => S.lock ? !!(S.lock.blob && S.lock.blob.filled) : isFilled(S.profile);
 
 /* 外觀：沒有選過就跟著手機的深淺色（深色用夜巡，淺色用路標） */
@@ -779,8 +790,8 @@ async function saveFile(filename, data) {
 const CRYPTO_OK = !!(window.crypto && crypto.subtle && window.TextEncoder);
 async function sealProfile(profile, key, salt) { return PRH.sealProfileData(profile, key, salt, isFilled(profile)); }
 async function persistProfile() {
+  if (!idStorable()) S.profile.idNumber = '';
   const P = { ...S.profile };
-  if (S.settings.storeId === false) P.idNumber = '';
   if (S.lock) { S.lock.blob = await sealProfile(P, S.lock.key, S.lock.salt); return store.set(K.profile, S.lock.blob); }
   return store.set(K.profile, P);
 }
@@ -793,6 +804,7 @@ async function setPin(pin) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   S.lock = { blob: null, key: await deriveKey(pin, salt), salt };
   S.unlocked = true;
+  if (S.settings.idRemoved) { delete S.settings.idRemoved; saveSettings(); }
   return persistProfile();
 }
 async function removePin() { S.lock = null; S.unlocked = true; return persistProfile(); }
@@ -1638,7 +1650,7 @@ function savePlace() {
 /* ---- 第 4 步：送出 ---- */
 function fieldValue(src) {
   const r = ruleOf();
-  return PRH.fieldValueFrom(src, { form: S.cur.form, profile: S.profile, storeId: S.settings.storeId, jur: jurOf(), ruleId: verdict().ruleId, ruleName: r ? r.name : '', location: locText() });
+  return PRH.fieldValueFrom(src, { form: S.cur.form, profile: { ...S.profile, idNumber: caseIdNumber() }, storeId: true, jur: jurOf(), ruleId: verdict().ruleId, ruleName: r ? r.name : '', location: locText() });
 }
 const GENERIC_KEYS = ['profile.name', 'profile.idNumber', 'profile.phone', 'profile.email', 'profile.address', 'case.date', 'case.time', 'case.districtLabel', 'case.road', 'case.locationDetail', 'case.fullLocation', 'case.plate', 'case.violationLabel', 'case.description'];
 const GENERIC_LABELS = { 'profile.name': '姓名', 'profile.idNumber': '身分證字號', 'profile.phone': '電話', 'profile.email': '電子信箱', 'profile.address': '地址', 'case.date': '違規日期', 'case.time': '違規時間', 'case.districtLabel': '鄉鎮市區', 'case.road': '路段', 'case.locationDetail': '門牌或地點說明', 'case.fullLocation': '違規地點', 'case.plate': '車牌', 'case.violationLabel': '違規事實', 'case.description': '說明' };
@@ -1663,6 +1675,7 @@ function step4(v) {
     J && J.special_jurisdiction_note ? el('p', { class: 'hint', text: J.special_jurisdiction_note }) : null));
   if (J && !(J.site_test && J.site_test.date)) v.append(note('warn', '尚未在官方網站確認、送出前請逐欄核對', (J.site_test && J.site_test.note) || '這個縣市的欄位還沒在官方網站實測過。'));
 
+  if (!idStorable() && submitFields().some(fd => fd.source === 'profile.idNumber')) v.append(caseIdCard(c));
   const photos = c.photos.filter(p => S.files[p.id] || p.stored);
   const step = (no, title, ...body) => el('div', { class: 'bigstep' }, el('span', { class: 'no', text: String(no) }), el('div', { class: 'c' }, el('b', { text: title }), ...body));
   let n = 0;
@@ -1675,7 +1688,7 @@ function step4(v) {
       el('div', { class: 'toolrow' }, el('button', { class: 'btn small', type: 'button', onclick: () => savePhotosZip([c], `${plateKey(f.plate) ? f.plate : 'PRH'}_${(f.date || todayTaipei()).replace(/-/g, '')}_photos.zip`) }, icon('archive', 16), '全部存成一個壓縮檔（備份用）'))) : null,
     step(++n, '用 Safari 打開官方網站', url ? el('div', { class: 'copylist' }, copyRow('官方網址', url, '按「複製」，到 Safari 網址列貼上。書籤只能在 Safari 使用。')) : el('span', { class: 'hint', text: '這個縣市的網址還沒整理。' })),
     step(++n, '點書籤「違停自動填表」，長按框框選「貼上」', el('span', { class: 'hint', text: '檢查綠色框的內容，自己輸入驗證碼、上傳照片，最後自己按送出。' }),
-      S.settings.storeId === false ? note('info', '你選擇不儲存身分證', '自動填表不會填身分證字號，請在官方網站自己輸入。') : null,
+      caseIdNumber() ? null : note('info', '這一件還沒有身分證字號', '自動填表不會填這一欄，請在上面輸入，或在官方網站自己輸入。'),
       J && J.id === 'taipei' ? note('info', '臺北的小提醒', '第一次使用要先按「發送認證信」，到信箱點連結。到下一頁時，再點一次書籤就會繼續填。') : null,
       J && J.id === 'taoyuan' ? note('info', '桃園的小提醒', '書籤只填第一頁（檢舉人資料）。填好後自己輸入驗證碼並收認證信。第二頁的欄位還沒確認，不提供自動填表：請用下面的「一欄一欄複製」逐欄貼上。') : null),
     step(++n, '回來清除剪貼簿', el('span', { class: 'hint', text: '把個人資料從剪貼簿清掉。' }), el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: async e => { if (await copyText(' ', e.currentTarget)) toast('剪貼簿已清除'); } }, '清除剪貼簿'))));
@@ -1695,6 +1708,23 @@ function step4(v) {
     el('button', { class: 'btn', type: 'button', onclick: () => toStep(3) }, icon('back', 18), '檢舉單'),
     el('button', { class: 'btn primary', type: 'button', onclick: () => { c.status = 'submitted'; sub.submittedAt = sub.submittedAt || new Date().toISOString(); save(true); toast('已記錄為已送出'); go('home'); } }, icon('send', 18), c.status === 'submitted' ? '更新紀錄' : '我已經送出了')));
 }
+/* 身分證字號：沒有加密儲存時，每件檢舉最多問一次；只放在記憶體，上鎖、換案件或關掉 App 就清掉 */
+function caseIdCard(c) {
+  const have = S.tempId[c.id];
+  if (have) return el('div', { class: 'card' }, el('h3', { text: '這一件的身分證字號' }),
+    el('p', { class: 'hint', text: `已輸入 ${maskId(have)}。只放在這次使用的記憶體，不會存進手機。` }),
+    el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => { delete S.tempId[c.id]; render(); } }, '重新輸入')));
+  const inp = el('input', { id: 'case-id', type: 'text', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', placeholder: 'A123456789' });
+  const msg = el('span', { class: 'sub', id: 'case-id-check', 'aria-live': 'polite' });
+  inp.addEventListener('input', () => { const r = checkId(inp.value); msg.textContent = r.msg; msg.className = 'sub' + (r.ok === false ? ' bad' : ''); });
+  return el('div', { class: 'card' }, el('h3', { text: '這一件的身分證字號' }),
+    el('p', { class: 'hint', text: '你沒有把身分證字號存在手機，這一件問一次就好。只放在這次使用的記憶體，不會存進手機；上鎖、換下一件或關掉 App 就會清掉。' }),
+    el('div', { class: 'field' }, el('label', { for: 'case-id' }, '身分證字號或居留證號'), inp, msg),
+    el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: () => {
+      const val = inp.value.trim().toUpperCase(); if (!val) return;
+      S.tempId[c.id] = val; render();
+    } }, '用在這一件'), S.lock ? null : el('button', { class: 'btn ghost', type: 'button', onclick: () => go('me', { sub: 'privacy' }) }, '想存起來？先設隱私密碼')));
+}
 function focusMode(v) {
   const c = S.cur, list = submitFields();
   c.focusIdx = Math.min(Math.max(0, c.focusIdx || 0), list.length - 1);
@@ -1706,7 +1736,7 @@ function focusMode(v) {
     el('div', { class: 'bar' }, el('span', { style: `width:${Math.round((c.focusIdx + 1) / list.length * 100)}%` })),
     el('div', { class: 'flabel', text: fd.label }),
     fd.source === 'static' ? el('p', { text: fd.value }) : el('div', { class: 'fvalue', text: val || '（尚未填寫）' }),
-    fd.source === 'profile.idNumber' && S.settings.storeId === false ? el('p', { class: 'hint', text: '你選擇不儲存身分證，請在官方網站自己輸入。' }) : fd.note ? el('p', { class: 'hint', text: fd.note }) : null,
+    fd.source === 'profile.idNumber' && !val ? el('p', { class: 'hint', text: '身分證字號沒有儲存。請回送出頁輸入這一件要用的，或在官方網站自己輸入。' }) : fd.note ? el('p', { class: 'hint', text: fd.note }) : null,
     fd.source === 'static' ? null : el('button', { class: 'btn primary block big', type: 'button', disabled: !val, onclick: e => copyText(val, e.currentTarget) }, '複製'),
     el('div', { class: 'grid2' }, el('button', { class: 'btn', type: 'button', disabled: c.focusIdx === 0, onclick: () => move(-1) }, '上一欄'), el('button', { class: 'btn', type: 'button', disabled: c.focusIdx === list.length - 1, onclick: () => move(1) }, '下一欄')),
     el('button', { class: 'btn ghost block', type: 'button', onclick: () => { S.focus = false; render(); } }, '結束逐欄複製')));
@@ -1826,7 +1856,9 @@ const ME_ITEMS = [
 ];
 function renderMe(v) {
   if (!S.sub) {
-    v.append(el('h2', { class: 'page-title', text: '我的' }), el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => go('me', { sub: k }) },
+    v.append(el('h2', { class: 'page-title', text: '我的' }),
+      el('div', { class: 'card', id: 'me-status' }, el('dl', { class: 'kv' }, el('dt', { text: '個人資料保存狀態' }), el('dd', { id: 'st-profile', text: profileStatus() }))),
+      el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => go('me', { sub: k }) },
       el('span', { class: 'mic' }, icon(ic, 20)), el('span', {}, t, el('small', { text: s })), el('span', { class: 'arrow' }, icon('next', 18))))),
       el('p', { class: 'hint', id: 'app-version', text: `違停檢舉助手 測試版 ${APP_VERSION}（${APP_RELEASED} 發布）` }));
     return;
@@ -1905,7 +1937,7 @@ function mePrivacy(v) {
       el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { lockNow(); toast('已上鎖'); render(); } }, icon('lock', 18), '立即上鎖')),
       el('h4', { text: '變更密碼' }), ...pinPair('pin-c', 'pin-d'), msg,
       el('button', { class: 'btn', type: 'button', onclick: async () => { const p = readPair('pin-c', 'pin-d'); if (!p) return; msg.className = 'sub'; msg.textContent = '加密中…'; await setPin(p); toast('已變更密碼'); render(); } }, '變更密碼'),
-      el('div', { class: 'row' }, armed(el('button', { class: 'btn danger', type: 'button' }, '移除隱私密碼'), '移除隱私密碼', '再按一次確定移除（資料會改成不加密）', async () => { await removePin(); toast('已移除隱私密碼'); render(); })));
+      el('div', { class: 'row' }, armed(el('button', { class: 'btn danger', type: 'button' }, '移除隱私密碼'), '移除隱私密碼', '再按一次確定移除（資料會改成不加密，身分證字號會從手機刪除）', async () => { await removePin(); toast('已移除隱私密碼'); render(); })));
   }
   v.append(card);
 
@@ -1932,14 +1964,14 @@ function mePrivacy(v) {
     el('p', { class: 'hint', text: '這個檢查只讀取手機回報的功能，不會建立或儲存任何東西。' })));
 
   // 不儲存身分證
-  const chk = el('input', { type: 'checkbox', id: 'no-id', checked: S.settings.storeId === false });
+  const chk = el('input', { type: 'checkbox', id: 'no-id', checked: !idStorable(), disabled: !S.lock });
   chk.addEventListener('change', async e => {
     if (S.lock && !S.unlocked) { e.target.checked = !e.target.checked; toast('請先解鎖'); return; }
     S.settings.storeId = !e.target.checked; saveSettings();
     if (!S.settings.storeId) { S.profile.idNumber = ''; await persistProfile(); toast('已刪除手機裡的身分證字號'); } else toast('之後可以在「個人資料」填身分證字號');
   });
   v.append(el('div', { class: 'card' }, el('h3', { text: '身分證字號' }),
-    el('label', { class: 'check', for: 'no-id' }, chk, el('span', {}, '不要把身分證字號存在手機', el('br'), el('small', { text: '勾選後會刪除已存的身分證字號。自動填表不會填這一欄，每次在官方網站自己輸入。' })))));
+    el('label', { class: 'check', for: 'no-id' }, chk, el('span', {}, '不要把身分證字號存在手機', el('br'), el('small', { text: S.lock ? '勾選後會刪除已存的身分證字號。送出時每一件問一次，只放在記憶體。' : '沒有隱私密碼時一定不儲存：送出時每一件問一次，只放在記憶體。設定隱私密碼後，才能選擇加密儲存。' })))));
 
   v.append(el('div', { class: 'card' }, el('h3', { text: '常見問題' }),
     el('h4', { text: '我的個人資料會進到 Claude 的資料庫嗎？' }),
@@ -1956,7 +1988,7 @@ function mePrivacy(v) {
 function meProfile(v) {
   if (S.lock && !S.unlocked) { v.append(unlockCard()); return; }
   const P = S.profile;
-  const noId = S.settings.storeId === false;
+  const noId = !idStorable();
   const name = el('input', { id: 'p-name', type: 'text', autocomplete: 'name', value: P.name });
   const id = el('input', { id: 'p-id', type: 'text', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', value: P.idNumber });
   const phone = el('input', { id: 'p-phone', type: 'tel', autocomplete: 'tel', placeholder: '0912345678', value: P.phone });
@@ -1972,7 +2004,10 @@ function meProfile(v) {
     el('p', { class: 'hint', text: '只填一次。資料只存在這支手機，不會上傳，也不會傳給 Claude。送出檢舉時才會複製到官方網站。' }),
     S.lock ? null : note('warn', '建議設定隱私密碼', '設定後個人資料會加密存放，別人拿到手機也看不到。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'privacy' }) }, '去設定'))),
     field('姓名（與身分證相同）', name),
-    noId ? note('info', '身分證字號不儲存', '你選擇每次在官方網站自己輸入。可以到「隱私說明與保護」更改。') : field('身分證字號或居留證號', id, 'p-id-check'),
+    S.settings.idRemoved ? note('warn', '之前存的身分證字號已從手機刪除', '為了安全，身分證字號改成設定隱私密碼後才能儲存（加密存放）。') : null,
+    noId ? note('info', '身分證字號：不儲存（每件檢舉最多問一次）',
+      S.lock ? '你選擇不把身分證字號存在手機，送出時這一件問一次。可以到「隱私說明與保護」更改。' : '要先設定隱私密碼，才能把身分證字號加密存在手機。沒設定時，送出時這一件問一次，只放在記憶體。',
+      S.lock ? null : el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'privacy' }) }, '去設定隱私密碼'))) : field('身分證字號或居留證號', id, 'p-id-check'),
     field('手機號碼', phone, 'p-phone-check'),
     el('div', { class: 'field' }, el('label', { for: 'p-email' }, '電子信箱'), email, el('span', { class: 'sub', text: '桃園建議避免免費信箱；認證信可能在垃圾郵件匣。' })),
     field('通訊地址', addr),
