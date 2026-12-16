@@ -98,6 +98,15 @@ async function photoCase(county, town, n = 2) {
     assert(a.text().includes('原檔含拍攝時間與位置，由你自己上傳到官方網站') && a.text().includes('壓印副本'));
     eq(a.errors, []);
   });
+  await test('可讀性紀錄（T49、T50）：三種外觀各一列，每列都通過', () => {
+    const rec = JSON.parse(fs.readFileSync(path.join(PROTO, '..', 'docs', 'a11y-audit.json'), 'utf8'));
+    eq(rec.rows.map(r => r.name), ['路標', '夜巡', '小綠人']);
+    for (const r of rec.rows) {
+      assert(r.pass, `${r.name} 未通過`);
+      assert(r.textMin >= 4.5 && r.uiMin >= 3 && r.minW >= 44 && r.minH >= 44, `${r.name} 數值未達標`);
+      eq([r.colorOnly.length, r.unlabeled.length, r.noName.length, r.zoomPages.length], [0, 0, 0, 0], r.name);
+    }
+  });
   finish();
   process.exit(process.exitCode || 0);
 })();

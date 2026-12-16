@@ -3,7 +3,8 @@
   "private": true,
   "description": "違停檢舉輔助系統",
   "scripts": {
-    "test": "node prototype/tests/run.js"
+    "test": "node prototype/tests/run.js",
+    "a11y": "node scripts/a11y-audit.js"
   },
   "devDependencies": {
     "exifreader": "4.46.0",

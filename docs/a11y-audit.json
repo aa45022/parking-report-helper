@@ -1,0 +1,68 @@
+{
+  "measured": "2026-12-16",
+  "viewport": "390×844（200% 放大用 195×422）",
+  "pages": [
+    "首頁",
+    "檢舉單（範例）",
+    "送出（範例）",
+    "紀錄",
+    "記錄結果",
+    "我的",
+    "個人資料",
+    "隱私說明與保護",
+    "自動填表設定",
+    "法規小幫手",
+    "回報表單不一樣",
+    "備份與清除"
+  ],
+  "rows": [
+    {
+      "skin": "road",
+      "name": "路標",
+      "textMin": 4.626609382561673,
+      "uiMin": 3.057490620160955,
+      "minW": 44,
+      "minH": 44,
+      "textBad": [],
+      "uiBad": [],
+      "small": [],
+      "colorOnly": [],
+      "unlabeled": [],
+      "noName": [],
+      "zoomPages": [],
+      "pass": true
+    },
+    {
+      "skin": "night",
+      "name": "夜巡",
+      "textMin": 5.747327776154429,
+      "uiMin": 3.2839321321760675,
+      "minW": 44,
+      "minH": 44,
+      "textBad": [],
+      "uiBad": [],
+      "small": [],
+      "colorOnly": [],
+      "unlabeled": [],
+      "noName": [],
+      "zoomPages": [],
+      "pass": true
+    },
+    {
+      "skin": "green",
+      "name": "小綠人",
+      "textMin": 4.5240825040302,
+      "uiMin": 3.213387596464807,
+      "minW": 44,
+      "minH": 44,
+      "textBad": [],
+      "uiBad": [],
+      "small": [],
+      "colorOnly": [],
+      "unlabeled": [],
+      "noName": [],
+      "zoomPages": [],
+      "pass": true
+    }
+  ]
+}

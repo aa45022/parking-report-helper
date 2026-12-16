@@ -9,10 +9,10 @@
   function checkId(raw) {
     const s = (raw || '').trim().toUpperCase();
     if (!s) return { ok: null, msg: '' };
-    if (!/^[A-Z][1289]\d{8}$/.test(s)) return { ok: false, msg: '格式應為 1 個英文字母加 9 個數字' };
+    if (!/^[A-Z][1289]\d{8}$/.test(s)) return { ok: false, msg: '身分證字號格式不對：要 1 個英文字母加 9 個數字（例如 A123456789），請檢查有沒有多打、少打或打到空白' };
     const n = ID_LETTERS[s[0]], w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
     const digits = [Math.floor(n / 10), n % 10, ...s.slice(1).split('').map(Number)];
-    return digits.reduce((a, d, i) => a + d * w[i], 0) % 10 === 0 ? { ok: true, msg: '檢核碼正確' } : { ok: false, msg: '檢核碼不對，請再核對一次' };
+    return digits.reduce((a, d, i) => a + d * w[i], 0) % 10 === 0 ? { ok: true, msg: '檢核碼正確' } : { ok: false, msg: '身分證字號的最後一碼（檢核碼）對不起來：請對照身分證逐字再核對，常見是 0 和 O、1 和 I 打錯' };
   }
   function normPlate(raw) {
     const s = (raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
@@ -27,7 +27,7 @@
     const s = p.replace(/-/g, '');
     if (/^[A-HJ-NP-Z]{3}\d{4}$/.test(s)) return { ok: true, msg: '新式車牌格式' };
     if ([/^[A-Z]{2}\d{4}$/, /^\d{4}[A-Z]{2}$/, /^[A-Z]{3}\d{3}$/, /^\d{3}[A-Z]{3}$/, /^\d[A-Z]\d{4}$/, /^[A-Z]{2}\d{2,3}$/].some(r => r.test(s))) return { ok: true, msg: '舊式車牌格式' };
-    return { ok: false, msg: '格式少見，請再核對照片' };
+    return { ok: false, msg: '車牌號碼格式少見：請放大車牌照片逐字核對（例如 ABC-1234；新式車牌沒有 I 和 O）' };
   }
   const plateKey = p => (p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   function splitPlate(p) { const i = (p || '').indexOf('-'); return i < 0 ? [p || '', ''] : [p.slice(0, i), p.slice(i + 1)]; }

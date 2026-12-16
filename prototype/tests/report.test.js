@@ -17,6 +17,12 @@ const FORM = { date: '2026-10-17', time: '14:32', county: '臺北市', town: '�
     eq(R.checkId('A12345').ok, false);
     eq(R.checkId('').ok, null);
   });
+  await test('錯誤訊息說出是哪一欄、怎麼改（T50）', () => {
+    for (const [r, field, fix] of [[R.checkId('A12345'), '身分證字號', '1 個英文字母加 9 個數字'], [R.checkId('A123456788'), '身分證字號', '逐字再核對'], [R.checkPlate('AIO-1234'), '車牌號碼', '逐字核對']]) {
+      assert(r.msg.includes(field), `訊息要說出欄位「${field}」：${r.msg}`);
+      assert(r.msg.includes(fix), `訊息要說怎麼改：${r.msg}`);
+    }
+  });
   await test('車牌：自動加連字號與大寫', () => {
     eq(R.normPlate('abc1234'), 'ABC-1234');
     eq(R.normPlate('1234ab'), '1234-AB');
