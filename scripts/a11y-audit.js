@@ -119,6 +119,7 @@ const PAGES = [
   ['自動填表設定', async p => { await p.click('nav button[data-view="me"]'); await p.click('.menu button:has-text("自動填表設定")'); }],
   ['法規小幫手', async p => { await p.click('nav button[data-view="me"]'); await p.click('.menu button:has-text("法規小幫手")'); }],
   ['回報表單不一樣', async p => { await p.click('nav button[data-view="me"]'); await p.click('.menu button:has-text("回報表單不一樣")'); }],
+  ['名詞表', async p => { await p.click('nav button[data-view="me"]'); await p.click('.menu button:has-text("名詞表")'); await p.waitForSelector('.gl-term'); }],
   ['備份與清除', async p => { await p.click('nav button[data-view="me"]'); await p.click('.menu button:has-text("備份與清除")'); }],
 ];
 const SEED_CASES = [{ id: 'c1', status: 'submitted', result: 'cited', resultTaps: 3, createdAt: '2026-12-10T02:00:00Z', answers: { vehicle: 'car', place: 'crosswalk', driver: 'absent' }, form: { date: '2026-12-10', time: '10:00', county: '臺北市', town: '信義區', road: '市府路', plate: 'AAA-0001' }, submission: { submittedAt: '2026-12-10T04:00:00Z', caseNumber: '', queryPassword: '' }, photos: [] },

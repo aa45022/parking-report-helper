@@ -310,6 +310,14 @@ details > div { padding: 0 16px 16px; display: grid; gap: 10px; }
 :root[data-skin="green"] .menu .mic { border-radius: 50%; }
 .menu button span small { display: block; font-size: 13px; color: var(--muted); }
 .menu .arrow { color: var(--muted); font-size: 22px; }
+.gl-group h3 { margin: 0 0 4px; }
+.gl-term { padding: 12px 0; border-top: 1px solid var(--line); }
+.gl-group h3 + .gl-term { border-top: 0; }
+.gl-term b { font-size: 17px; }
+.gl-aka { margin-left: 8px; color: var(--muted); font-size: 13px; }
+.gl-term p { margin: 4px 0; }
+.gl-src { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.gl-src .btn { margin-top: 6px; display: flex; width: fit-content; }
 .skins { display: grid; gap: 12px; }
 .skin { border: 2px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; cursor: pointer; background: var(--surface); text-align: left; color: var(--ink); font-family: inherit; }
 .skin[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
@@ -2110,7 +2118,30 @@ function statsCard() {
       el('dt', { text: '成案率' }), el('dd', { id: 'st-rate', text: r.pct == null ? '—（還沒有處理結果）' : `${r.pct}%（${r.cited}／${r.total}，目標 80%）` }),
       el('dt', { text: '7 天內送出率' }), el('dd', { id: 'st-seven', text: s7.pct == null ? '—（還沒有送出）' : `${s7.pct}%（${s7.ok}／${s7.total}，目標 100%）` })),
     el('p', { class: 'hint', text: '算法：成案率＝已舉發 ÷（已舉發＋勸導＋不舉發），等待中不算；7 天內送出率＝違規當天算第 1 天、第 7 天內送出的件數 ÷ 已送出件數。資料來源是你在「紀錄」記的處理結果，也可以匯出 CSV 自己重算。' }),
-    el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: e => copyText(PRH.monthlyReport(S.cases, mk, metricsOf), e.currentTarget) }, icon('copy', 16), `複製 ${mk} 月報（只有數字）`)));
+    el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: e => copyText(PRH.monthlyReport(S.cases, mk, metricsOf), e.currentTarget) }, icon('copy', 16), `複製 ${mk} 月報（只有數字）`), glossLink('成案率')));
+}
+/* 名詞表（T51）：內容在 data/glossary.json，每個詞附來源與查證日期 */
+function glossLink(q) { return el('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.ui.glQ = q || ''; go('me', { sub: 'glossary' }); } }, icon('book', 16), q ? `「${q}」是什麼意思？` : '看不懂的字？名詞表'); }
+function glossMatch(t, q) { q = (q || '').trim().toLowerCase(); return !q || [t.term, ...(t.aka || []), t.plain].some(x => x.toLowerCase().includes(q)); }
+function meGlossary(v) {
+  const G = S.data.glossary;
+  if (!G) { v.append(el('p', { class: 'hint', text: '名詞表載入中…' })); return; }
+  const q = el('input', { id: 'gl-q', type: 'search', placeholder: '例如：臨時停車、IV、成案率', value: S.ui.glQ || '', autocomplete: 'off' });
+  const list = el('div', { id: 'gl-list' }), count = el('p', { class: 'hint', id: 'gl-count', 'aria-live': 'polite' });
+  const draw = () => {
+    const hit = G.terms.filter(t => glossMatch(t, q.value));
+    count.textContent = q.value.trim() ? `找到 ${hit.length} 個（共 ${G.terms.length} 個名詞）` : `共 ${G.terms.length} 個名詞`;
+    list.replaceChildren(...G.groups.filter(g => hit.some(t => t.group === g)).map(g => el('section', { class: 'card gl-group' }, el('h3', { text: g }),
+      hit.filter(t => t.group === g).map(t => el('div', { class: 'gl-term', 'data-term': t.term },
+        el('b', { text: t.term }), t.aka && t.aka.length ? el('small', { class: 'gl-aka', text: `也叫：${t.aka.join('、')}` }) : null,
+        el('p', { text: t.plain }),
+        el('small', { class: 'gl-src' }, `來源：${t.source.name}（查證 ${t.verified}）`, t.source.url ? el('button', { class: 'btn small ghost', type: 'button', 'aria-label': `複製「${t.term}」的條文網址`, onclick: e => copyText(t.source.url, e.currentTarget) }, icon('copy', 16), '複製條文網址') : null))))));
+    if (!hit.length) list.append(note('warn', '名詞表裡沒有這個字', '換個說法再找一次，或到「法規小幫手」問 Claude（請不要寫個人資料）。'));
+  };
+  q.addEventListener('input', () => { S.ui.glQ = q.value; draw(); });
+  v.append(el('p', { class: 'hint', text: `看不懂的字，這裡用白話解釋。法規名詞以全國法規資料庫為準，最近查證 ${G._meta.verified}。` }),
+    el('div', { class: 'field' }, el('label', { for: 'gl-q' }, '找名詞'), q), count, list);
+  draw();
 }
 async function exportCsv() {
   const head = ['狀態', '處理結果', '違規日期', '違規時間', '縣市', '鄉鎮市區', '路段', '地點說明', '車牌', '車輛', '違規事實', '案件編號', '建立時間', 'App內秒數', '拍照秒數', '判讀秒數', '確認秒數', '點擊次數', '地點來源', '地點確認秒數', '送出流程分鐘數', '驗證碼與認證信分鐘數', '手動輸入項數', '送出日期', '記錄結果點擊次數'];
@@ -2134,6 +2165,7 @@ const ME_ITEMS = [
   ['test', 'target', '照片定位檢查', '照片沒有定位？檢查原因和調整方法'],
   ['privacy', 'shield', '隱私說明與保護', '隱私密碼、自動上鎖、資料存在哪裡'],
   ['formdiff', 'alert', '回報表單不一樣', '官方網站的欄位和 App 不同時，產生回報文字'],
+  ['glossary', 'book', '名詞表', '看不懂的字，這裡用白話解釋'],
   ['backup', 'archive', '備份與清除', '把資料存成檔案，或全部清除']
 ];
 function renderMe(v) {
@@ -2142,7 +2174,7 @@ function renderMe(v) {
       el('div', { class: 'card', id: 'me-status' }, el('dl', { class: 'kv' }, el('dt', { text: '個人資料保存狀態' }), el('dd', { id: 'st-profile', text: profileStatus() }),
         el('dt', { text: '儲存空間' }), el('dd', { id: 'st-storage', text: '計算中…' }))),
       statsCard(),
-      el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => go('me', { sub: k }) },
+      el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => { if (k === 'glossary') S.ui.glQ = ''; go('me', { sub: k }); } },
       el('span', { class: 'mic' }, icon(ic, 20)), el('span', {}, t, el('small', { text: s })), el('span', { class: 'arrow' }, icon('next', 18))))),
       el('p', { class: 'hint', id: 'app-version', text: `違停檢舉助手 測試版 ${APP_VERSION}（${APP_RELEASED} 發布）` }));
     storageText().then(t => { const d = $('#st-storage'); if (d) d.textContent = t; });
@@ -2152,7 +2184,7 @@ function renderMe(v) {
   v.append(el('div', { class: 'flowhead' }, el('div', { class: 'top-line' },
     el('button', { class: 'iconbtn', type: 'button', 'aria-label': '返回「我的」', onclick: () => go('me', { sub: null }) }, icon('back')),
     el('div', { class: 'label' }, el('small', { text: '我的' }), el('b', { text: item ? item[2] : '' })))));
-  ({ profile: meProfile, skin: meSkin, photos: mePhotos, places: mePlaces, autofill: meAutofill, guide: meGuide, ask: meAsk, shortcut: meShortcut, test: meTest, privacy: mePrivacy, formdiff: meFormDiff, backup: meBackup })[S.sub](v);
+  ({ profile: meProfile, skin: meSkin, photos: mePhotos, places: mePlaces, autofill: meAutofill, guide: meGuide, ask: meAsk, shortcut: meShortcut, test: meTest, privacy: mePrivacy, formdiff: meFormDiff, glossary: meGlossary, backup: meBackup })[S.sub](v);
 }
 function meSkin(v) {
   const auto = el('input', { type: 'checkbox', id: 'skin-auto', checked: !S.settings.skin });
@@ -2223,7 +2255,8 @@ function mePrivacy(v) {
     el('p', { class: 'hint', text: '個人資料不會送到上面任何一個網站。官方檢舉網站只顯示網址讓你複製，由你自己在 Safari 打開，這個 App 不會連過去。' }),
     el('h4', { text: `送給你自己帳號的 Claude 的內容（共 ${CLAUDE_USES.length} 處）` }),
     el('ul', { class: 'stack', style: 'margin:0;padding-left:20px' }, CLAUDE_USES.map(([k, what]) => el('li', { 'data-claude': k }, el('b', { text: k }), '：' + what))),
-    el('p', { class: 'hint', text: '個人資料（姓名、身分證、電話、地址、Email）永遠不送給 Claude。' })));
+    el('p', { class: 'hint', text: '個人資料（姓名、身分證、電話、地址、Email）永遠不送給 Claude。' }),
+    el('div', { class: 'row' }, glossLink('AES-GCM'), glossLink(''))));
 
   // 隱私密碼
   const card = el('div', { class: 'card' }, el('h3', {}, '隱私密碼', S.lock ? el('span', { class: 'pill ok', text: '已啟用' }) : el('span', { class: 'pill warn', text: '未啟用' })));
@@ -2589,6 +2622,7 @@ $('#lib-input').addEventListener('change', e => { const fl = [...e.target.files]
     S.data.jur = jur; S.data.vio = vio; S.data.fill = fill;
     fetch('data/channels.json').then(r => r.json()).then(d => { S.data.channels = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
     fetch('data/copy-only-fields.json').then(r => r.json()).then(d => { S.data.copyOnly = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
+    fetch('data/glossary.json').then(r => r.json()).then(d => { S.data.glossary = d; if (S.view === 'me' && S.sub === 'glossary') render(); }).catch(() => {});
   } catch (e) { $('#view').replaceChildren(note('no', '資料載入失敗', '請重新整理頁面。')); return; }
   render();
   photoHousekeeping().catch(() => {});

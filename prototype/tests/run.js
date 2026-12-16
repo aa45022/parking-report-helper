@@ -21,6 +21,7 @@ const CATEGORIES = [
   ['欄位分類與補填', 'fields.test.js'],
   ['成案率與檢舉單檢查', 'outcomes.test.js'],
   ['資料治理與縣市擴充', 'governance.test.js'],
+  ['名詞表', 'glossary.test.js'],
 ];
 
 const failed = [];
