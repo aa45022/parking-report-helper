@@ -1,0 +1,487 @@
+{
+ "step": "S16",
+ "author": "ADV",
+ "date": "2026-12-16",
+ "chk3_score": 92.14,
+ "format_issues": 0,
+ "final_score": 92.14,
+ "threshold": 75,
+ "pass": true,
+ "formula": "最終分數 = CHK-3 分數 − 2 × 格式問題數 = 92.14 − 2 × 0 = 92.14",
+ "pass_formula": "CHK-3 門檻 G1～G7 全過（7／7），而且 92.14 ≥ 75 → 達標",
+ "chk3_gates_all_pass": true,
+ "files_checked": 28,
+ "format_items_per_file": 7,
+ "format_checks_total": 196,
+ "own_check_total": 0,
+ "verifier_format_issues": 0,
+ "own_check_matches_verifier": true,
+ "verifier_checks_upto_S15": {
+  "total": 529,
+  "failed": 0
+ },
+ "per_file": [
+  {
+   "file": "steps/S01-requirements.md",
+   "step": "S01",
+   "role": "ORCH",
+   "declared_substeps": 5,
+   "counted_substeps": 5,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S02-audit.md",
+   "step": "S02",
+   "role": "ORCH",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S03-advisor-rules.md",
+   "step": "S03",
+   "role": "ADV",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S04-reader-1.md",
+   "step": "S04",
+   "role": "IMP-R1",
+   "declared_substeps": 4,
+   "counted_substeps": 4,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S04-reader-2.md",
+   "step": "S04",
+   "role": "IMP-R2",
+   "declared_substeps": 3,
+   "counted_substeps": 3,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S04-reader-3.md",
+   "step": "S04",
+   "role": "IMP-R3",
+   "declared_substeps": 4,
+   "counted_substeps": 4,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S05-judge.md",
+   "step": "S05",
+   "role": "IMP-J",
+   "declared_substeps": 8,
+   "counted_substeps": 8,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S06-advisor-steps.md",
+   "step": "S06",
+   "role": "ADV",
+   "declared_substeps": 5,
+   "counted_substeps": 5,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S07-check-1.md",
+   "step": "S07",
+   "role": "CHK-1",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S07-advisor-review-1.md",
+   "step": "S07",
+   "role": "ADV",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S07-observation-1.md",
+   "step": "S07",
+   "role": "OBS-1",
+   "declared_substeps": 4,
+   "counted_substeps": 4,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S08-iteration-1.md",
+   "step": "S08",
+   "role": "IMP-E1",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S08-score-1.md",
+   "step": "S08",
+   "role": "IMP-J",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S09-iteration-2.md",
+   "step": "S09",
+   "role": "IMP-E2",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S09-score-2.md",
+   "step": "S09",
+   "role": "IMP-J",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S10-iteration-3.md",
+   "step": "S10",
+   "role": "IMP-E3",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S10-score-3.md",
+   "step": "S10",
+   "role": "IMP-J",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S11-iteration-4.md",
+   "step": "S11",
+   "role": "IMP-E4",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S11-score-4.md",
+   "step": "S11",
+   "role": "IMP-J",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S12-iteration-5.md",
+   "step": "S12",
+   "role": "IMP-E5",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S12-score-5.md",
+   "step": "S12",
+   "role": "IMP-J",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S13-check-2.md",
+   "step": "S13",
+   "role": "CHK-2",
+   "declared_substeps": 7,
+   "counted_substeps": 7,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S13-advisor-review-2.md",
+   "step": "S13",
+   "role": "ADV",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S13-observation-2.md",
+   "step": "S13",
+   "role": "OBS-2",
+   "declared_substeps": 4,
+   "counted_substeps": 4,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S14-final-plan.md",
+   "step": "S14",
+   "role": "IMP-F",
+   "declared_substeps": 8,
+   "counted_substeps": 8,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S15-check-3.md",
+   "step": "S15",
+   "role": "CHK-3",
+   "declared_substeps": 8,
+   "counted_substeps": 8,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S15-advisor-review-3.md",
+   "step": "S15",
+   "role": "ADV",
+   "declared_substeps": 6,
+   "counted_substeps": 6,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  },
+  {
+   "file": "steps/S15-observation-3.md",
+   "step": "S15",
+   "role": "OBS-3",
+   "declared_substeps": 4,
+   "counted_substeps": 4,
+   "items_passed": 7,
+   "issues": 0,
+   "verifier_checks": 14,
+   "verifier_issues": 0
+  }
+ ],
+ "observers": {
+  "OBS1": {
+   "step": "S07",
+   "files": 10,
+   "substeps": 54,
+   "fail_count": 0
+  },
+  "OBS2": {
+   "step": "S13",
+   "files": 23,
+   "substeps": 135,
+   "fail_count": 0
+  },
+  "OBS3": {
+   "step": "S15",
+   "files": 27,
+   "substeps": 161,
+   "fail_count": 0,
+   "note": "不含自己的檔案；連同自己的 4 個子步驟，28 個檔案共 165"
+  }
+ },
+ "role_summary": {
+  "ORCH": {
+   "files": 2,
+   "substeps": 11,
+   "fails": 0
+  },
+  "ADV": {
+   "files": 5,
+   "substeps": 30,
+   "fails": 0
+  },
+  "IMP-R1": {
+   "files": 1,
+   "substeps": 4,
+   "fails": 0
+  },
+  "IMP-R2": {
+   "files": 1,
+   "substeps": 3,
+   "fails": 0
+  },
+  "IMP-R3": {
+   "files": 1,
+   "substeps": 4,
+   "fails": 0
+  },
+  "IMP-J": {
+   "files": 6,
+   "substeps": 42,
+   "fails": 0
+  },
+  "CHK-1": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "OBS-1": {
+   "files": 1,
+   "substeps": 4,
+   "fails": 0
+  },
+  "IMP-E1": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "IMP-E2": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "IMP-E3": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "IMP-E4": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "IMP-E5": {
+   "files": 1,
+   "substeps": 6,
+   "fails": 0
+  },
+  "CHK-2": {
+   "files": 1,
+   "substeps": 7,
+   "fails": 0
+  },
+  "OBS-2": {
+   "files": 1,
+   "substeps": 4,
+   "fails": 0
+  },
+  "IMP-F": {
+   "files": 1,
+   "substeps": 8,
+   "fails": 0
+  },
+  "CHK-3": {
+   "files": 1,
+   "substeps": 8,
+   "fails": 0
+  },
+  "OBS-3": {
+   "files": 1,
+   "substeps": 4,
+   "fails": 0
+  }
+ },
+ "substeps_total": 165,
+ "corrected_during_process": [
+  "S05 步驟檔在 CHK-1 之後修正文字，子步驟數 7 → 8（發生在 OBS-1 記錄之前）",
+  "S03、S06 由顧問在 S07 更正來源清單、複製數量與 X12 文字（子步驟數不變）",
+  "OBS-3 草稿曾寫入禁用詞，交出前已改正（統籌轉述；已提交的檔案查無）"
+ ],
+ "scores_timeline": {
+  "CHK1": 75,
+  "V1": 77.15,
+  "V2": 90.71,
+  "V3": 95.71,
+  "V4": 100,
+  "V5": 100,
+  "CHK2_independent_V4": 90,
+  "CHK3_final_plan": 92.14,
+  "final": 92.14
+ },
+ "review": [
+  "格式結果：S01～S15 共 28 個步驟檔，逐一對照 FORMAT.md 第 3 節的 7 個檢查項目，問題數都是 0；我自己另外寫的檢查和驗證程式的結果（format_issues_S01_S15 = 0）一致。最終分數 = 92.14 − 2 × 0 = 92.14，CHK-3 的 7 個門檻全過，達標。",
+  "關於「27 個」和「28 個」：OBS-3 記錄的是 27 個檔案，因為觀察員不記錄自己的檔案；加上 OBS-3 自己的步驟檔，S01～S15 一共是 28 個。驗證程式算的也是 28 個。",
+  "格式 0 個問題要怎麼解讀：格式規則是機器可以檢查的，每位成員交出前都先跑過驗證程式並修到通過，所以最後是 0 不意外。這代表「流程有照規定走、每一步都留下可以重查的紀錄」，不代表「內容沒有問題」。內容的問題是靠三次 CHECK 找出來的。",
+  "流程中出現過、後來改正的事（都不計入格式問題數，因為交出的檔案已經正確）：一、S05 的步驟檔在 CHK-1 之後依審查意見修正文字，子步驟數由 7 改為 8，修正發生在 OBS-1 記錄之前，三次觀察記到的都是 8。二、顧問自己的 S03、S06 在 S07 更正過來源清單、複製數量與 X12 的文字，子步驟數沒有變。三、統籌轉述 OBS-3 曾在草稿寫入禁用詞、交出前已改正；已提交的檔案裡查不到，這一點我只能確認「現在沒有」。",
+  "格式檢查沒有涵蓋、但值得記下的小瑕疵：S12-iteration-5.md 有兩段三級標題都叫「D. 缺口對照表」而且內容不同（規則允許三級標題自由使用，所以不算格式問題）；S14 的決策紀錄有 6 處文字在句子中間被截斷（CHK-3 問題 7）。兩者都已列在後續要處理的事項。",
+  "驗證程式本身為了檢查禁用詞，程式碼裡必須列出那幾個詞；它不是步驟檔，不在格式檢查範圍內，但它是整個規劃資料夾外唯一出現這些詞的地方，特此說明。",
+  "讓結果可信的做法（一）數字都能重算：權重用公式算、總分與最弱項由驗證程式重算，三次 CHECK 都自己重算過一次，沒有發現任何算錯。",
+  "讓結果可信的做法（二）獨立重評：CHK-2 不看評分者的理由自己重評 V4（90.00），CHK-3 完全獨立評最終規劃（92.14）。兩位互不相干的檢查者分數相近，比評分者自己給的 100.00 可信。FORMAT.md 也在流程中加上「有獨立重評時兩個分數都要達標」的規則。",
+  "讓結果可信的做法（三）三位讀者各自讀規則：61 條規則中有 7 條出現分歧，都回到原始檔案裁決，沒有用多數決帶過。",
+  "讓結果可信的做法（四）回到原文查證：法規條文在 S03 當天到全國法規資料庫讀原文；CHECK 的扣分點我每次都打開檔案抽查，三次都屬實。",
+  "讓結果可信的做法（五）誠實標示：最終規劃寫明內容是「V4 加 V5 的三處修正加補強」，沒有假裝只來自依規則選出的 V4；CHK-3 之後不再修改最終規劃，所以 92.14 對應的就是被檢查的那一份檔案。",
+  "仍有疑慮（一）評分者偏寬：IMP-J 既訂標準又打分，連續兩輪給 100 分，把發現的問題列為「不計分」。後果是第 5 輪失去分數指引，V5 修好了真正的問題卻因同分取較早而沒被選為依據。V1～V3 的分數沒有人獨立重評，可能也偏寬，偏多少不確定。",
+  "仍有疑慮（二）顧問的指示自己有衝突：我在 S13 給 S14 的 17 條指示裡，第 6 條（天數不變）和第 11 條（留緩衝、補強算進天數）不能同時做到。IMP-F 以第 11 條為準並公開列出改動，CHK-3 判定合理；但緩衝是靠把三個任務從 1 天縮成半天換來的，沒有寫理由。這是顧問的疏失，已列為 M1 要補的事項。",
+  "仍有疑慮（三）修一個問題、帶進另一個問題：流程中發生兩次（第 4 輪的分類規定和另一個任務打架；S14 拆里程碑造成原則檢查少了六處）。每次獨立檢查都還找得到前一位沒看到的問題，所以應該假設最終規劃裡還有沒被發現的文字問題。",
+  "仍有疑慮（四）CHK-1 的 75.00 剛好在門檻上，而且它的尺（24 項通過幾項）和後兩次不同，不能拿來和 90.00、92.14 比高低。當時的 3 個中等問題已在 S08 之前修正，其中問題 2 若照原建議修會讓兩題落差課題的決定翻盤，改用了不影響決定的寫法。",
+  "仍有疑慮（五）整個流程只驗證了「文件」：臺北、桃園的官方網站沒有人實際試過，開發環境連不上；桃園第二步表單仍然未知；123 個 AI 工作天的估計沒有實績；13 個落差課題中有 3 題的領先只有 0.71 分，換一種權重算法結論就可能不同。",
+  "接手執行時要注意（一）先處理 ADV-3.json 的 m1_start_items 共 14 項；其中 CHK-3 問題 2 與問題 5 牽涉第一個任務 T01，要在 M1 第一天、T01 動工前先改。改完跑 node scripts/verify-planning.mjs --step S14。",
+  "接手執行時要注意（二）第一週請使用者做 W01、W02、W03 三項實測（臺北官網、桃園第一步、桃園第二步截圖）。這是降低風險最有效的一件事；兩週沒有回報要照規劃再提醒，但不擋發布。",
+  "接手執行時要注意（三）每個里程碑開始前、結束後逐條對照 CLAUDE.md 的 15 條原則，M9～M14 也要做；任何新增的送給 Claude 的內容或對外連線，同一版就更新「隱私說明與保護」頁。",
+  "接手執行時要注意（四）M1 做完後，用實際花的天數回頭校正後面里程碑的估計；修改規劃時，先查「同一個資料檔或同一個畫面還被哪些任務規定」，避免再出現互相打架的任務。",
+  "接手執行時要注意（五）法規與縣市規格的查證日是 2026-10-17（法規條文另於 2026-12-16 核對），依每季查核的規則，2027-01-17 前要重新查證一次。",
+  "給之後類似流程的建議：評分者和訂標準的人分開；每一輪評分都做獨立重評，而不是只在 CHECK 時做；分數到頂時改用「不計分備註」以外的方式（例如提高 5 分描述的要求）維持改進方向；顧問交出指示清單前，先自查各條之間有沒有衝突。"
+ ]
+}
