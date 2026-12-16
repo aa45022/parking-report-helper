@@ -196,7 +196,10 @@ const checkers = {
     const c = has(stepId, `checks/CHK-${n}.json`);
     if (c) {
       add(stepId, `CHK-${n} 欄位齊全`, c.check === `CHK-${n}` && c.step === stepId && isStr(c.standard) && Array.isArray(c.issues));
-      add(stepId, `CHK-${n} 是否達標 = 分數 ≥ 門檻`, c.pass === (c.score >= c.threshold), `${c.score} / ${c.threshold}`);
+      // 檢查者另外獨立重評時（independent_total），兩個分數都要達到門檻才算達標
+      const indep = typeof c.independent_total === 'number' ? c.independent_total : null;
+      add(stepId, `CHK-${n} 是否達標 = 分數 ≥ 門檻${indep != null ? '，且獨立重評 ≥ 門檻' : ''}`, c.pass === (c.score >= c.threshold && (indep == null || indep >= c.threshold)), `${c.score}${indep != null ? '、' + indep : ''} / ${c.threshold}`);
+      if (indep != null && criteria && c.independent_scores) add(stepId, `CHK-${n} 獨立重評的總分重算相符`, near(indep, totalOf(c.independent_scores), 0.011), `${indep} / ${totalOf(c.independent_scores)}`);
       if (criteria) add(stepId, `CHK-${n} 用的門檻 = criteria.json`, c.threshold === criteria.threshold, c.threshold);
     }
     const r = has(stepId, `reviews/ADV-${n}.json`);
