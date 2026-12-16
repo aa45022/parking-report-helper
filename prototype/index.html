@@ -1723,7 +1723,7 @@ function step4(v) {
       caseIdNumber() ? null : note('info', '這一件還沒有身分證字號', '自動填表不會填這一欄，請在上面輸入，或在官方網站自己輸入。'),
       J && J.id === 'taipei' ? note('info', '臺北的小提醒', '第一次使用要先按「發送認證信」，到信箱點連結。到下一頁時，再點一次書籤就會繼續填。') : null,
       J && J.id === 'taoyuan' ? note('info', '桃園的小提醒', '書籤只填第一頁（檢舉人資料）。填好後自己輸入驗證碼並收認證信。第二頁的欄位還沒確認，不提供自動填表：請用下面的「一欄一欄複製」逐欄貼上。') : null),
-    step(++n, '回來清除剪貼簿', el('span', { class: 'hint', text: '把個人資料從剪貼簿清掉。' }), el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: async e => { if (await copyText(' ', e.currentTarget)) toast('剪貼簿已清除'); } }, '清除剪貼簿'))));
+    step(++n, '剪貼簿會自動清除', el('span', { class: 'hint', text: '書籤填好後會把剪貼簿換成空白，個人資料不會留著。官方網頁上如果寫「沒能自動清除」，再回來按這裡。' }), el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: async e => { if (await copyText(' ', e.currentTarget)) toast('剪貼簿已清除'); } }, '清除剪貼簿'))));
   v.append(steps);
 
   v.append(el('div', { class: 'card' }, el('h3', { text: '自動填表沒填到？一欄一欄複製' }),

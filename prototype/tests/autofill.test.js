@@ -68,4 +68,33 @@ test('表格版型，日期與時間是原生欄位', () => {
   assert.deepStrictEqual(got, { date: '2026-10-17', time: '14:32', loc: '臺北市大安區忠孝東路四段100號前', plate: 'ABC-1234', fact: '汽車於人行道、行人穿越道停車(但機車及騎樓不在此限)', desc: '白色自用小客車 ABC-1234 停放於行人穿越道上' });
 });
 
+test('實際使用的流程：貼上後立刻填好，貼上框清空，剪貼簿換成空白（個資不留在剪貼簿）', () => {
+  const dom = new JSDOM(`<body><label for="n">姓名</label><input id="n"><label for="c">圖形驗證碼</label><input id="c"></body>`, { runScripts: 'outside-only' });
+  const W = dom.window, writes = [];
+  // 同步的假剪貼簿：寫入後立刻回報成功
+  Object.defineProperty(W.navigator, 'clipboard', { value: { writeText: t => { writes.push(t); return { then: ok => ok() }; } } });
+  W.Element.prototype.getClientRects = () => [{ width: 100, height: 20 }];  // jsdom 沒有版面，假裝欄位看得到
+  W.eval(src);
+  const ta = W.document.querySelector('[data-in]');
+  assert.ok(ta, '應出現貼上框');
+  ta.value = JSON.stringify(payload(['profile.name']));
+  ta.dispatchEvent(new W.Event('input'));
+  assert.strictEqual(W.document.getElementById('n').value, '王小明');
+  assert.strictEqual(W.document.getElementById('c').value, '', '驗證碼不填');
+  assert.deepStrictEqual(writes, [' '], '剪貼簿換成一個空白');
+  assert.ok(!W.document.body.innerHTML.includes('A123456789') && !W.document.querySelector('[data-in]'), '網頁上的貼上框不留個資');
+  assert.ok(W.document.querySelector('[data-clip]').textContent.includes('剪貼簿已清除'));
+});
+
+test('瀏覽器不允許清除剪貼簿時，提醒回 App 清除', () => {
+  const dom = new JSDOM(`<body><label for="n">姓名</label><input id="n"></body>`, { runScripts: 'outside-only' });
+  const W = dom.window;
+  Object.defineProperty(W.navigator, 'clipboard', { value: { writeText: () => ({ then: (ok, bad) => bad(new Error('NotAllowed')) }) } });
+  W.eval(src);
+  const ta = W.document.querySelector('[data-in]');
+  ta.value = JSON.stringify(payload(['profile.name']));
+  ta.dispatchEvent(new W.Event('input'));
+  assert.ok(W.document.querySelector('[data-clip]').textContent.includes('請回 App 按「清除剪貼簿」'));
+});
+
 if (failed) { console.log(`\n${failed} 個測試失敗`); process.exit(1); } else console.log('\n全部通過');

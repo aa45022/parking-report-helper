@@ -258,11 +258,34 @@
     var go = function () {
       var d = parse(ta.value);
       if (!d) return;
+      ta.value = '';  // 個資不留在網頁上的輸入框
       showReport(p, fill(d));
+      clearClipboard(p);
     };
     ta.addEventListener('input', go);
-    ta.addEventListener('paste', function () { setTimeout(go, 0); });
+    ta.addEventListener('paste', function (e) {
+      // 在「貼上」這個動作裡直接填，瀏覽器才允許順便清除剪貼簿
+      var t = e.clipboardData && e.clipboardData.getData('text');
+      if (t) { e.preventDefault(); ta.value = t; go(); } else setTimeout(go, 0);
+    });
     try { ta.focus(); } catch (e) {}
+  }
+
+  /* 填好後把剪貼簿換成一個空白，個人資料不會留在手機的剪貼簿；瀏覽器不允許時，請使用者回 App 清除 */
+  function clearClipboard(p) {
+    var say = function (t) {
+      var body = p.querySelector('[data-body]'); if (!body) return;
+      var c = document.createElement('p');
+      c.setAttribute('data-clip', '');
+      c.style.margin = '8px 0 0'; c.style.fontSize = '13px'; c.style.color = '#4a5560';
+      c.textContent = t;
+      body.appendChild(c);
+    };
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { say('剪貼簿沒能自動清除，請回 App 按「清除剪貼簿」。'); return; }
+      navigator.clipboard.writeText(' ').then(function () { say('剪貼簿已清除，個人資料不會留在剪貼簿。'); },
+        function () { say('剪貼簿沒能自動清除，請回 App 按「清除剪貼簿」。'); });
+    } catch (e) { say('剪貼簿沒能自動清除，請回 App 按「清除剪貼簿」。'); }
   }
 
   if (window.__PRH_TEST__) window.__PRH_FILL__ = fill; else start();
