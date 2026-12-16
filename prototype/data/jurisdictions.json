@@ -3,7 +3,9 @@
     "description": "各縣市交通違規檢舉網站規格。status：verified＝實際操作確認；partial＝部分欄位已知；url_only＝只有網址。site_test＝用假資料在官方網站逐欄實測的紀錄（date 為 null 表示還沒實測，App 會提醒「尚未在官方網站確認、送出前請逐欄核對」）。steps[].autofill＝false 表示這一步不提供自動填表，只提供官方網址與逐欄複製。",
     "spec_version": "2026-10-17",
     "primary_source": "iroowu/traffic-violation-reporter references/counties.json（MIT 授權，作者查證日 2026-09-26）",
-    "primary_source_url": "https://github.com/iroowu/traffic-violation-reporter"
+    "primary_source_url": "https://github.com/iroowu/traffic-violation-reporter",
+    "last_check": "2026-12-16",
+    "last_check_note": "2026-12-16 從開發用的雲端主機連臺北、桃園官方檢舉網站都被重設連線（可能限制境外連線），無法直接讀取；網址與公開說明沿用 2026-09-26 的查證，標「不確定」，等每週實測清單 W01、W02 在 iPhone 上確認。下次查證：2027-03-16。"
   },
   "jurisdictions": {
     "臺北市": {
@@ -12,6 +14,7 @@
       "status": "partial",
       "last_verified": "2026-09-26",
       "url": "https://prsweb.tcpd.gov.tw/",
+      "url_check": { "date": "2026-12-16", "result": "不確定", "note": "開發環境連不上官方網站（連線被重設），沿用 2026-09-26 查證的網址與說明；以每週實測 W01、W02 的結果為準。", "next_verify": "2027-03-16" },
       "site_test": {
         "date": null,
         "how": "每週實測清單 W01（docs/WEEKLY-TESTS.md）：Safari 用假資料按書籤自動填表，只填到送出前",
@@ -73,6 +76,7 @@
       "status": "partial",
       "last_verified": "2026-09-26",
       "url": "https://tvrweb.typd.gov.tw:3444/TTPB/D0101",
+      "url_check": { "date": "2026-12-16", "result": "不確定", "note": "開發環境連不上官方網站（連線被重設），沿用 2026-09-26 查證的網址與說明；以每週實測 W01、W02 的結果為準。", "next_verify": "2027-03-16" },
       "site_test": {
         "date": null,
         "how": "每週實測清單 W02（第一步）與 W03（第二步，下次真實檢舉時截圖）",
