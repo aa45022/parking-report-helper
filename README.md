@@ -9,6 +9,10 @@
 | 文件 | 內容 |
 |---|---|
 | [docs/planning/](docs/planning/README.md) | **最新完整規劃（2026-12-16）**：需求詢問、專案盤點、多組規則、判斷標準、五輪迭代、最終規劃（75 項任務），每一步都能用 `node scripts/verify-planning.mjs` 驗證 |
+| [docs/WEEKLY-TESTS.md](docs/WEEKLY-TESTS.md) | **每週實測清單**（W01～W12）：要在 iPhone 實際操作才能確認的事、固定回報格式、情境目標表 SC1～SC7；沒空就跳過，不擋任何發布 |
+| [docs/FEATURES.md](docs/FEATURES.md) | 功能清單（35 項），每項標「實機確認日期」或「未實機確認」 |
+| [docs/PRINCIPLES-CHECK.md](docs/PRINCIPLES-CHECK.md) | 原則檢查紀錄：每個里程碑開始前、結束後逐條對照 CLAUDE.md 的 15 條原則 |
+| [CHANGELOG.md](CHANGELOG.md) | 發布紀錄：每一版改了什麼（白話說明） |
 | [docs/PLAN.md](docs/PLAN.md) | 最初的規劃設計書（部分已被 docs/planning 取代） |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | 研究彙整：法規、各縣市檢舉系統、競品、技術選項，附來源 |
 | [docs/PROPOSAL-v0.2.md](docs/PROPOSAL-v0.2.md) | 第二版改善提案：測試回饋、定位問題的兩條路、新介面設計、完整功能清單 |
