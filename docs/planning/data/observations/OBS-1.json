@@ -1,0 +1,17 @@
+{
+  "observer": "OBS-1",
+  "step": "S07",
+  "records": [
+    { "file": "steps/S01-requirements.md", "role": "ORCH", "declared_substeps": 5, "counted_substeps": 5, "format_ok": true, "pass": true },
+    { "file": "steps/S02-audit.md", "role": "ORCH", "declared_substeps": 6, "counted_substeps": 6, "format_ok": true, "pass": true },
+    { "file": "steps/S03-advisor-rules.md", "role": "ADV", "declared_substeps": 7, "counted_substeps": 7, "format_ok": true, "pass": true },
+    { "file": "steps/S04-reader-1.md", "role": "IMP-R1", "declared_substeps": 4, "counted_substeps": 4, "format_ok": true, "pass": true },
+    { "file": "steps/S04-reader-2.md", "role": "IMP-R2", "declared_substeps": 3, "counted_substeps": 3, "format_ok": true, "pass": true },
+    { "file": "steps/S04-reader-3.md", "role": "IMP-R3", "declared_substeps": 4, "counted_substeps": 4, "format_ok": true, "pass": true },
+    { "file": "steps/S05-judge.md", "role": "IMP-J", "declared_substeps": 8, "counted_substeps": 8, "format_ok": true, "pass": true },
+    { "file": "steps/S06-advisor-steps.md", "role": "ADV", "declared_substeps": 5, "counted_substeps": 5, "format_ok": true, "pass": true },
+    { "file": "steps/S07-check-1.md", "role": "CHK-1", "declared_substeps": 6, "counted_substeps": 6, "format_ok": true, "pass": true },
+    { "file": "steps/S07-advisor-review-1.md", "role": "ADV", "declared_substeps": 6, "counted_substeps": 6, "format_ok": true, "pass": true }
+  ],
+  "fail_count": 0
+}
