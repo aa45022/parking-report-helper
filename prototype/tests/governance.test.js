@@ -107,6 +107,33 @@ async function photoCase(county, town, n = 2) {
       eq([r.colorOnly.length, r.unlabeled.length, r.noName.length, r.zoomPages.length], [0, 0, 0, 0], r.name);
     }
   });
+  /* ---------- M8 公開前準備（T55～T57）：文件內容檢查 ---------- */
+  const DOCS = path.join(PROTO, '..', 'docs');
+  const doc = f => fs.readFileSync(path.join(DOCS, f), 'utf8');
+  /* 表格裡以數字編號開頭的列，拆成各欄 */
+  const rows = md => md.split('\n').filter(l => /^\| \d+ \|/.test(l)).map(l => l.slice(1, -1).split('|').map(x => x.trim()));
+  await test('五份清單（不做、假設、未解問題、風險、名詞表）各至少 5 條，每條都有理由', () => {
+    for (const f of ['NOT-DOING.md', 'ASSUMPTIONS.md', 'OPEN-QUESTIONS.md', 'RISKS.md', 'GLOSSARY.md']) {
+      const r = rows(doc('lists/' + f));
+      assert(r.length >= 5, `${f} 只有 ${r.length} 條`);
+      for (const cells of r) assert(cells.length >= 3 && cells[1] && cells[2], `${f} 第 ${cells[0]} 條缺理由`);
+    }
+  });
+  await test('公開前檢查清單：5 類各有項目，每項寫通過或未通過與證據位置', () => {
+    const md = doc('PUBLIC-READINESS.md');
+    for (let k = 1; k <= 5; k++) {
+      const items = md.split('\n').filter(l => new RegExp(`^\\| ${k}-\\d `).test(l));
+      assert(items.length >= 2, `第 ${k} 類項目太少`);
+      for (const l of items) { const c = l.slice(1, -1).split('|').map(x => x.trim()); assert(/^(通過|未通過)/.test(c[1]) && c[2], `缺結果或證據：${c[0]}`); }
+    }
+    assert(doc('THIRD-PARTY-NOTICES.md').includes('Copyright (c) 2026 iroowu'), 'iroowu 的 MIT 授權全文要跟著程式庫');
+  });
+  await test('分享說明：條件是成案率 ≥ 80% 且至少 10 件，並寫明每人自己的帳號、資料各在自己手機', () => {
+    const md = doc('SHARING.md');
+    assert(md.includes('≥ 80%') && md.includes('≥ 10 件'), '分享條件');
+    assert(md.includes('自己的 Claude 帳號') && md.includes('資料各自在自己手機'), '分享限制');
+    assert(!md.includes('A123456789') || md.includes('假'), '說明裡不放個資');
+  });
   finish();
   process.exit(process.exitCode || 0);
 })();
