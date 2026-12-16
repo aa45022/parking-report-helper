@@ -510,6 +510,9 @@ const SKINS = [
 ];
 const LOCK_OPTIONS = [[5, '離開 App 5 分鐘後'], [30, '離開 App 30 分鐘後（建議）'], [0, '只有完全關掉 App 時']];
 const RETENTION = [['result', '記下處理結果後刪除（建議）'], ['60d', '拍攝 60 天後刪除'], ['keep', '一直保留，自己刪除']];
+/* 書籤程式（autofill.js）的版本：改了 autofill.js 就加 1，提醒使用者重新複製書籤（書籤存的是舊程式的副本） */
+const AUTOFILL_VERSION = 2;
+const bookmarkOld = () => S.settings.autofillReady && (S.settings.autofillVer || 1) < AUTOFILL_VERSION;
 const DEFAULT_SETTINGS = { autofillReady: false, gpsTest: null, storeId: true, skin: null, autoLockMin: 30, photoRetention: 'result' };
 const S = {
   view: 'home', sub: null, step: 1, focus: false,
@@ -1713,6 +1716,7 @@ function step4(v) {
   let n = 0;
   const steps = el('div', { class: 'card' }, el('h3', { text: '照著做，5 分鐘送出' }),
     step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
+      bookmarkOld() ? note('warn', '書籤有新版本', '新版會在填好後自動清除剪貼簿。請到「自動填表設定」重新複製一次程式碼，貼到原本的書籤。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '去更新書籤'))) : null,
       S.settings.autofillReady ? null : note('warn', '還沒設定書籤', '只要設定一次。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '一步一步設定')))),
     photos.length ? step(++n, '把照片存到「檔案」',
       el('span', { class: 'hint', text: '官方網站上傳照片時，從「檔案」選。手機會跳出分享選單，請選「儲存到檔案」，再選 iCloud 雲碟；用 Google 雲端硬碟的話，選 Google 雲端硬碟 App。' }),
@@ -2080,7 +2084,9 @@ async function meAutofill(v) {
       el('li', {}, '點「書籤」→「違停自動填表」，長按畫面上方的框框選「貼上」'),
       el('li', {}, '檢查綠色框的內容，自己輸入驗證碼、上傳照片、按送出')),
     note('info', '第一次實際使用時', '這個功能還沒在官方網站實測。如果有欄位沒填到，畫面會列出來，請告訴我是哪幾欄，我會調整。'),
-    el('button', { class: 'btn block', type: 'button', onclick: () => { S.settings.autofillReady = !S.settings.autofillReady; saveSettings(); render(); } }, S.settings.autofillReady ? '已設定 ✓（按一下取消）' : '我設定好了'));
+    bookmarkOld() ? note('warn', '書籤有新版本', '照上面第 1 步重新複製程式碼，到 Safari 書籤「違停自動填表」把網址整個換掉，再按下面的「我更新好了」。',
+      el('div', { class: 'row' }, el('button', { class: 'btn small primary', type: 'button', onclick: () => { S.settings.autofillVer = AUTOFILL_VERSION; saveSettings(); toast('已記下'); render(); } }, '我更新好了'))) : null,
+    el('button', { class: 'btn block', type: 'button', onclick: () => { S.settings.autofillReady = !S.settings.autofillReady; S.settings.autofillVer = AUTOFILL_VERSION; saveSettings(); render(); } }, S.settings.autofillReady ? '已設定 ✓（按一下取消）' : '我設定好了'));
   try {
     if (!S.autofillSrc) S.autofillSrc = await (await fetch('autofill.js')).text();
     const bm = 'javascript:' + encodeURIComponent(S.autofillSrc.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));

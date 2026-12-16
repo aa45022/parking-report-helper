@@ -80,6 +80,18 @@ async function run(aiReply) {
     assert(a.$$('.tile').length >= 2, '應出現問題');
   });
 
+  await test('書籤程式更新了：之前設定過書籤的人會看到「書籤有新版本」，按「我更新好了」後就不再提醒', async () => {
+    const a = bootApp({ seed: { 'prh.settings.v1': { autofillReady: true } } });
+    await a.until(() => /我看到違停/.test(a.text()));
+    a.$$('.tabbar button')[3].click();
+    a.$$('.menu button').find(x => x.textContent.includes('自動填表設定')).click();
+    await a.sleep(20);
+    assert(a.text().includes('書籤有新版本'));
+    a.click('我更新好了');
+    assert(!a.text().includes('書籤有新版本'));
+    eq(JSON.parse(a.w.localStorage.getItem('prh.settings.v1')).autofillVer >= 2, true);
+  });
+
   finish();
   process.exit(process.exitCode || 0);
 })();
