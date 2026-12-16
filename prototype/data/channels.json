@@ -1,0 +1,379 @@
+{
+  "_meta": {
+    "description": "各縣市官方檢舉管道「每一件本人還要做的事」。依 2026-12-16 的唯讀研究整理；每個縣市的每一筆來源網址與可信度在 docs/research/official-channels-2026-12-16.json。",
+    "checked": "2026-12-16",
+    "next_verify": "2027-03-16",
+    "source": "docs/research/official-channels-2026-12-16.json",
+    "confidence_labels": {
+      "官方頁面明載": "今天實際讀到官方頁面、官方程式碼、官方 App 商店頁或官方 PDF 的原文",
+      "第三方資料": "iroowu 資料（作者 2026-09-26 讀官方網站原始碼整理）、新聞或部落格；今天沒能親自在官方頁面核對",
+      "推測／未確認": "由間接線索推論，或查不到"
+    },
+    "note": "15 個縣市的檢舉網站從開發用的雲端主機連不上，這些縣市以第三方資料（iroowu，2026-09-26）為主；一律以官方網站實際畫面為準。",
+    "always_by_owner": [
+      "按送出（依法要實名，本系統不代送）",
+      "驗證碼或人機驗證（依規定由本人做）",
+      "Email 認證連結（依規定由本人點）",
+      "選照片上傳（技術限制：Safari 的書籤讀不到 Claude App 裡的照片）"
+    ]
+  },
+  "counties": {
+    "臺北市": {
+      "steps": [
+        "開官網",
+        "書籤",
+        "按發送認證信",
+        "選照片",
+        "送出"
+      ],
+      "email_verify": "同信箱一次",
+      "challenge": "無",
+      "watermark_required": false,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "app": {
+        "name": "北市警政",
+        "note": "會記住檢舉人資料：「個人資料設定」存姓名、手機、Email 後，違規檢舉自動帶入，不必重填。身分證字號、地址是否也會記住：未確認",
+        "store_url": "https://apps.apple.com/tw/app/id598191163",
+        "confidence": "官方頁面明載"
+      }
+    },
+    "新北市": {
+      "steps": [
+        "開表單",
+        "書籤",
+        "按認證信箱",
+        "去信箱",
+        "驗證碼",
+        "選照片",
+        "送出"
+      ],
+      "email_verify": "每次（30 分鐘內有效）",
+      "challenge": "圖形",
+      "watermark_required": false,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "app": {
+        "name": "新北市iPolice",
+        "note": "可以把檢舉人資料存在 App 裡，之後自動帶入",
+        "store_url": "https://apps.apple.com/tw/app/id529476006",
+        "confidence": "官方頁面明載"
+      }
+    },
+    "桃園市": {
+      "steps": [
+        "開官網（:3444）",
+        "書籤",
+        "驗證碼",
+        "信箱驗證",
+        "第二步書籤",
+        "選照片",
+        "送出"
+      ],
+      "email_verify": "有（頻率未確認）",
+      "challenge": "圖形 5 碼",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "臺中市": {
+      "steps": [
+        "開官網",
+        "書籤",
+        "選照片",
+        "Turnstile",
+        "送出",
+        "30 分鐘內去信箱"
+      ],
+      "email_verify": "每案（送出後）",
+      "challenge": "Turnstile",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "臺南市": {
+      "steps": [
+        "勾同意",
+        "書籤",
+        "驗證碼",
+        "選照片",
+        "送出",
+        "去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "高雄市": {
+      "steps": [
+        "選交通類",
+        "勾 4 個聲明",
+        "書籤",
+        "驗證碼",
+        "逐個上傳",
+        "送出",
+        "去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": false,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "基隆市": {
+      "steps": [
+        "書籤",
+        "按認證信箱",
+        "去信箱",
+        "4 碼驗證碼",
+        "選照片（要浮水印）",
+        "送出"
+      ],
+      "email_verify": "每案（送出前）",
+      "challenge": "圖形 4 碼",
+      "watermark_required": true,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "新竹市": {
+      "steps": [
+        "書籤",
+        "選照片（違停至少 2 張）",
+        "送出；可批次 100 件"
+      ],
+      "email_verify": "綁定一次",
+      "challenge": "無",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "新竹縣": {
+      "steps": [
+        "勾同意",
+        "書籤（每步）",
+        "選照片",
+        "檢核表",
+        "Turnstile",
+        "送出",
+        "去信箱"
+      ],
+      "email_verify": "每案（送出後）",
+      "challenge": "Turnstile",
+      "watermark_required": null,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "苗栗縣": {
+      "steps": [
+        "書籤",
+        "驗證碼",
+        "選照片",
+        "送出"
+      ],
+      "email_verify": "無",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "彰化縣": {
+      "steps": [
+        "書籤",
+        "驗證碼",
+        "選照片",
+        "送出",
+        "24 小時內去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "南投縣": {
+      "steps": [
+        "官方說不支援手機和蘋果；建議用電腦：按兩次同意",
+        "書籤",
+        "驗證碼",
+        "上傳 1 個 ZIP",
+        "送出",
+        "去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": true,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "雲林縣": {
+      "steps": [
+        "勾同意＋ALTCHA",
+        "書籤",
+        "發送驗證碼、抄回",
+        "選 2 張（要浮水印）",
+        "送出"
+      ],
+      "email_verify": "每案（抄驗證碼）",
+      "challenge": "ALTCHA（＋圖形？）",
+      "watermark_required": true,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "嘉義市": {
+      "steps": [
+        "MyData 登入",
+        "同意",
+        "填違規內容",
+        "選照片",
+        "確認",
+        "送出"
+      ],
+      "email_verify": "未確認",
+      "challenge": "未確認",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "嘉義縣": {
+      "steps": [
+        "勾同意",
+        "書籤",
+        "驗證碼",
+        "選照片（至少 2 張）",
+        "送出",
+        "24 小時內去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "屏東縣": {
+      "steps": [
+        "勾同意",
+        "書籤",
+        "驗證碼",
+        "選照片",
+        "送出"
+      ],
+      "email_verify": "未見",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "宜蘭縣": {
+      "steps": [
+        "同意",
+        "書籤",
+        "5 碼驗證碼",
+        "選照片",
+        "10 分鐘內送出",
+        "24 小時內去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形 5 碼",
+      "watermark_required": false,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "花蓮縣": {
+      "steps": [
+        "書籤",
+        "驗證碼",
+        "選照片（jpg、mp4）",
+        "送出（網站只有 http）"
+      ],
+      "email_verify": "無",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "臺東縣": {
+      "steps": [
+        "勾同意",
+        "下一步",
+        "書籤",
+        "驗證碼",
+        "選照片（要浮水印）",
+        "送出"
+      ],
+      "email_verify": "未見",
+      "challenge": "圖形",
+      "watermark_required": true,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "澎湖縣": {
+      "steps": [
+        "下一步",
+        "書籤",
+        "驗證碼",
+        "選照片",
+        "送出",
+        "24 小時內去信箱"
+      ],
+      "email_verify": "每案",
+      "challenge": "圖形",
+      "watermark_required": null,
+      "confidence": "第三方資料",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json"
+    },
+    "金門縣": {
+      "steps": [
+        "照片",
+        "分享",
+        "郵件",
+        "貼內文",
+        "寄出（要浮水印）"
+      ],
+      "email_verify": "無",
+      "challenge": "無",
+      "watermark_required": true,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "email_channel": "traffic@mail.kpb.gov.tw"
+    },
+    "連江縣": {
+      "steps": [
+        "照片",
+        "分享",
+        "郵件",
+        "貼內文",
+        "寄出"
+      ],
+      "email_verify": "無",
+      "challenge": "無",
+      "watermark_required": false,
+      "confidence": "官方頁面明載（部分）",
+      "checked": "2026-12-16",
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "email_channel": "lj1401@ems.matsu.gov.tw"
+    }
+  }
+}

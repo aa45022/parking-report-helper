@@ -16,6 +16,7 @@ const CATEGORIES = [
   ['不可違反原則', 'principles.test.js'],
   ['個資保存與清除', 'privacy-store.test.js'],
   ['只拍照流程', 'quick-flow.test.js'],
+  ['縣市官方管道', 'channels.test.js'],
 ];
 
 const failed = [];

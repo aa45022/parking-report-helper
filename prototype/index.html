@@ -518,7 +518,7 @@ const bookmarkOld = () => S.settings.autofillReady && (S.settings.autofillVer ||
 const DEFAULT_SETTINGS = { autofillReady: false, gpsTest: null, storeId: true, skin: null, autoLockMin: 30, photoRetention: 'result' };
 const S = {
   view: 'home', sub: null, step: 1, focus: false,
-  data: { jur: null, vio: null, fill: null, towns: null },
+  data: { jur: null, vio: null, fill: null, towns: null, channels: null },
   sample: null, sampleImgMax: 0, downloads: null,
   profile: null, lock: null, unlocked: true,
   cases: store.get(K.cases, []).map(migrate),
@@ -1739,6 +1739,7 @@ function step4(v) {
     J && J.special_jurisdiction_note ? el('p', { class: 'hint', text: J.special_jurisdiction_note }) : null));
   if (J && !(J.site_test && J.site_test.date)) v.append(note('warn', '尚未在官方網站確認、送出前請逐欄核對', (J.site_test && J.site_test.note) || '這個縣市的欄位還沒在官方網站實測過。'));
 
+  const oc = ownerStepsCard(f.county); if (oc) v.append(oc);
   if (!idStorable() && submitFields().some(fd => fd.source === 'profile.idNumber')) v.append(caseIdCard(c));
   const photos = c.photos.filter(p => S.files[p.id] || p.stored);
   const step = (no, title, ...body) => el('div', { class: 'bigstep' }, el('span', { class: 'no', text: String(no) }), el('div', { class: 'c' }, el('b', { text: title }), ...body));
@@ -1789,6 +1790,27 @@ function caseIdCard(c) {
       const val = inp.value.trim().toUpperCase(); if (!val) return;
       S.tempId[c.id] = val; render();
     } }, '用在這一件'), S.lock ? null : el('button', { class: 'btn ghost', type: 'button', onclick: () => go('me', { sub: 'privacy' }) }, '想存起來？先設隱私密碼')));
+}
+/* Email 檢舉用的信件內文：檢舉單每一欄「名稱：內容」；由使用者自己貼到郵件、自己寄出 */
+function emailBody() {
+  const lines = submitFields().filter(fd => fd.source !== 'static').map(fd => `${fd.label}：${fieldValue(fd.source)}`).filter(x => !/：$/.test(x));
+  return ['交通違規檢舉（民眾依道路交通管理處罰條例第 7 條之 1 檢舉）', '', ...lines, '', '照片：附件（原始照片）'].join('\n');
+}
+/* 這個縣市每一件本人還要做的事（data/channels.json，2026-12-16 研究；以官方網站為準） */
+const STEP_WORDS = { '書籤': '點 Safari 書籤「違停自動填表」，貼上', '選照片': '從「檔案」選照片上傳', '送出': '自己按送出', '開官網': '用 Safari 打開官方網站', '開表單': '用 Safari 打開官方檢舉表單', '去信箱': '到信箱點認證連結', '驗證碼': '自己輸入畫面上的驗證碼', '照片': '在「照片」App 選好這一件的照片', '分享': '按「分享」', '郵件': '選「郵件」，收件人貼上下面的地址', '貼內文': '貼上「信件內文」', '寄出': '自己按寄出', '寄出（要浮水印）': '自己按寄出（照片要有時間浮水印）' };
+function ownerStepsCard(county) {
+  const ch = S.data.channels && S.data.channels.counties[county];
+  if (!ch) return null;
+  const third = ch.confidence === '第三方資料';
+  return el('div', { class: 'card', id: 'owner-steps' }, el('h3', { text: `${county}：每一件你還要自己做的事` }),
+    el('ol', { class: 'steps' }, ch.steps.map(t => el('li', { text: STEP_WORDS[t] || t }))),
+    el('dl', { class: 'kv' }, el('dt', { text: 'Email 認證' }), el('dd', { text: ch.email_verify }), el('dt', { text: '驗證碼' }), el('dd', { text: ch.challenge })),
+    ch.watermark_required ? note('warn', '這個縣市要照片畫面上看得到時間', '這個 App 拍的照片沒有壓時間。請用拍攝當下就會在畫面壓上時間的相機 App 拍，再從相簿加入。') : null,
+    ch.email_channel ? note('info', '這個縣市用 Email 檢舉', `收件人：${ch.email_channel}。在「照片」選好照片，分享到「郵件」，貼上「信件內文」，再自己按寄出。`,
+      el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: e => copyText(ch.email_channel, e.currentTarget) }, '複製收件人'),
+        el('button', { class: 'btn small primary', type: 'button', onclick: e => copyText(emailBody(), e.currentTarget) }, '複製信件內文'))) : null,
+    ch.app ? note('info', `也可以用官方 App「${ch.app.name}」`, [ch.app.note, '照片要先存到手機相簿；違規內容可以從這裡複製貼上。'].filter(Boolean).join('。')) : ch.app_text ? note('info', '另一個官方管道', ch.app_text) : null,
+    el('p', { class: 'hint', text: `送出、驗證碼、Email 認證依規定由你本人做；上傳照片是因為 Safari 的書籤讀不到這個 App 裡的照片。資料整理於 ${ch.checked}（${third ? '第三方資料，官網從開發環境連不上' : '部分讀到官方頁面'}），請以官方網站為準。` }));
 }
 function focusMode(v) {
   const c = S.cur, list = submitFields();
@@ -2313,6 +2335,7 @@ $('#lib-input').addEventListener('change', e => { const fl = [...e.target.files]
   try {
     const [jur, vio, fill] = await Promise.all(['data/jurisdictions.json', 'data/violations.json', 'data/autofill.json'].map(p => fetch(p).then(r => r.json())));
     S.data.jur = jur; S.data.vio = vio; S.data.fill = fill;
+    fetch('data/channels.json').then(r => r.json()).then(d => { S.data.channels = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
   } catch (e) { $('#view').replaceChildren(note('no', '資料載入失敗', '請重新整理頁面。')); return; }
   render();
   photoHousekeeping().catch(() => {});

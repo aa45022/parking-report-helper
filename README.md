@@ -9,6 +9,7 @@
 | 文件 | 內容 |
 |---|---|
 | [docs/planning/](docs/planning/README.md) | **最新完整規劃（2026-12-16）**：需求詢問、專案盤點、多組規則、判斷標準、五輪迭代、最終規劃（75 項任務），每一步都能用 `node scripts/verify-planning.mjs` 驗證 |
+| [docs/OFFICIAL-CHANNELS.md](docs/OFFICIAL-CHANNELS.md) | **各縣市官方檢舉管道**：怎樣做到最少步驟、哪些事一定要本人做、哪些縣市最省事（2026-12-16 研究，附來源） |
 | [docs/WEEKLY-TESTS.md](docs/WEEKLY-TESTS.md) | **每週實測清單**（W01～W12）：要在 iPhone 實際操作才能確認的事、固定回報格式、情境目標表 SC1～SC7；沒空就跳過，不擋任何發布 |
 | [docs/FEATURES.md](docs/FEATURES.md) | 功能清單（35 項），每項標「實機確認日期」或「未實機確認」 |
 | [docs/PRINCIPLES-CHECK.md](docs/PRINCIPLES-CHECK.md) | 原則檢查紀錄：每個里程碑開始前、結束後逐條對照 CLAUDE.md 的 15 條原則 |
