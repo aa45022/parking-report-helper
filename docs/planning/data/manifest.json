@@ -1,0 +1,472 @@
+{
+ "N": 17,
+ "N_formula": {
+  "pre_loop": 7,
+  "loop": 5,
+  "post_loop": 5,
+  "expression": "N = 迴圈前 7 + 迴圈 5 + 迴圈後 5 = 17",
+  "pre_loop_steps": "S01–S07",
+  "loop_steps": "S08–S12",
+  "post_loop_steps": "S13–S17"
+ },
+ "id_format": "^S\\d{2}$",
+ "date": "2026-12-16",
+ "roles": {
+  "ORCH": 1,
+  "ADV": 1,
+  "IMP": 10,
+  "CHK": 3,
+  "OBS": 3
+ },
+ "implement_count": {
+  "readers": 3,
+  "judge": 1,
+  "executors": 5,
+  "final_writer": 1,
+  "expression": "IMP = 3 + 1 + 5 + 1 = 10"
+ },
+ "steps": [
+  {
+   "id": "S01",
+   "title": "需求詢問",
+   "files": [
+    {
+     "file": "steps/S01-requirements.md",
+     "role": "ORCH"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "title": "專案閱讀與盤點",
+   "files": [
+    {
+     "file": "steps/S02-audit.md",
+     "role": "ORCH"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "title": "找規則（含 GitHub 規劃方法研究）",
+   "files": [
+    {
+     "file": "steps/S03-advisor-rules.md",
+     "role": "ADV"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "title": "讀規則",
+   "files": [
+    {
+     "file": "steps/S04-reader-1.md",
+     "role": "IMP-R1"
+    },
+    {
+     "file": "steps/S04-reader-2.md",
+     "role": "IMP-R2"
+    },
+    {
+     "file": "steps/S04-reader-3.md",
+     "role": "IMP-R3"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "title": "規則判斷",
+   "files": [
+    {
+     "file": "steps/S05-judge.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "title": "延伸步驟建議",
+   "files": [
+    {
+     "file": "steps/S06-advisor-steps.md",
+     "role": "ADV"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "title": "CHECK-1（規則階段）",
+   "files": [
+    {
+     "file": "steps/S07-check-1.md",
+     "role": "CHK-1"
+    },
+    {
+     "file": "steps/S07-advisor-review-1.md",
+     "role": "ADV"
+    },
+    {
+     "file": "steps/S07-observation-1.md",
+     "role": "OBS-1"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "title": "迭代 1",
+   "files": [
+    {
+     "file": "steps/S08-iteration-1.md",
+     "role": "IMP-E1"
+    },
+    {
+     "file": "steps/S08-score-1.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "title": "迭代 2",
+   "files": [
+    {
+     "file": "steps/S09-iteration-2.md",
+     "role": "IMP-E2"
+    },
+    {
+     "file": "steps/S09-score-2.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "title": "迭代 3",
+   "files": [
+    {
+     "file": "steps/S10-iteration-3.md",
+     "role": "IMP-E3"
+    },
+    {
+     "file": "steps/S10-score-3.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "title": "迭代 4",
+   "files": [
+    {
+     "file": "steps/S11-iteration-4.md",
+     "role": "IMP-E4"
+    },
+    {
+     "file": "steps/S11-score-4.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "title": "迭代 5",
+   "files": [
+    {
+     "file": "steps/S12-iteration-5.md",
+     "role": "IMP-E5"
+    },
+    {
+     "file": "steps/S12-score-5.md",
+     "role": "IMP-J"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "CHECK-2（迭代結果與最佳迭代）",
+   "files": [
+    {
+     "file": "steps/S13-check-2.md",
+     "role": "CHK-2"
+    },
+    {
+     "file": "steps/S13-advisor-review-2.md",
+     "role": "ADV"
+    },
+    {
+     "file": "steps/S13-observation-2.md",
+     "role": "OBS-2"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "title": "最終規劃",
+   "files": [
+    {
+     "file": "steps/S14-final-plan.md",
+     "role": "IMP-F"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "title": "CHECK-3（最終規劃）",
+   "files": [
+    {
+     "file": "steps/S15-check-3.md",
+     "role": "CHK-3"
+    },
+    {
+     "file": "steps/S15-advisor-review-3.md",
+     "role": "ADV"
+    },
+    {
+     "file": "steps/S15-observation-3.md",
+     "role": "OBS-3"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "title": "格式檢討與最終評分",
+   "files": [
+    {
+     "file": "steps/S16-format-review.md",
+     "role": "ADV"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "title": "驗證：步驟數 N、格式、分數重算",
+   "files": [
+    {
+     "file": "steps/S17-verification.md",
+     "role": "ORCH"
+    }
+   ]
+  }
+ ],
+ "schemas": {
+  "questionnaire.json": {
+   "count": "int",
+   "questions[]": {
+    "id": "Q\\d{2}",
+    "category": "str",
+    "question": "str",
+    "answer": "str",
+    "basis": "使用者已回答|建議值（採用）|本次指示",
+    "evidence": "str"
+   }
+  },
+  "audit.json": {
+   "commit": "40 碼 git commit",
+   "files[]": {
+    "path": "str",
+    "lines": "int",
+    "sha256": "64 碼"
+   },
+   "features[]": {
+    "id": "F\\d+",
+    "name": "str",
+    "status": "完成|部分|未做",
+    "evidence": "str"
+   },
+   "gaps[]": {
+    "id": "A\\d{2}",
+    "text": "str",
+    "severity": "高|中|低"
+   }
+  },
+  "rules-candidates.json": {
+   "sources[]": {
+    "id": "SRC-\\d{2}",
+    "kind": "github|web",
+    "url": "https://...",
+    "commit": "github 時填 40 碼",
+    "what": "str"
+   },
+   "rule_sets[]": {
+    "id": "RS-[A-Z]",
+    "name": "str",
+    "source_ids": [
+     "SRC-.."
+    ],
+    "rules[]": {
+     "id": "RS-X-\\d{2}",
+     "text": "str"
+    }
+   }
+  },
+  "readings/R*.json": {
+   "reader": "IMP-R1|IMP-R2|IMP-R3",
+   "rule_sets[]": {
+    "id": "RS-X",
+    "rules[]": {
+     "id": "RS-X-\\d{2}",
+     "applies": "bool",
+     "interpretation": "str"
+    }
+   },
+   "conflicts[]": {
+    "rules": [
+     "RS-.."
+    ],
+    "text": "str"
+   }
+  },
+  "rules.json": {
+   "rule_sets[]": {
+    "id": "RS-[A-Z]",
+    "name": "str",
+    "source_ids": [
+     "SRC-.."
+    ],
+    "rules[]": {
+     "id": "RS-X-\\d{2}",
+     "text": "str",
+     "reader_agreement": "0-3"
+    }
+   }
+  },
+  "criteria.json": {
+   "gates[]": {
+    "id": "G\\d+",
+    "text": "str",
+    "source": "str"
+   },
+   "method": "ROC|RS",
+   "criteria[]": {
+    "id": "C\\d+",
+    "name": "str",
+    "rank": "int",
+    "weight": "float(4 位小數)",
+    "scale": {
+     "1": "str",
+     "3": "str",
+     "5": "str"
+    },
+    "evidence": "Q..,..."
+   },
+   "threshold": "0-100"
+  },
+  "gaps.json": {
+   "gaps[]": {
+    "id": "GAP-\\d{2}",
+    "between": [
+     "RS-X",
+     "RS-Y"
+    ],
+    "topic": "str",
+    "options[]": {
+     "id": "[A-Z]",
+     "text": "str",
+     "scores": {
+      "C1": "1-5"
+     },
+     "total": "float(2 位)"
+    },
+    "decision": "選項 id"
+   }
+  },
+  "step-suggestions.json": {
+   "suggestions[]": {
+    "id": "X\\d{2}",
+    "text": "str",
+    "adopted": "bool",
+    "where": "Sxx 或 null",
+    "reason": "str"
+   }
+  },
+  "iterations/V*-plan.json": {
+   "id": "V1-V5",
+   "step": "S08-S12",
+   "executor": "IMP-E1..E5",
+   "addresses": "上一輪最弱項 C id（V1 為 null）",
+   "summary": "str",
+   "decisions[]": "str",
+   "roadmap[]": {
+    "id": "M\\d",
+    "title": "str",
+    "items[]": "str"
+   }
+  },
+  "iterations/V*-score.json": {
+   "id": "V1-V5",
+   "gates": {
+    "G1": "bool"
+   },
+   "scores": {
+    "C1": "1-5"
+   },
+   "justification": {
+    "C1": "str"
+   },
+   "total": "float(2 位)",
+   "weakest": "C id"
+  },
+  "checks/CHK-*.json": {
+   "check": "CHK-1..3",
+   "step": "Sxx",
+   "standard": "str",
+   "score": "0-100",
+   "threshold": "0-100",
+   "pass": "bool（score ≥ threshold）",
+   "issues[]": "str"
+  },
+  "reviews/ADV-*.json": {
+   "review": "ADV-1..3",
+   "check": "CHK-1..3",
+   "agree": "bool",
+   "notes[]": "str"
+  },
+  "observations/OBS-*.json": {
+   "observer": "OBS-1..3",
+   "step": "Sxx",
+   "records[]": {
+    "file": "steps/...md",
+    "role": "角色代號",
+    "declared_substeps": "int",
+    "counted_substeps": "int",
+    "format_ok": "bool",
+    "pass": "bool"
+   },
+   "fail_count": "int"
+  },
+  "final-plan.json": {
+   "based_on": "V1-V5",
+   "milestones[]": {
+    "id": "M\\d",
+    "title": "str",
+    "goal": "str"
+   },
+   "tasks[]": {
+    "id": "T\\d{2}",
+    "title": "str",
+    "milestone": "M..",
+    "rules": [
+     "RS-X-.."
+    ],
+    "criteria": [
+     "C.."
+    ],
+    "acceptance": "str",
+    "verify": "str",
+    "depends_on": [
+     "T.."
+    ]
+   },
+   "task_count": "int"
+  },
+  "final-score.json": {
+   "chk3_score": "float",
+   "format_issues": "int",
+   "final_score": "float = chk3_score − 2 × format_issues",
+   "threshold": "0-100",
+   "pass": "bool",
+   "review[]": "str"
+  }
+ }
+}

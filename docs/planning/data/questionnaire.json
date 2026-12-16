@@ -1,0 +1,372 @@
+{
+ "step": "S01",
+ "created": "2026-12-16",
+ "count": 45,
+ "by_basis": {
+  "使用者已回答": 19,
+  "建議值（採用）": 23,
+  "本次指示": 3
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "category": "A 目標",
+   "question": "這個系統最主要要解決什麼問題？",
+   "answer": "檢舉人行道、斑馬線上的汽車違停流程太麻煩、要填的資料太多；系統要記住固定資料、自動帶入，照片與地點由使用者拍攝提供。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17 第一則訊息"
+  },
+  {
+   "id": "Q02",
+   "category": "A 目標",
+   "question": "「完成一件檢舉」的時間目標是多少？",
+   "answer": "現場操作（不含 3 分鐘補拍等待）90 秒內完成檢舉單；送出流程（含切到官方網站）5 分鐘內。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 原訂「1 分鐘內準備好」，考量 Claude 判讀需 10–60 秒而放寬"
+  },
+  {
+   "id": "Q03",
+   "category": "A 目標",
+   "question": "用什麼指標判斷系統成功？",
+   "answer": "① 成案率（已舉發 ÷ 有結果）≥ 80%；② 7 天內送出率 100%；③ 每件操作點擊數持續下降；④ 不發生個資外流。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 原則 3「以成案率為目標」"
+  },
+  {
+   "id": "Q04",
+   "category": "A 目標",
+   "question": "使用者範圍：只有自己，還是之後給大家用？",
+   "answer": "先私人測試，確定好用再開放給大家使用；要用專業開發的角度、保留擴展性。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17 第二、三則訊息"
+  },
+  {
+   "id": "Q05",
+   "category": "B 法規",
+   "question": "要支援哪些縣市？",
+   "answer": "先臺北市、桃園市，目標全台 22 縣市。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「桃園跟台北我覺得可以做到全台灣」"
+  },
+  {
+   "id": "Q06",
+   "category": "B 法規",
+   "question": "支援哪些違規類型？",
+   "answer": "四輪以上汽車停在騎樓以外的人行道或斑馬線（停車與臨時停車）。身障車位、併排停車列為之後的擴充。",
+   "basis": "使用者已回答",
+   "evidence": "第一則訊息＋PLAN.md F19"
+  },
+  {
+   "id": "Q07",
+   "category": "B 法規",
+   "question": "駕駛人在車上（臨時停車）也要支援嗎？",
+   "answer": "支援，但提醒證據要求較高（要有停車與駛離畫面）。",
+   "basis": "建議值（採用）",
+   "evidence": "RESEARCH.md 1.2；v0.2 已實作"
+  },
+  {
+   "id": "Q08",
+   "category": "B 法規",
+   "question": "法規與縣市規格多久查核一次？由誰負責？",
+   "answer": "每季一次由 AI 協作者依官方來源查核；每筆資料附來源與查證日期；使用者遇到不符時回報。",
+   "basis": "建議值（採用）",
+   "evidence": "CLAUDE.md 規則＋PLAN.md 風險表「每季檢查一次法規」"
+  },
+  {
+   "id": "Q09",
+   "category": "C 送出",
+   "question": "系統可以代替使用者送出檢舉嗎？",
+   "answer": "不行。由使用者自己送出；系統負責把所有資料填好。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「我可以自己送出但你幫我把所有資料內容都填寫好」"
+  },
+  {
+   "id": "Q10",
+   "category": "C 送出",
+   "question": "自動填表用什麼方式？",
+   "answer": "Safari 書籤（bookmarklet）＋貼上資料，只在使用者自己的瀏覽器裡填欄位。",
+   "basis": "建議值（採用）",
+   "evidence": "v0.2 已實作，PLAN.md 7.7 比較後選擇"
+  },
+  {
+   "id": "Q11",
+   "category": "C 送出",
+   "question": "圖形驗證碼、Email 認證、送出按鈕由誰處理？",
+   "answer": "一律由使用者本人處理；系統不填驗證碼、不自動點認證信、不自動按送出。",
+   "basis": "使用者已回答",
+   "evidence": "CLAUDE.md 不可違反原則"
+  },
+  {
+   "id": "Q12",
+   "category": "D 隱私",
+   "question": "個人資料可以存在哪裡？",
+   "answer": "只存在使用者手機；不送 Claude、不上傳任何伺服器、不進開發對話。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「我不想要我的個人資料在您的大數據庫裡面出現」"
+  },
+  {
+   "id": "Q13",
+   "category": "D 隱私",
+   "question": "隱私密碼要多嚴格？",
+   "answer": "平衡：隱私密碼＋自動上鎖時間可調（預設離開 30 分鐘上鎖）。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17 選擇「平衡（建議）」"
+  },
+  {
+   "id": "Q14",
+   "category": "D 隱私",
+   "question": "要用 Face ID／指紋解鎖嗎？",
+   "answer": "想要，但 Claude 嵌入頁面通常不允許；在平台允許之前維持隱私密碼。之後只能用 WebAuthn PRF 產生金鑰，密碼保留為備用。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17 使用者詢問；CLAUDE.md 規則"
+  },
+  {
+   "id": "Q15",
+   "category": "D 隱私",
+   "question": "要儲存身分證字號嗎？",
+   "answer": "預設加密儲存，使用者可以選擇不儲存、每次自己輸入。",
+   "basis": "建議值（採用）",
+   "evidence": "v0.2.1 已實作"
+  },
+  {
+   "id": "Q16",
+   "category": "D 隱私",
+   "question": "照片可以交給 Claude 判讀嗎？",
+   "answer": "可以，只在使用者自己的 Claude 帳號、由使用者觸發；平台會先移除照片位置資料；個人資料不送。",
+   "basis": "使用者已回答",
+   "evidence": "PLAN.md D4「測試版已決定」"
+  },
+  {
+   "id": "Q17",
+   "category": "E 平台",
+   "question": "測試在哪裡進行？",
+   "answer": "全部在 Claude 裡（私人 Artifact），手機登入 Claude 就能用。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「我希望我們目前所有的測試等等都是在我們claude中」"
+  },
+  {
+   "id": "Q18",
+   "category": "E 平台",
+   "question": "可以使用其他網站服務（例如 Cloudflare 帳號、Email 驗證登入）嗎？",
+   "answer": "不要。不透過其他網站服務；私人網站（v0.4）暫停。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「我不想透過其他網站」"
+  },
+  {
+   "id": "Q19",
+   "category": "E 平台",
+   "question": "使用的手機是哪一種？",
+   "answer": "iPhone（iOS）。Android 列為次要。",
+   "basis": "使用者已回答",
+   "evidence": "第一則訊息「apple本身拍攝就會留存定位」"
+  },
+  {
+   "id": "Q20",
+   "category": "E 平台",
+   "question": "App 要在 Claude App 還是 Safari 開？",
+   "answer": "App 在 Claude App 裡用；官方檢舉網站用 Safari 開（書籤只能在 Safari 用）。",
+   "basis": "建議值（採用）",
+   "evidence": "v0.2.1 說明；兩者儲存空間分開"
+  },
+  {
+   "id": "Q21",
+   "category": "F 照片",
+   "question": "要 App 內拍照，還是從相簿選照片？",
+   "answer": "兩種都要：App 內拍照（不進手機相簿）＋保留從相簿選照片。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「選取照片這一個也要留著但是可以新增拍照的部分」"
+  },
+  {
+   "id": "Q22",
+   "category": "F 照片",
+   "question": "照片存在哪裡？",
+   "answer": "兩種都要：存在 App 裡，並可一鍵存到自己的雲端（iCloud／Google 雲端硬碟）。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17 選擇「兩種都要」"
+  },
+  {
+   "id": "Q23",
+   "category": "F 照片",
+   "question": "App 裡的照片保留多久？",
+   "answer": "記下處理結果後自動刪除（可改成 60 天或一直保留）。",
+   "basis": "建議值（採用）",
+   "evidence": "v0.3 預設值"
+  },
+  {
+   "id": "Q24",
+   "category": "F 照片",
+   "question": "照片要不要壓上時間浮水印？",
+   "answer": "原始檔不修改；縣市規格要求時才另外產生「壓印副本」上傳。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md D3；證據要用原始檔"
+  },
+  {
+   "id": "Q25",
+   "category": "G 定位",
+   "question": "照片沒有定位時，地點怎麼取得？優先順序？",
+   "answer": "① 拍門牌或路名牌由 Claude 讀出（不用設定）② 相簿選照片並打開「位置」（最精準）③「違停定位」捷徑貼上 ④ 常用地點、附近舊案件、沿用上一件。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「有出現選項，打開位置後有定位了」＋2026-10-18 要求另尋方法"
+  },
+  {
+   "id": "Q26",
+   "category": "H AI",
+   "question": "車牌辨識用什麼？",
+   "answer": "用使用者自己帳號的 Claude（Artifact 的 sample 功能）；不另外付費。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「我想要免費的或是串聯到你這邊使用ai讀取車牌」"
+  },
+  {
+   "id": "Q27",
+   "category": "H AI",
+   "question": "開放給大家用時，AI 費用誰出？",
+   "answer": "每位使用者用自己的 Claude 帳號；本專案不架設付費 API。",
+   "basis": "建議值（採用）",
+   "evidence": "Q18 不用其他網站服務＋免費原則"
+  },
+  {
+   "id": "Q28",
+   "category": "I 介面",
+   "question": "介面風格？",
+   "answer": "路標、夜巡、小綠人三種都要，可以自行切換。",
+   "basis": "使用者已回答",
+   "evidence": "2026-10-17「有沒有辦法全部都做出來然後讓我可以自行去做切換」"
+  },
+  {
+   "id": "Q29",
+   "category": "I 介面",
+   "question": "介面語言？",
+   "answer": "繁體中文（台灣用語）；英文列為之後的擴充。",
+   "basis": "建議值（採用）",
+   "evidence": "CLAUDE.md＋PLAN.md"
+  },
+  {
+   "id": "Q30",
+   "category": "I 介面",
+   "question": "無障礙要做到什麼程度？",
+   "answer": "WCAG 2.2 AA：文字對比 4.5:1、按鈕至少 44×44 pt、可用螢幕閱讀器。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 非功能需求"
+  },
+  {
+   "id": "Q31",
+   "category": "J 公開",
+   "question": "之後要怎麼開放給大家？",
+   "answer": "受 Q18 限制：先把同一個 Claude Artifact 分享給測試者（每人要有自己的 Claude 帳號）；原生 App 上架之後再評估。",
+   "basis": "建議值（採用）",
+   "evidence": "Q4＋Q18"
+  },
+  {
+   "id": "Q32",
+   "category": "J 公開",
+   "question": "公開版要不要開源？",
+   "answer": "公開版開源，讓大家能檢查不會偷存個資；開發期間維持私人。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md D2"
+  },
+  {
+   "id": "Q33",
+   "category": "J 公開",
+   "question": "產品名稱？",
+   "answer": "暫名「違停檢舉助手」，公開前再決定。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md D1"
+  },
+  {
+   "id": "Q34",
+   "category": "J 公開",
+   "question": "要收費嗎？",
+   "answer": "免費。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 原則 5 免費優先"
+  },
+  {
+   "id": "Q35",
+   "category": "K 驗證",
+   "question": "誰做實機測試？多久一次？",
+   "answer": "使用者每週至少用真實案件測一次，回報結果；AI 協作者負責自動化測試。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 第 1 階段驗收「實際完成 10 件」"
+  },
+  {
+   "id": "Q36",
+   "category": "K 驗證",
+   "question": "桃園第二步表單的欄位怎麼取得？",
+   "answer": "使用者下次在桃園檢舉時，用 iPhone 螢幕錄影整個過程。",
+   "basis": "建議值（採用）",
+   "evidence": "RESEARCH.md 2.3「必須由本人實際操作一次」"
+  },
+  {
+   "id": "Q37",
+   "category": "K 驗證",
+   "question": "開發環境要不要開放連到政府檢舉網站？",
+   "answer": "建議開放（只影響開發用的雲端環境，不需要使用者註冊任何網站），讓規格能被實際核對；沒開放前維持依來源整理。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md 第 0 階段"
+  },
+  {
+   "id": "Q38",
+   "category": "K 驗證",
+   "question": "資料備份多久一次？存哪裡？",
+   "answer": "每月一次「存成備份檔」，存到自己的 iCloud 或 Google 雲端硬碟；照片另外存壓縮檔。",
+   "basis": "建議值（採用）",
+   "evidence": "v0.2 備份功能＋iOS 可能清除網頁資料"
+  },
+  {
+   "id": "Q39",
+   "category": "K 驗證",
+   "question": "版本怎麼發布？",
+   "answer": "每完成一個小版本就發布到同一個 Artifact 網址，附變更說明；程式碼推到 GitHub。",
+   "basis": "建議值（採用）",
+   "evidence": "CLAUDE.md"
+  },
+  {
+   "id": "Q40",
+   "category": "K 驗證",
+   "question": "文件與說明的寫法？",
+   "answer": "繁體中文（台灣用語），一步一步、避免術語，必要術語附白話解釋。",
+   "basis": "使用者已回答",
+   "evidence": "CLAUDE.md"
+  },
+  {
+   "id": "Q41",
+   "category": "L 規劃",
+   "question": "規劃要依照什麼方法？",
+   "answer": "到 GitHub 找完整規劃的方法；找出多組規則與最佳判斷標準；評估規則間的落差課題；用迴圈跑 5 次取最佳迭代。",
+   "basis": "本次指示",
+   "evidence": "2026-12-16 指示"
+  },
+  {
+   "id": "Q42",
+   "category": "L 規劃",
+   "question": "遇到需要選擇的地方怎麼辦？",
+   "answer": "一律採建議值，不停下來詢問（human out of the loop）。",
+   "basis": "本次指示",
+   "evidence": "2026-12-16 指示"
+  },
+  {
+   "id": "Q43",
+   "category": "L 規劃",
+   "question": "每個步驟要怎麼交付？",
+   "answer": "每步完成後分開說明，且每步都能被獨立驗證；步驟數 N 要算出來，並檢查 N 與每步格式都正確。",
+   "basis": "本次指示",
+   "evidence": "2026-12-16 指示"
+  },
+  {
+   "id": "Q44",
+   "category": "L 規劃",
+   "question": "預算上限？",
+   "answer": "0 元：只用現有的 Claude 訂閱與 GitHub。",
+   "basis": "建議值（採用）",
+   "evidence": "Q34 免費＋Q18"
+  },
+  {
+   "id": "Q45",
+   "category": "L 規劃",
+   "question": "時程？",
+   "answer": "以版本為單位，不設硬期限；每個版本約 1–2 週，依使用者實測速度調整。",
+   "basis": "建議值（採用）",
+   "evidence": "PLAN.md「時間是估計值」"
+  }
+ ]
+}

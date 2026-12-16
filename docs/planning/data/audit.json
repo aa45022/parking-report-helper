@@ -1,0 +1,406 @@
+{
+ "step": "S02",
+ "created": "2026-12-16",
+ "commit": "46d13f875720058db07fa589f257029744f45c35",
+ "files": [
+  {
+   "path": ".gitignore",
+   "lines": 2,
+   "sha256": "6c7d15d2ab1a0b51ebcae7e88b9ad01f0713d0833bc2dbe8f3bcc7a81b66b344"
+  },
+  {
+   "path": "CLAUDE.md",
+   "lines": 20,
+   "sha256": "e57ce28fff4b297495844e5ea12ea7f08b5735638ee8cf81f73bf39e63418ee4"
+  },
+  {
+   "path": "README.md",
+   "lines": 23,
+   "sha256": "d50bc9c7f7e4615a5b6a039ca8388027abc7a1aa9729b095212d82e96c86e2c1"
+  },
+  {
+   "path": "docs/PLAN.md",
+   "lines": 836,
+   "sha256": "8bb867bc0e5dee7d9a251860058bbbc190db21096f8f8834fbc97d13d3887017"
+  },
+  {
+   "path": "docs/PROPOSAL-v0.2.md",
+   "lines": 234,
+   "sha256": "ba1887cbd1582af2d14b7825605f5174ece2ab8dbd4b85825a5b42aee67bf401"
+  },
+  {
+   "path": "docs/RESEARCH.md",
+   "lines": 207,
+   "sha256": "0a3823875a39b8c07726c7c1a95a830335f36b286738d4fa861e02529af04dc3"
+  },
+  {
+   "path": "package.json",
+   "lines": 11,
+   "sha256": "5700e7ed17b4f062eae4a2ee3493afa7e872e00dfd3590579d4977f95bc4df61"
+  },
+  {
+   "path": "prototype/README.md",
+   "lines": 50,
+   "sha256": "5db5d732a1bc062aaaf0ed39b1159887dd1f8ad2efa57d0619752ad7ce5a3644"
+  },
+  {
+   "path": "prototype/autofill.js",
+   "lines": 269,
+   "sha256": "59ceabd31c5bea9eb3ec60a72860f84eff29050172517ab1d09ae12f19f10b2e"
+  },
+  {
+   "path": "prototype/data/autofill.json",
+   "lines": 24,
+   "sha256": "c6c576a426ebca8308f112e676751b3ca1fc8c36d4561830e1bbc21f33ea85fd"
+  },
+  {
+   "path": "prototype/data/jurisdictions.json",
+   "lines": 135,
+   "sha256": "b62980a367cb52b941daca30d88db93cfd03d5bbfadaa00ddea1abdcc4670ae8"
+  },
+  {
+   "path": "prototype/data/taiwan_towns.geojson",
+   "lines": 1,
+   "sha256": "7514d70141520a40c31b73540d92de65ce26bc2ffc9f22aac25fdccdde636ebe"
+  },
+  {
+   "path": "prototype/data/violations.json",
+   "lines": 66,
+   "sha256": "b4df494f2a5a80210c59376491d5ced84095acbd0f0050f43b6c6b9c5042146d"
+  },
+  {
+   "path": "prototype/index.html",
+   "lines": 2350,
+   "sha256": "3a93670312cb127b38dadc45cb2d6c3c670c1b5c09bdb11b0d0892c5f2a9aefe"
+  },
+  {
+   "path": "prototype/tests/autofill.test.js",
+   "lines": 71,
+   "sha256": "c5ce1af86ff533b241e6dc9a796c1afc1bd51072c7b1870b34da9cd9bfe06017"
+  }
+ ],
+ "feature_summary": {
+  "完成": 20,
+  "部分": 10,
+  "未做": 5
+ },
+ "features": [
+  {
+   "id": "F1",
+   "name": "個人資料（只填一次、可加密、可不存身分證、可備份）",
+   "status": "完成",
+   "evidence": "persistProfile()、sealProfile()、meProfile()"
+  },
+  {
+   "id": "F2",
+   "name": "可檢舉判斷器（三題判斷）",
+   "status": "完成",
+   "evidence": "verdict()、step1()、data/violations.json"
+  },
+  {
+   "id": "F3",
+   "name": "App 內相機",
+   "status": "部分",
+   "evidence": "openCamera() 用 <input capture>；照片沒有定位"
+  },
+  {
+   "id": "F4",
+   "name": "相簿匯入（讀時間與 GPS）",
+   "status": "完成",
+   "evidence": "readMeta()（ExifReader 4.46.0）"
+  },
+  {
+   "id": "F5",
+   "name": "3 分鐘計時器",
+   "status": "完成",
+   "evidence": "timerCard()、startTimer()"
+  },
+  {
+   "id": "F6",
+   "name": "地點判讀",
+   "status": "部分",
+   "evidence": "locateTown() 離線界線、applyLocText()、applyAi() 門牌；沒有路名查詢服務"
+  },
+  {
+   "id": "F7",
+   "name": "管轄判斷",
+   "status": "部分",
+   "evidence": "jurOf() 只到縣市；臺北中正、文山一區二區要使用者自選"
+  },
+  {
+   "id": "F8",
+   "name": "車牌辨識",
+   "status": "完成",
+   "evidence": "runAi()：用使用者自己的 Claude 判讀（取代原規劃的手機模型）"
+  },
+  {
+   "id": "F9",
+   "name": "證據檢查",
+   "status": "完成",
+   "evidence": "evidenceAuto()、refreshTicket()"
+  },
+  {
+   "id": "F10",
+   "name": "違規事實說明產生",
+   "status": "完成",
+   "evidence": "buildDesc()"
+  },
+  {
+   "id": "F11",
+   "name": "送出清單與一鍵複製、逐欄複製",
+   "status": "完成",
+   "evidence": "submitFields()、copyRow()、focusMode()"
+  },
+  {
+   "id": "F12",
+   "name": "照片準備（JPEG、英數檔名）",
+   "status": "部分",
+   "evidence": "exportable()、photoFilename()；沒有依縣市檢查檔案大小上限"
+  },
+  {
+   "id": "F13",
+   "name": "案件管理",
+   "status": "完成",
+   "evidence": "renderRecords()、statusPill()"
+  },
+  {
+   "id": "F14",
+   "name": "重複檢舉防呆",
+   "status": "完成",
+   "evidence": "duplicateWarning()"
+  },
+  {
+   "id": "F15",
+   "name": "行事曆提醒",
+   "status": "部分",
+   "evidence": "Google 日曆連結；.ics 不在下載允許清單"
+  },
+  {
+   "id": "F16",
+   "name": "自動填表",
+   "status": "部分",
+   "evidence": "prototype/autofill.js 書籤＋autofillPayload()；只在模擬表單測過"
+  },
+  {
+   "id": "F17",
+   "name": "全台 22 縣市規格",
+   "status": "部分",
+   "evidence": "data/jurisdictions.json：2 縣市有欄位、20 縣市只有網址"
+  },
+  {
+   "id": "F18",
+   "name": "批次模式",
+   "status": "未做",
+   "evidence": "—"
+  },
+  {
+   "id": "F19",
+   "name": "身障車位、併排停車",
+   "status": "未做",
+   "evidence": "—"
+  },
+  {
+   "id": "F20",
+   "name": "官方網站改版偵測",
+   "status": "未做",
+   "evidence": "—"
+  },
+  {
+   "id": "F21",
+   "name": "原生 App",
+   "status": "未做",
+   "evidence": "—"
+  },
+  {
+   "id": "F22",
+   "name": "個人統計與熱點",
+   "status": "部分",
+   "evidence": "monthStats()、hotspots()；沒有公開熱點地圖"
+  },
+  {
+   "id": "F23",
+   "name": "動態違規（不停讓行人）",
+   "status": "未做",
+   "evidence": "—"
+  },
+  {
+   "id": "F24",
+   "name": "三種外觀切換",
+   "status": "完成",
+   "evidence": "applySkin()、meSkin()"
+  },
+  {
+   "id": "F25",
+   "name": "照片存在 App 與雲端備份（ZIP）",
+   "status": "完成",
+   "evidence": "PhotoDB、makeZip()、savePhotosZip()"
+  },
+  {
+   "id": "F26",
+   "name": "自動上鎖時間可調",
+   "status": "完成",
+   "evidence": "LOCK_OPTIONS、visibilitychange 事件"
+  },
+  {
+   "id": "F27",
+   "name": "法規小幫手",
+   "status": "完成",
+   "evidence": "meAsk()"
+  },
+  {
+   "id": "F28",
+   "name": "熱點陳情信",
+   "status": "完成",
+   "evidence": "writeLetter()"
+  },
+  {
+   "id": "F29",
+   "name": "照片定位檢查與相簿位置提醒",
+   "status": "完成",
+   "evidence": "gpsDiagnosis()、meTest()"
+  },
+  {
+   "id": "F30",
+   "name": "一鍵定位捷徑",
+   "status": "部分",
+   "evidence": "meShortcut()、parsePasted()；捷徑建立步驟未經實機確認"
+  },
+  {
+   "id": "F31",
+   "name": "門牌讀地址",
+   "status": "部分",
+   "evidence": "SLOT_ROLES 的 landmark、applyAi() 的 county_text；未經實機確認"
+  },
+  {
+   "id": "F32",
+   "name": "Face ID 能力檢查",
+   "status": "完成",
+   "evidence": "biometricCheck()（只讀取能力）"
+  },
+  {
+   "id": "F33",
+   "name": "備份、還原、全部清除",
+   "status": "完成",
+   "evidence": "meBackup()"
+  },
+  {
+   "id": "F34",
+   "name": "CSV 匯出",
+   "status": "完成",
+   "evidence": "exportCsv()"
+  },
+  {
+   "id": "F35",
+   "name": "範例案件",
+   "status": "完成",
+   "evidence": "loadSample()"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "A01",
+   "text": "App 完整流程的自動測試沒有放進 repo；上一個雲端環境重置後已遺失，現在只剩自動填表的 3 個測試。",
+   "severity": "高"
+  },
+  {
+   "id": "A02",
+   "text": "自動填表與欄位規格沒有在臺北、桃園官方網站實際測過。",
+   "severity": "高"
+  },
+  {
+   "id": "A03",
+   "text": "桃園第二步表單（違規內容、上傳限制）的欄位仍然未知。",
+   "severity": "高"
+  },
+  {
+   "id": "A04",
+   "text": "docs/PLAN.md 的架構（Cloudflare、PWA、monorepo）與「不用其他網站服務」的決定衝突，文件沒有更新。",
+   "severity": "中"
+  },
+  {
+   "id": "A05",
+   "text": "法規與縣市規格最後查證日是 2026-10-17；依每季查核規則，2027-01-17 前要重新查證，第 56 條修正後的款次也待核對。",
+   "severity": "中"
+  },
+  {
+   "id": "A06",
+   "text": "22 縣市中只有 2 個有欄位規格，其他 20 個只有網址。",
+   "severity": "中"
+  },
+  {
+   "id": "A07",
+   "text": "App 內相機、一鍵定位捷徑、門牌讀地址都還沒有實機回報結果。",
+   "severity": "中"
+  },
+  {
+   "id": "A08",
+   "text": "prototype/index.html 是 2,350 行的單一檔案；之前拆開的原始碼在舊環境已遺失，修改與測試不方便。",
+   "severity": "中"
+  },
+  {
+   "id": "A09",
+   "text": "成案率等成效指標沒有資料，也沒有固定的回報流程。",
+   "severity": "中"
+  },
+  {
+   "id": "A10",
+   "text": "臺北中正、文山的一區二區屬於分局轄區，App 只能提示使用者自己選。",
+   "severity": "中"
+  },
+  {
+   "id": "A11",
+   "text": "Claude App 內頁面資料的保存期限未知，目前只靠使用者手動備份。",
+   "severity": "中"
+  },
+  {
+   "id": "A12",
+   "text": "README 的狀態寫 v0.3，實際是 v0.3.4。",
+   "severity": "低"
+  },
+  {
+   "id": "A13",
+   "text": "照片沒有依各縣市的檔案大小上限檢查（例如臺北 5 檔 80MB、雲林單檔 20MB）。",
+   "severity": "低"
+  },
+  {
+   "id": "A14",
+   "text": "行事曆只能用 Google 日曆連結，外部連結在 Claude 頁面有時打不開。",
+   "severity": "低"
+  },
+  {
+   "id": "A15",
+   "text": "無障礙（WCAG 2.2 AA）沒有做正式檢查，三種外觀的文字對比沒有量測。",
+   "severity": "低"
+  }
+ ],
+ "gap_summary": {
+  "高": 3,
+  "中": 8,
+  "低": 4
+ },
+ "tests": {
+  "command": "npm test",
+  "result": "3 項全部通過",
+  "date": "2026-12-16"
+ },
+ "app_facts": {
+  "index_html_lines": 2350,
+  "functions": 152,
+  "sample_calls": 3,
+  "external_hosts": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com",
+   "cdn.jsdelivr.net",
+   "maps.apple.com（連結）",
+   "www.google.com（連結）",
+   "calendar.google.com（連結）"
+  ],
+  "local_storage_keys": [
+   "prh.profile.v1",
+   "prh.cases.v1",
+   "prh.places.v1",
+   "prh.settings.v1"
+  ],
+  "indexeddb": "prh-photos"
+ }
+}
