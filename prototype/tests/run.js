@@ -18,6 +18,7 @@ const CATEGORIES = [
   ['只拍照流程', 'quick-flow.test.js'],
   ['縣市官方管道', 'channels.test.js'],
   ['計時與達標', 'metrics.test.js'],
+  ['欄位分類與補填', 'fields.test.js'],
 ];
 
 const failed = [];

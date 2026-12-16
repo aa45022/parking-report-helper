@@ -519,7 +519,7 @@ const bookmarkOld = () => S.settings.autofillReady && (S.settings.autofillVer ||
 const DEFAULT_SETTINGS = { autofillReady: false, gpsTest: null, storeId: true, skin: null, autoLockMin: 30, photoRetention: 'result' };
 const S = {
   view: 'home', sub: null, step: 1, focus: false,
-  data: { jur: null, vio: null, fill: null, towns: null, channels: null },
+  data: { jur: null, vio: null, fill: null, towns: null, channels: null, copyOnly: null },
   sample: null, sampleImgMax: 0, downloads: null,
   profile: null, lock: null, unlocked: true,
   cases: store.get(K.cases, []).map(migrate),
@@ -1769,12 +1769,14 @@ function step4(v) {
   if (J && !(J.site_test && J.site_test.date)) v.append(note('warn', '尚未在官方網站確認、送出前請逐欄核對', (J.site_test && J.site_test.note) || '這個縣市的欄位還沒在官方網站實測過。'));
 
   const oc = ownerStepsCard(f.county); if (oc) v.append(oc);
+  if (J) v.append(preSubmitCard(J, f.county));
   if (!idStorable() && submitFields().some(fd => fd.source === 'profile.idNumber')) v.append(caseIdCard(c));
   const photos = c.photos.filter(p => S.files[p.id] || p.stored);
   const step = (no, title, ...body) => el('div', { class: 'bigstep' }, el('span', { class: 'no', text: String(no) }), el('div', { class: 'c' }, el('b', { text: title }), ...body));
   let n = 0;
   const steps = el('div', { class: 'card', id: 'submit-steps' }, el('h3', { text: '照著做，5 分鐘送出' }),
-    step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
+    J ? null : note('info', `${f.county}還沒有逐欄規格`, `這個縣市不提供自動填表（官方網站的欄位還沒確認，不假裝支援）。請用下面的「一欄一欄複製」，最晚 ${f.date ? fmtDate(addDays(f.date, 6)) : '（先填違規日期）'} 24:00 前送出。`),
+    !J ? null : step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
       bookmarkOld() ? note('warn', '書籤有新版本', '新版會在填好後自動清除剪貼簿。請到「自動填表設定」重新複製一次程式碼，貼到原本的書籤。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '去更新書籤'))) : null,
       S.settings.autofillReady ? null : note('warn', '還沒設定書籤', '只要設定一次。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '一步一步設定')))),
     photos.length ? step(++n, '把照片存到「檔案」',
@@ -1782,7 +1784,7 @@ function step4(v) {
       el('div', { class: 'extras' }, photos.map(p => el('button', { type: 'button', 'aria-label': `存${ROLES[p.role]}照片`, onclick: () => savePhoto(c, p) }, p.thumb ? el('img', { src: p.thumb, alt: '' }) : null, el('span', { text: '存' + ROLES[p.role] })))),
       el('div', { class: 'toolrow' }, el('button', { class: 'btn small', type: 'button', onclick: () => savePhotosZip([c], `${plateKey(f.plate) ? f.plate : 'PRH'}_${(f.date || todayTaipei()).replace(/-/g, '')}_photos.zip`) }, icon('archive', 16), '全部存成一個壓縮檔（備份用）'))) : null,
     step(++n, '用 Safari 打開官方網站', url ? el('div', { class: 'copylist' }, copyRow('官方網址', url, '按「複製」，到 Safari 網址列貼上。書籤只能在 Safari 使用。')) : el('span', { class: 'hint', text: '這個縣市的網址還沒整理。' })),
-    step(++n, '點書籤「違停自動填表」，長按框框選「貼上」', el('span', { class: 'hint', text: '檢查綠色框的內容，自己輸入驗證碼、上傳照片，最後自己按送出。' }),
+    !J ? null : step(++n, '點書籤「違停自動填表」，長按框框選「貼上」', el('span', { class: 'hint', text: '檢查綠色框的內容，自己輸入驗證碼、上傳照片，最後自己按送出。' }),
       caseIdNumber() ? null : note('info', '這一件還沒有身分證字號', '自動填表不會填這一欄，請在上面輸入，或在官方網站自己輸入。'),
       J && J.id === 'taipei' ? note('info', '臺北的小提醒', '第一次使用要先按「發送認證信」，到信箱點連結。到下一頁時，再點一次書籤就會繼續填。') : null,
       J && J.id === 'taoyuan' ? note('info', '桃園的小提醒', '書籤只填第一頁（檢舉人資料）。填好後自己輸入驗證碼並收認證信。第二頁的欄位還沒確認，不提供自動填表：請用下面的「一欄一欄複製」逐欄貼上。') : null),
@@ -1858,6 +1860,21 @@ function metricsCard(c) {
       ...row('驗證碼與認證信', r.verifyMin != null ? `${r.verifyMin} 分鐘` : '（選填）', null, null),
       ...row('手動輸入', `${r.manual} 項`, '不超過 3 項', r.manualOk)),
     el('p', { class: 'hint', text: '臨時停車等 3 分鐘補拍的時間不算。這些數字只存在這支手機，不記你點了什麼、輸入了什麼，也不送給 Claude。' }));
+}
+/* 送出前清單（SC6）：自動填幾欄、哪些欄要逐欄複製、補填欄位數，以及一定由你做的 4 件事 */
+function preSubmitCard(J, county) {
+  const list = (S.data.copyOnly && S.data.copyOnly.entries) || [];
+  const r = PRH.classifyFields(J, S.data.fill, list, county);
+  const tested = !!(J.site_test && J.site_test.date);
+  const k = r.manualFill;
+  return el('div', { class: 'card', id: 'pre-submit' }, el('h3', { text: '送出前清單' }),
+    el('p', { class: 'hint', text: `書籤會自動填 ${r.auto.length} 欄。` }),
+    ...[...r.copy, ...r.none].map(x => note('warn', `這欄無法自動填：請用逐欄複製`, `「${x.label}」（${x.step}）`)),
+    el('div', { class: 'row', style: 'gap:8px' }, el('b', { text: `補填欄位 ${k} 個（目標 0）` }),
+      el('span', { class: 'pill ' + (k === 0 ? 'ok' : 'warn'), id: 'sc6', text: k === 0 ? 'SC6 達標' : 'SC6 未達標' }),
+      tested ? null : el('small', { text: '（依模擬表單；官方網站還沒實測）' })),
+    el('h4', { text: '你還要做這 4 件事（不會自動做、不會自動點）' }),
+    el('ol', { class: 'steps' }, ((S.data.fill && S.data.fill.owner_steps) || []).map(o => el('li', {}, el('b', { text: o.name }), el('small', { text: '：' + o.why })))));
 }
 function focusMode(v) {
   const c = S.cur, list = submitFields();
@@ -2425,6 +2442,7 @@ $('#lib-input').addEventListener('change', e => { const fl = [...e.target.files]
     const [jur, vio, fill] = await Promise.all(['data/jurisdictions.json', 'data/violations.json', 'data/autofill.json'].map(p => fetch(p).then(r => r.json())));
     S.data.jur = jur; S.data.vio = vio; S.data.fill = fill;
     fetch('data/channels.json').then(r => r.json()).then(d => { S.data.channels = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
+    fetch('data/copy-only-fields.json').then(r => r.json()).then(d => { S.data.copyOnly = d; if (S.view === 'report' && S.step === 4) render(); }).catch(() => {});
   } catch (e) { $('#view').replaceChildren(note('no', '資料載入失敗', '請重新整理頁面。')); return; }
   render();
   photoHousekeeping().catch(() => {});

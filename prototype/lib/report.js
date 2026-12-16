@@ -76,7 +76,38 @@
     return JSON.stringify({ app: 'prh', v: 1, site: form.county, fields });
   }
 
-  const api = { ID_LETTERS, checkId, normPlate, checkPlate, plateKey, splitPlate, buildDescription, fieldValueFrom, autofillPayloadFrom };
+  /* ---------- 官方表單欄位分類（SC6）----------
+   * 每個欄位剛好是一種：自動填（autofill.json 的 category＝自動填）、本人步驟（驗證碼、Email 認證、上傳照片、送出）、
+   * 逐欄複製（data/copy-only-fields.json，每筆要有縣市、欄位、原因、查證日期、來源）。規格未確認的步驟（autofill:false）不列入。 */
+  const PLATE_PARTS = ['case.plateFront', 'case.plateBack'];
+  function classifyFields(jur, fill, copyOnly, county) {
+    const autoSources = new Set((fill.fields || []).filter(f => f.category === '自動填').map(f => f.source));
+    const owner = fill.owner_steps || [];
+    const copy = (copyOnly || []).filter(x => x.county === county);
+    const out = { auto: [], owner: [], copy: [], none: [], errors: [] };
+    for (const st of (jur && jur.steps) || []) {
+      if (st.autofill === false) continue;
+      for (const fd of st.fields) {
+        const src = PLATE_PARTS.includes(fd.source) ? 'case.plate' : fd.source;
+        const isAuto = fd.source !== 'static' && autoSources.has(src);
+        const isOwner = fd.source === 'static' && owner.some(o => o.labels.some(l => fd.label.includes(l)));
+        const isCopy = copy.some(x => x.field === fd.label);
+        const item = { label: fd.label, step: st.title };
+        if ([isAuto, isOwner, isCopy].filter(Boolean).length > 1) out.errors.push(`「${fd.label}」同時在兩個分類`);
+        if (isCopy) out.copy.push(item); else if (isAuto) out.auto.push(item); else if (isOwner) out.owner.push(item);
+        else { out.none.push(item); out.errors.push(`「${fd.label}」沒有分類`); }
+      }
+    }
+    out.manualFill = out.copy.length + out.none.length;  // SC6 補填欄位數（本人步驟不算）
+    return out;
+  }
+  /* 逐欄複製清單每一筆要有 5 項；沒有來源（哪一次每週實測回報）不能寫入 */
+  const COPY_ONLY_KEYS = ['county', 'field', 'reason', 'checked', 'source'];
+  function copyOnlyErrors(list) {
+    return (list || []).flatMap((x, i) => COPY_ONLY_KEYS.filter(k => !x || !String(x[k] || '').trim()).map(k => `第 ${i + 1} 筆缺少「${k}」`));
+  }
+
+  const api = { ID_LETTERS, checkId, normPlate, checkPlate, plateKey, splitPlate, buildDescription, fieldValueFrom, autofillPayloadFrom, classifyFields, copyOnlyErrors };
   root.PRH = Object.assign(root.PRH || {}, api);
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
