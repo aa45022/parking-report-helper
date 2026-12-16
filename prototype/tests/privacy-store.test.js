@@ -1,9 +1,17 @@
 /* 個資保存與清除（T12、T13、T14）：身分證字號要先設隱私密碼才能存、上鎖清掉記憶體、全部清除。只用假資料。 */
 const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
+const FDB = require('fake-indexeddb');
 
 const FAKE = { name: '王小明', idNumber: 'A123456789', phone: '0912345678', email: 'wang@example.com', address: '臺北市信義區市府路1號' };
 const allStorage = w => Object.keys(w.localStorage).map(k => w.localStorage.getItem(k)).join('\n');
-const boot = async seed => { const a = bootApp({ seed }); await a.until(() => /我看到違停/.test(a.text())); return a; };
+const boot = async (seed, indexedDB) => { const a = bootApp({ seed, indexedDB }); await a.until(() => /我看到違停/.test(a.text())); return a; };
+const KEYS = ['prh.profile.v1', 'prh.cases.v1', 'prh.places.v1', 'prh.settings.v1'];
+/* 拍一張照片，建立一件有照片的案件 */
+async function caseWithPhoto(a) {
+  a.click('我看到違停', '.cta-btn');
+  await a.pick('#cam-input', [a.file('gps.jpg', 'image.jpg')]);
+  await a.until(() => a.S().cases.some(c => c.photos.some(p => p.stored)));
+}
 const openMe = (a, label) => { a.$$('.tabbar button')[3].click(); if (label) a.$$('.menu button').find(x => x.textContent.includes(label)).click(); };
 
 (async () => {
@@ -107,6 +115,50 @@ const openMe = (a, label) => { a.$$('.tabbar button')[3].click(); if (label) a.$
     a.$('#unlock-pin').value = 'abc123'; a.click('解鎖');
     await a.until(() => a.S().unlocked, 20000);
     eq(a.S().profile.name, '王小明');
+  });
+
+  /* ---------- T14 全部清除與照片到期刪除 ---------- */
+  await test('全部清除：4 個儲存位置與照片資料庫都清空，「我的」頁顯示「儲存空間 0 筆」', async () => {
+    const a = await boot({});
+    a.S().profile = { ...FAKE }; await a.w.__T.setPin('abc123');
+    await caseWithPhoto(a);
+    a.S().places = [{ id: 'p1', name: '家附近', county: '臺北市', town: '信義區' }];
+    a.w.localStorage.setItem('prh.places.v1', JSON.stringify(a.S().places));
+    openMe(a);
+    await a.until(() => /^共 \d+ 筆/.test(a.$('#st-storage').textContent));
+    assert((await a.w.__T.PhotoDB.keys()).length >= 1, '清除前應有照片');
+    openMe(a, '備份與清除');
+    a.click('清除這支手機上的所有資料'); a.click('再按一次確定清除');
+    await a.until(() => KEYS.every(k => a.w.localStorage.getItem(k) === null));
+    eq((await a.w.__T.PhotoDB.keys()).length, 0, '照片資料庫');
+    eq([a.S().cases.length, a.S().places.length, a.S().lock, a.S().profile.name], [0, 0, null, '']);
+    openMe(a);
+    await a.until(() => a.$('#st-storage').textContent !== '計算中…');
+    eq(a.$('#st-storage').textContent, '0 筆（這支手機裡沒有這個 App 的資料）');
+    eq(KEYS.map(k => a.w.localStorage.getItem(k)), [null, null, null, null], '看完「我的」頁後仍是空的');
+  });
+
+  await test('刪除案件時，它的照片也從照片資料庫刪除', async () => {
+    const a = await boot({});
+    await caseWithPhoto(a);
+    assert((await a.w.__T.PhotoDB.keys()).length >= 1, '應有照片');
+    a.$$('.tabbar button')[2].click(); await a.sleep(20);
+    a.click('刪除', '.list button'); a.click('確定刪除？', '.list button');
+    await a.until(() => a.S().cases.length === 0);
+    eq((await a.w.__T.PhotoDB.keys()).length, 0);
+  });
+
+  await test('照片到期：設定「60 天後刪除」時，61 天前的案件照片在啟動時刪除，59 天前的保留', async () => {
+    for (const [days, expectLeft] of [[61, 0], [59, 1]]) {
+      const idb = new FDB.IDBFactory();
+      const a = await boot({}, idb);
+      await caseWithPhoto(a);
+      a.S().cases.forEach(c => { c.createdAt = new Date(Date.now() - days * 864e5).toISOString(); });
+      const seed = { 'prh.cases.v1': JSON.stringify(a.S().cases), 'prh.settings.v1': JSON.stringify({ photoRetention: '60d' }) };
+      const b = await boot(seed, idb);
+      await b.sleep(150);
+      eq((await b.w.__T.PhotoDB.keys()).length, expectLeft, `${days} 天前的照片`);
+    }
   });
 
   finish();

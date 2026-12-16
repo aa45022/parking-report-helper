@@ -44,7 +44,7 @@ function bootApp(opts = {}) {
   const dom = new JSDOM(`<!doctype html><html><head><meta charset="utf-8"></head><body>${markup}</body></html>`, { runScripts: 'outside-only', virtualConsole: vc, url: 'https://example.test/' });
   const w = dom.window;
   // jsdom 沒有的瀏覽器功能，用 Node 內建的功能或假的替代
-  w.indexedDB = FDB.indexedDB; w.IDBKeyRange = FDB.IDBKeyRange;
+  w.indexedDB = opts.indexedDB || new FDB.IDBFactory(); w.IDBKeyRange = FDB.IDBKeyRange;  // 每次啟動一個全新的照片資料庫，可用 opts.indexedDB 共用
   Object.defineProperty(w, 'crypto', { value: require('crypto').webcrypto, configurable: true });
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; w.structuredClone = structuredClone;
   w.Blob.prototype.arrayBuffer = function () { return new Promise(res => { const r = new w.FileReader(); r.onload = () => res(r.result); r.readAsArrayBuffer(this); }); };

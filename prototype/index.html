@@ -553,6 +553,13 @@ function emptyProfile() { return { name: '', idNumber: '', phone: '', email: '',
 const idStorable = () => !!S.lock && S.settings.storeId !== false;
 const caseIdNumber = (c = S.cur) => idStorable() ? S.profile.idNumber : ((c && S.tempId[c.id]) || '');
 function isFilled(P) { return !!(P.name && P.phone && P.email && P.address && (!idStorable() || P.idNumber)); }
+/* 這支手機裡本 App 存了幾筆資料（案件、照片、常用地點、個人資料） */
+async function storageText() {
+  const ids = await PhotoDB.keys();
+  const n = { cases: S.cases.length, photos: Array.isArray(ids) ? ids.length : 0, places: S.places.length, profile: store.get(K.profile, null) ? 1 : 0 };
+  const total = n.cases + n.photos + n.places + n.profile;
+  return total ? `共 ${total} 筆（案件 ${n.cases}、照片 ${n.photos}、常用地點 ${n.places}、個人資料 ${n.profile}）` : '0 筆（這支手機裡沒有這個 App 的資料）';
+}
 function profileStatus() {
   if (S.lock) return '已加密' + (S.unlocked ? (S.profile.idNumber ? '（含身分證字號）' : '（身分證字號未儲存）') : '（已上鎖）');
   return Object.values(S.profile).some(Boolean) ? '未加密（身分證字號未儲存）' : '未儲存';
@@ -728,7 +735,7 @@ async function loadCaseFiles(c) {
   for (const p of c.photos) if (!S.files[p.id] && p.stored) { if (await photoBlob(p)) n++; else p.stored = false; }
   return n;
 }
-function forgetPhotos(c) { for (const p of c.photos) { PhotoDB.del(p.id); delete S.files[p.id]; p.stored = false; } }
+async function forgetPhotos(c) { const jobs = []; for (const p of c.photos) { jobs.push(PhotoDB.del(p.id)); delete S.files[p.id]; p.stored = false; } await Promise.all(jobs); }
 function photosExpired(c) { return PRH.photosExpiredAt(c, S.settings.photoRetention, Date.now()); }
 /* 依「照片存放」設定刪掉到期的照片，並清掉沒有對應案件的照片 */
 async function photoHousekeeping() {
@@ -1796,8 +1803,8 @@ function fillRecList(list) {
       if (c.result && S.settings.photoRetention === 'result' && c.photos.some(p => p.stored)) { forgetPhotos(c); persistCases(); toast('已記錄，App 裡的照片已依設定刪除'); }
       render();
     } }, el('option', { value: '' }, '處理結果：等待中'), ...[['cited', '已舉發'], ['warned', '勸導'], ['not_cited', '不舉發']].map(([k, t]) => el('option', { value: k, selected: c.result === k }, t))) : null;
-    const del = armed(el('button', { class: 'btn small danger', type: 'button' }, '刪除'), '刪除', '確定刪除？', () => {
-      forgetPhotos(c); S.cases = S.cases.filter(x => x.id !== c.id); persistCases(); if (S.cur.id === c.id) S.cur = newCase(); render();
+    const del = armed(el('button', { class: 'btn small danger', type: 'button' }, '刪除'), '刪除', '確定刪除？', async () => {
+      await forgetPhotos(c); delete S.tempId[c.id]; S.cases = S.cases.filter(x => x.id !== c.id); persistCases(); if (S.cur.id === c.id) S.cur = newCase(); render();
     });
     const stored = c.photos.filter(p => p.stored).length;
     list.append(el('div', { class: 'li' },
@@ -1858,10 +1865,12 @@ const ME_ITEMS = [
 function renderMe(v) {
   if (!S.sub) {
     v.append(el('h2', { class: 'page-title', text: '我的' }),
-      el('div', { class: 'card', id: 'me-status' }, el('dl', { class: 'kv' }, el('dt', { text: '個人資料保存狀態' }), el('dd', { id: 'st-profile', text: profileStatus() }))),
+      el('div', { class: 'card', id: 'me-status' }, el('dl', { class: 'kv' }, el('dt', { text: '個人資料保存狀態' }), el('dd', { id: 'st-profile', text: profileStatus() }),
+        el('dt', { text: '儲存空間' }), el('dd', { id: 'st-storage', text: '計算中…' }))),
       el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => go('me', { sub: k }) },
       el('span', { class: 'mic' }, icon(ic, 20)), el('span', {}, t, el('small', { text: s })), el('span', { class: 'arrow' }, icon('next', 18))))),
       el('p', { class: 'hint', id: 'app-version', text: `違停檢舉助手 測試版 ${APP_VERSION}（${APP_RELEASED} 發布）` }));
+    storageText().then(t => { const d = $('#st-storage'); if (d) d.textContent = t; });
     return;
   }
   const item = ME_ITEMS.find(x => x[0] === S.sub);
@@ -2198,7 +2207,7 @@ function meBackup(v) {
   const ta = el('textarea', { id: 'restore-text', 'aria-label': '備份文字', placeholder: '貼上備份文字' });
   const wipe = armed(el('button', { class: 'btn danger', type: 'button' }, '清除這支手機上的所有資料'), '清除這支手機上的所有資料', '再按一次確定清除', async () => {
     Object.values(K).forEach(k => store.del(k)); await PhotoDB.clear();
-    S.profile = emptyProfile(); S.lock = null; S.unlocked = true; S.cases = []; S.places = []; S.settings = { ...DEFAULT_SETTINGS }; S.cur = newCase(); S.files = {};
+    S.profile = emptyProfile(); S.lock = null; S.unlocked = true; S.cases = []; S.places = []; S.settings = { ...DEFAULT_SETTINGS }; S.cur = newCase(); S.files = {}; S.tempId = {};
     applySkin(); toast('已清除'); go('home');
   });
   v.append(el('div', { class: 'card' }, el('h3', { text: '備份' }),
