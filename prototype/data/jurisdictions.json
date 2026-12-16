@@ -125,6 +125,10 @@
           ]
         }
       ],
+      "jurisdiction_exceptions": [
+        { "town": "大園區", "roads": ["航勤北路", "航勤南路", "航翔路", "航站北路", "航站南路"], "agency": "內政部警政署航空警察局", "confidence": "來源整理、未實機確認", "checked": "2026-12-16", "source": "iroowu/traffic-violation-reporter counties.json（作者查證 2026-09-26）；本檔 special_jurisdiction_note" },
+        { "town": "龍潭區", "roads": ["龍科路", "龍園一路", "龍園五路", "龍園六路", "龍園七路", "龍園十路"], "agency": "內政部警政署保安警察第二總隊", "confidence": "來源整理、未實機確認", "checked": "2026-12-16", "source": "iroowu/traffic-violation-reporter counties.json（作者查證 2026-09-26）；本檔 special_jurisdiction_note" }
+      ],
       "special_jurisdiction_note": "大園區的航勤北路、航勤南路、航翔路、航站北路、航站南路歸航空警察局；龍潭區的龍科路、龍園一路、五路、六路、七路、十路歸保二總隊；國道歸國道警察局。",
       "result_note": "送出後會拿到「案號」和「查詢專用密碼」，請記回這裡。",
       "sources": ["https://tvrweb.typd.gov.tw:3444/", "https://github.com/iroowu/traffic-violation-reporter"]

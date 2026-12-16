@@ -482,6 +482,16 @@ async function renderScaled(file, maxSide) {
   d.done();
   return c;
 }
+/* 壓印副本：在照片右下角寫上拍攝時間（原檔不改）。只有官方明文要求畫面上要有時間的縣市才產生（GAP-10、T41） */
+async function stampBlob(file, label) {
+  const c = await renderScaled(file, 4096), ctx = c.getContext('2d');
+  const size = Math.max(16, Math.round(c.width / 28));
+  ctx.font = `bold ${size}px sans-serif`;
+  const w = (ctx.measureText ? ctx.measureText(label).width : label.length * size) + size, h = size * 1.6;
+  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(c.width - w - size / 2, c.height - h - size / 2, w, h);
+  ctx.fillStyle = '#ffffff'; ctx.fillText(label, c.width - w, c.height - size);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+}
 async function makeThumb(file) { try { return (await renderScaled(file, 200)).toDataURL('image/jpeg', 0.6); } catch (e) { return null; } }
 async function makeAiJpeg(file) { const c = await renderScaled(file, 1600); return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85)); }
 
@@ -743,16 +753,16 @@ async function loadCaseFiles(c) {
   for (const p of c.photos) if (!S.files[p.id] && p.stored) { if (await photoBlob(p)) n++; else p.stored = false; }
   return n;
 }
-async function forgetPhotos(c) { const jobs = []; for (const p of c.photos) { jobs.push(PhotoDB.del(p.id)); delete S.files[p.id]; p.stored = false; } await Promise.all(jobs); }
+async function forgetPhotos(c) { const jobs = []; for (const p of c.photos) { jobs.push(PhotoDB.del(p.id)); if (p.stampId) { jobs.push(PhotoDB.del(p.stampId)); p.stampId = null; } delete S.files[p.id]; p.stored = false; } await Promise.all(jobs); }
 function photosExpired(c) { return PRH.photosExpiredAt(c, S.settings.photoRetention, Date.now()); }
 /* 依「照片存放」設定刪掉到期的照片，並清掉沒有對應案件的照片 */
 async function photoHousekeeping() {
-  const keep = new Set(S.cur.photos.map(p => p.id)); let changed = false;
+  const keep = new Set(S.cur.photos.flatMap(p => [p.id, p.stampId].filter(Boolean))); let changed = false;
   for (const c of S.cases) {
     const exp = photosExpired(c);
     for (const p of c.photos) {
       if (!p.stored) continue;
-      if (exp) { await PhotoDB.del(p.id); p.stored = false; changed = true; } else keep.add(p.id);
+      if (exp) { await PhotoDB.del(p.id); if (p.stampId) { await PhotoDB.del(p.stampId); p.stampId = null; } p.stored = false; changed = true; } else { keep.add(p.id); if (p.stampId) keep.add(p.stampId); }
     }
   }
   const ids = await PhotoDB.keys();
@@ -1506,6 +1516,35 @@ function paintAi() {
 const ROWS = [['plate', '車牌'], ['vehicle', '車輛'], ['place', '地點'], ['time', '時間'], ['rule', '違規'], ['desc', '說明']];
 /* 拍照優先時，第 3 步上方顯示「能不能檢舉」：判斷中、看不出來的問題（點一下回答）、或不能檢舉 */
 /* 檢舉單能不能產生：超過 7 天、停車少於 2 張照片就不行；臨時停車沒有相隔 3 分鐘的兩張只提醒 */
+const chOf = county => S.data.channels && S.data.channels.counties[county];
+const needsStamp = county => { const ch = chOf(county); return !!(ch && ch.burned_time && ch.burned_time.required); };
+/* T40：例外路段（歸其他機關）與臺北一區二區（只提示，不自動判定） */
+function jurisdictionHints(f) {
+  const J = S.data.jur && S.data.jur.jurisdictions[f.county], out = [];
+  for (const x of (J && J.jurisdiction_exceptions) || []) {
+    if (f.town === x.town && f.road && x.roads.some(r => f.road.includes(r))) out.push(note('warn', `這條路歸「${x.agency}」管`, `${x.town}${f.road}不歸${J.agency}，請改向${x.agency}檢舉。（${x.confidence}，${x.checked}）`));
+  }
+  if (f.county === '臺北市' && ['中正區', '文山區'].includes(f.town)) out.push(note('info', `${f.town}要自己選「一區」或「二區」`, ((J && J.district_split_note) || '') + '這裡只提示，不自動判定。'));
+  return out;
+}
+/* T42：照片張數與大小有沒有超過這個縣市的上限 */
+function uploadIssues(c, county) {
+  const u = (chOf(county) || {}).upload || {}, ps = c.photos.filter(p => p.stored || S.files[p.id]), out = [];
+  const mb = b => Math.round((b || 0) / 1048576 * 10) / 10;
+  if (u.max_files && ps.length > u.max_files) out.push(`有 ${ps.length} 張照片，${county}最多只能上傳 ${u.max_files} 張：請挑最重要的 ${u.max_files} 張（全景、車牌、駕駛座優先）。`);
+  if (u.max_file_mb) ps.forEach((p, i) => { if (mb(p.size) > u.max_file_mb) out.push(`第 ${i + 1} 張（${ROLES[p.role]}）有 ${mb(p.size)} MB，超過單張上限 ${u.max_file_mb} MB：請換一張，或在「照片」App 裁切後再加入。`); });
+  const total = mb(ps.reduce((a, p) => a + (p.size || 0), 0));
+  if (u.max_total_mb && total > u.max_total_mb) out.push(`照片合計 ${total} MB，超過${county}的上限 ${u.max_total_mb} MB：請少傳幾張。`);
+  return out;
+}
+/* T43：資料的確認程度與是否過期（超過 90 天提醒以官方網站為準） */
+function dataStatus(county) {
+  const J = S.data.jur && S.data.jur.jurisdictions[county], ch = chOf(county);
+  const level = J && J.site_test && J.site_test.date ? '官方網站親自確認' : J || ch ? '第三方來源' : '推論';
+  const checked = (J && ((J.url_check && J.url_check.date) || J.last_verified)) || (ch && ch.checked) || null;
+  const age = checked ? dayDiff(checked, todayTaipei()) : null;
+  return { level, checked, stale: age != null && age > 90, age };
+}
 function caseChecksFor(c) { return PRH.caseChecks({ state: verdict(c).state, daysLeft: daysLeft(c), photos: c.photos, isSample: S.isSample }); }
 function verdictBox(c) {
   const vd = verdict(c);
@@ -1643,6 +1682,7 @@ function refreshTicket() {
     w.replaceChildren();
     const miss = [!f.plate && '車牌', !f.county && '縣市', !f.road && '路段', !f.date && '日期', !f.time && '時間'].filter(Boolean);
     if (miss.length) w.append(note('warn', `還缺：${miss.join('、')}`, '點右邊的鉛筆補上。'));
+    for (const h of jurisdictionHints(S.cur.form)) w.append(h);
     const dup = duplicateWarning();
     if (dup && dup.kind === 'submitted') w.append(el('div', { id: 'dup-submitted' }, note('no', '這件看起來已送出過', dup.text, el('div', { class: 'row' },
       el('button', { class: 'btn small', type: 'button', onclick: () => { S.cur.dupOk = true; save(); refreshTicket(); } }, '不是同一次，仍要建立'),
@@ -1782,6 +1822,12 @@ function step4(v) {
     J && J.special_jurisdiction_note ? el('p', { class: 'hint', text: J.special_jurisdiction_note }) : null));
   if (J && !(J.site_test && J.site_test.date)) v.append(note('warn', '尚未在官方網站確認、送出前請逐欄核對', (J.site_test && J.site_test.note) || '這個縣市的欄位還沒在官方網站實測過。'));
 
+  for (const h of jurisdictionHints(f)) v.append(h);
+  const ds = dataStatus(f.county);
+  v.append(el('div', { class: 'card', id: 'data-status' }, el('dl', { class: 'kv' }, el('dt', { text: '資料確認程度' }), el('dd', { id: 'ds-level', text: ds.level }), el('dt', { text: '上次查證' }), el('dd', { text: ds.checked || '—' })),
+    ds.stale ? note('warn', '這份資料可能過期，請以官方網站為準', `上次查證是 ${ds.age} 天前（超過 90 天）。`) : null));
+  const ui = uploadIssues(c, f.county); if (ui.length) v.append(el('div', { id: 'upload-issues' }, note('warn', '照片超過這個縣市的上傳上限', ...ui)));
+  if (needsStamp(f.county)) v.append(stampCard(c));
   const oc = ownerStepsCard(f.county); if (oc) v.append(oc);
   if (J) v.append(preSubmitCard(J, f.county));
   if (!idStorable() && submitFields().some(fd => fd.source === 'profile.idNumber')) v.append(caseIdCard(c));
@@ -1889,6 +1935,31 @@ function preSubmitCard(J, county) {
       tested ? null : el('small', { text: '（依模擬表單；官方網站還沒實測）' })),
     el('h4', { text: '你還要做這 4 件事（不會自動做、不會自動點）' }),
     el('ol', { class: 'steps' }, ((S.data.fill && S.data.fill.owner_steps) || []).map(o => el('li', {}, el('b', { text: o.name }), el('small', { text: '：' + o.why })))));
+}
+/* 壓印副本卡：只有官方明文要求畫面上要有時間的縣市才出現；副本和原檔一樣只存在 App 的照片資料庫 */
+function stampCard(c) {
+  const ps = c.photos.filter(p => p.stored || S.files[p.id]), done = ps.filter(p => p.stampId);
+  return el('div', { class: 'card', id: 'stamp-card' }, el('h3', { text: `${c.form.county}要求照片畫面上看得到拍攝時間` }),
+    el('p', { class: 'hint', text: '依官方公開說明，這個縣市要看得到拍攝時間。可以產生「壓印副本」：在照片右下角寫上拍攝時間，原檔保留不改；副本和原檔一樣只存在這個 App，刪除案件時一起刪。上傳時兩種都可以選。' }),
+    done.length ? el('div', { class: 'extras' }, done.map(p => el('button', { type: 'button', onclick: () => saveStamp(c, p) }, p.thumb ? el('img', { src: p.thumb, alt: '' }) : null, el('span', { text: '存' + ROLES[p.role] + '（壓印）' })))) : null,
+    el('div', { class: 'row' }, el('button', { class: 'btn small', id: 'make-stamps', type: 'button', disabled: !ps.some(p => p.takenAt && !p.stampId), onclick: async () => { await ensureStamps(c); render(); } }, done.length ? '補產生其他照片的壓印副本' : '產生壓印副本')),
+    ps.some(p => !p.takenAt) ? el('p', { class: 'hint', text: '沒有拍攝時間的照片不會產生壓印副本（不能寫上不確定的時間）。' }) : null);
+}
+async function ensureStamps(c) {
+  for (const p of c.photos) {
+    if (p.stampId || !p.takenAt) continue;
+    const b = await photoBlob(p); if (!b) continue;
+    try {
+      const st = await stampBlob(b, `${fmtDate(p.takenAt.slice(0, 10))} ${p.takenAt.slice(11, 16)}`);
+      const id = p.id + '-t';
+      if (await PhotoDB.put({ id, caseId: c.id, name: 'stamp.jpg', type: 'image/jpeg', data: await st.arrayBuffer(), savedAt: Date.now() })) p.stampId = id;
+    } catch (e) {}
+  }
+  save();
+}
+async function saveStamp(c, p) {
+  const r = await PhotoDB.get(p.stampId); if (!r || !r.data) { toast('壓印副本不在 App 裡'); return; }
+  await saveFile(photoFilename(c, p, c.photos.indexOf(p), 'jpg').replace(/\.jpg$/, '_t.jpg'), new Blob([r.data], { type: 'image/jpeg' }));
 }
 function focusMode(v) {
   const c = S.cur, list = submitFields();
@@ -2117,7 +2188,7 @@ function mePrivacy(v) {
       el('thead', {}, el('tr', {}, ['資料', '存在哪裡', '會不會傳出去'].map(h => el('th', { text: h })))),
       el('tbody', {}, [
         ['個人資料（姓名、身分證、電話、Email、地址）', '只在這支手機，可加密。身分證字號一定要設隱私密碼才會存（加密）；沒設時每件問一次，只放在記憶體', '不會傳給 Claude，也不會上傳任何伺服器。只有你按「複製」時放進剪貼簿，再由你自己貼到官方網站；書籤填好後會把剪貼簿換成空白'],
-        ['照片', '這個 App 自己的空間（不在手機相簿），依設定自動刪除', '你按「存到檔案」時，才由你選擇存到哪裡（例如 iCloud 雲碟、Google 雲端硬碟）。按「開始判讀」時，才把你勾選的照片（最多 4 張，送出前會列出張數與用途，可以取消）傳給你自己帳號的 Claude；傳送前平台會先移除照片裡的位置資料'],
+        ['照片', '這個 App 自己的空間（不在手機相簿），依設定自動刪除', '你按「存到檔案」時，才由你選擇存到哪裡（例如 iCloud 雲碟、Google 雲端硬碟）。按「開始判讀」時，才把你勾選的照片（最多 4 張，送出前會列出張數與用途，可以取消）傳給你自己帳號的 Claude；傳送前平台會先移除照片裡的位置資料。原檔含拍攝時間與位置，由你自己上傳到官方網站；要求畫面上有時間的縣市可以另外產生「壓印副本」，一樣只存在這個 App'],
         ['案件紀錄（車牌、地點、時間）', '只在這支手機', '不會上傳。寫陳情信時，只送地點和日期給 Claude，不送車牌'],
         ['現場位置（用捷徑或貼上的）', '只在這支手機，存在案件裡', '不會上傳。捷徑查地址時，是 iPhone 透過 Apple 地圖服務查詢，跟平常使用地圖一樣'],
         ['法規小幫手的問題', '不保存', '會送給你自己帳號的 Claude，請不要在問題裡寫個人資料'],

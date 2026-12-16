@@ -32,6 +32,17 @@
       "confidence": "第三方資料",
       "checked": "2026-12-16",
       "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 80,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "官方頁面明載",
+        "note": "不要求，只提醒"
+      },
       "app": {
         "name": "北市警政",
         "note": "會記住檢舉人資料：「個人資料設定」存姓名、手機、Email 後，違規檢舉自動帶入，不必重填。身分證字號、地址是否也會記住：未確認",
@@ -55,6 +66,17 @@
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
       "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 100,
+        "max_total_mb": 80,
+        "max_file_mb": null,
+        "confidence": "官方頁面明載"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "官方頁面明載",
+        "note": "不要求，只提醒"
+      },
       "app": {
         "name": "新北市iPolice",
         "note": "可以把檢舉人資料存在 App 裡，之後自動帶入",
@@ -77,7 +99,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": null,
+        "max_total_mb": null,
+        "max_file_mb": null,
+        "confidence": "推測／未確認"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "臺中市": {
       "steps": [
@@ -93,7 +126,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 100,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "臺南市": {
       "steps": [
@@ -109,7 +153,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 6,
+        "max_total_mb": 60,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "高雄市": {
       "steps": [
@@ -126,7 +181,18 @@
       "watermark_required": false,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": null,
+        "max_total_mb": 60,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "官方頁面明載",
+        "note": "不要求，只提醒"
+      }
     },
     "基隆市": {
       "steps": [
@@ -142,7 +208,18 @@
       "watermark_required": true,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 4,
+        "max_total_mb": 80,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "第三方資料說要壓時間，只提醒"
+      }
     },
     "新竹市": {
       "steps": [
@@ -155,7 +232,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 100,
+        "max_file_mb": 100,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "新竹縣": {
       "steps": [
@@ -172,7 +260,18 @@
       "watermark_required": null,
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 4,
+        "max_total_mb": 50,
+        "max_file_mb": 50,
+        "confidence": "官方頁面明載"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "苗栗縣": {
       "steps": [
@@ -186,7 +285,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 4,
+        "max_total_mb": 80,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "彰化縣": {
       "steps": [
@@ -201,7 +311,18 @@
       "watermark_required": null,
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 60,
+        "max_file_mb": 60,
+        "confidence": "官方頁面明載"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "南投縣": {
       "steps": [
@@ -217,7 +338,18 @@
       "watermark_required": true,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 1,
+        "max_total_mb": 100,
+        "max_file_mb": 100,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "第三方資料說要壓時間，只提醒"
+      }
     },
     "雲林縣": {
       "steps": [
@@ -232,7 +364,18 @@
       "watermark_required": true,
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 2,
+        "max_total_mb": null,
+        "max_file_mb": 20,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": true,
+        "confidence": "官方頁面明載",
+        "note": "官方明文要求畫面上看得到拍攝時間"
+      }
     },
     "嘉義市": {
       "steps": [
@@ -248,7 +391,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": null,
+        "max_total_mb": null,
+        "max_file_mb": 80,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "嘉義縣": {
       "steps": [
@@ -264,7 +418,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 50,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "不要求，只提醒"
+      }
     },
     "屏東縣": {
       "steps": [
@@ -279,7 +444,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 4,
+        "max_total_mb": 50,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "宜蘭縣": {
       "steps": [
@@ -295,7 +471,18 @@
       "watermark_required": false,
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 100,
+        "max_file_mb": null,
+        "confidence": "官方頁面明載"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "官方頁面明載",
+        "note": "不要求，只提醒"
+      }
     },
     "花蓮縣": {
       "steps": [
@@ -309,7 +496,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 4,
+        "max_total_mb": null,
+        "max_file_mb": 40,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "臺東縣": {
       "steps": [
@@ -325,7 +523,18 @@
       "watermark_required": true,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 3,
+        "max_total_mb": 40,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "第三方資料",
+        "note": "第三方資料說要壓時間，只提醒"
+      }
     },
     "澎湖縣": {
       "steps": [
@@ -341,7 +550,18 @@
       "watermark_required": null,
       "confidence": "第三方資料",
       "checked": "2026-12-16",
-      "source": "docs/research/official-channels-2026-12-16.json"
+      "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": 5,
+        "max_total_mb": 30,
+        "max_file_mb": null,
+        "confidence": "第三方資料"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "推測／未確認",
+        "note": "不要求，只提醒"
+      }
     },
     "金門縣": {
       "steps": [
@@ -357,6 +577,17 @@
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
       "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": null,
+        "max_total_mb": null,
+        "max_file_mb": null,
+        "confidence": "推測／未確認"
+      },
+      "burned_time": {
+        "required": true,
+        "confidence": "官方頁面明載",
+        "note": "官方明文要求畫面上看得到拍攝時間"
+      },
       "email_channel": "traffic@mail.kpb.gov.tw"
     },
     "連江縣": {
@@ -373,6 +604,17 @@
       "confidence": "官方頁面明載（部分）",
       "checked": "2026-12-16",
       "source": "docs/research/official-channels-2026-12-16.json",
+      "upload": {
+        "max_files": null,
+        "max_total_mb": null,
+        "max_file_mb": null,
+        "confidence": "推測／未確認"
+      },
+      "burned_time": {
+        "required": false,
+        "confidence": "官方頁面明載",
+        "note": "不要求，只提醒"
+      },
       "email_channel": "lj1401@ems.matsu.gov.tw"
     }
   }

@@ -44,6 +44,12 @@ for county, (steps, email, challenge) in rows.items():
         'checked': '2026-12-16',
         'source': RESEARCH,
     }
+    u = c.get('upload') or {}
+    entry['upload'] = {'max_files': u.get('max_files'), 'max_total_mb': u.get('max_total_mb'), 'max_file_mb': u.get('max_file_mb'), 'confidence': u.get('confidence') or '推測／未確認'}
+    tb = u.get('timestamp_burned_in_required') or {}
+    # 官方頁面明文要求「畫面上要有時間」才產生壓印副本；其他（第三方資料或未寫明）預設「不要求、只提醒」（GAP-10、T41）
+    official = tb.get('value') is True and tb.get('confidence') == '官方頁面明載'
+    entry['burned_time'] = {'required': official, 'confidence': tb.get('confidence') or '推測／未確認', 'note': '官方明文要求畫面上看得到拍攝時間' if official else ('第三方資料說要壓時間，只提醒' if tb.get('value') is True else '不要求，只提醒')}
     alt = re.search(r'；或(.*)$', steps)
     apps = [a for a in c.get('apps', []) if (a.get('accepts_traffic_report') or {}).get('value') is True and '上架中' in str(a.get('status_2026_12_16', ''))]
     if apps:

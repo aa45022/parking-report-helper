@@ -52,7 +52,7 @@ function bootApp(opts = {}) {
   w.scrollTo = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.createImageBitmap = async () => ({ width: 4032, height: 3024, close() {} });
-  w.HTMLCanvasElement.prototype.getContext = () => ({ drawImage() {} });
+  w.HTMLCanvasElement.prototype.getContext = () => ({ drawImage() {}, fillRect() {}, fillText() {}, measureText: t => ({ width: String(t).length * 10 }) });
   w.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/jpeg;base64,AAAA';
   w.HTMLCanvasElement.prototype.toBlob = function (cb) { cb(new w.Blob(['jpegdata'], { type: 'image/jpeg' })); };
   w.eval(fs.readFileSync(require.resolve('exifreader/dist/exif-reader.js'), 'utf8'));

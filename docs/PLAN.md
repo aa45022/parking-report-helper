@@ -47,6 +47,8 @@
 2. 再加自動填表，並擴充到全台。
 3. 最後做原生 App，上架 App Store 和 Google Play。
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 第一階段的費用**接近 0 元**。
 
 **研究中最重要的五個發現**：
@@ -300,9 +302,13 @@ flowchart LR
   GH["GitHub Actions<br/>每月重建路口表<br/>每週偵測官網改版"] --> R2
 ```
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 **重點：個人資料、照片、案件紀錄只存在手機。** 伺服器只收到座標（用來查地址），以及使用者選擇開啟備援 AI 時的車牌裁切小圖。這兩樣都不保存。
 
 ### 6.2 前端：PWA
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 | 項目 | 選擇 | 原因 |
 |---|---|---|
@@ -317,6 +323,8 @@ flowchart LR
 | 加密 | Web Crypto（AES-GCM） | 瀏覽器內建 |
 
 ### 6.3 後端：Cloudflare Workers
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 這裡沒有資料庫，也不存任何個人資料。
 
@@ -346,7 +354,11 @@ flowchart LR
 | 推播提醒 | 要伺服器 | ✅ 本機通知 |
 | 上架費用 | 免費 | Apple 每年 US$99、Google 一次 US$25 |
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 ### 6.6 專案資料夾結構（monorepo）
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 ```
 parking-report-helper/
@@ -372,8 +384,12 @@ parking-report-helper/
     └── adr/              架構決策紀錄
 ```
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 - 工具：pnpm workspaces 加 Turborepo。
 - 設計重點：`packages/` 裡的程式都**不依賴任何畫面**，可以單獨測試，PWA 和原生 App 共用。
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 ---
 
@@ -673,6 +689,8 @@ interface ReportCase {
 - API 加上 Cloudflare Turnstile 防機器人，並限制請求頻率。
 - 金鑰存在 Cloudflare 的密鑰設定裡，不放進程式碼。
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 ### 9.3 法規與授權
 
 - **個資法**：公開上線前要寫隱私權政策和使用條款。因為系統本身不蒐集個資，法遵負擔很低，但仍建議請法律專業人士看過。
@@ -715,6 +733,8 @@ interface ReportCase {
 | 錯誤監控 | 選用 Sentry 免費方案，先過濾掉個人資料 |
 | 使用統計 | 選用 Cloudflare Web Analytics（不用 cookie），使用者同意才開啟 |
 
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
+
 ---
 
 ## 11. 開發路線圖
@@ -728,6 +748,8 @@ interface ReportCase {
 - 測試版做成 **Claude Artifact**，**只有擁有者看得到**。用手機登入 Claude 就能使用，不需要另外架網站。
 - 程式碼放在本 repo 的 `prototype/`，每次修改都重新發布到同一個網址。
 - 確定好用之後，再依第 6 節的架構搬到 Cloudflare 公開。
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 Artifact 環境的限制，以及測試版的對應做法：
 
@@ -749,6 +771,8 @@ Artifact 環境的限制，以及測試版的對應做法：
 | 收集 30–50 張真實違停照片（車牌可以之後打碼） | 你 | 車牌辨識測試集 |
 | 試用「檢舉大師」 | 你 | 競品比較 |
 | 專案骨架：monorepo、CI、Cloudflare 部署 | 我 | 可以自動部署的空專案 |
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 ### 第 1 階段：個人版 MVP（約 2–3 週）
 
@@ -790,6 +814,8 @@ Artifact 環境的限制，以及測試版的對應做法：
 | 網域（選用） | 每年約 NT$400–1,200 | 同左 |
 | Apple 開發者帳號 | — | 每年 US$99 |
 | Google Play 開發者帳號 | — | 一次 US$25 |
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。
 
 ---
 
@@ -836,3 +862,5 @@ Artifact 環境的限制，以及測試版的對應做法：
 2. 建立專案骨架：monorepo、CI、Cloudflare 自動部署。
 3. 寫第一批架構決策紀錄（ADR）。
 4. 開始第 1 階段 MVP。
+
+> ⚠️ 已被 Q18 決定取代（2026-10-17）：使用者不透過其他網站服務，Cloudflare、PWA 私人網站、monorepo 都不做；測試版放在 Claude 私人 Artifact（見 docs/planning/）。這段保留作為紀錄。

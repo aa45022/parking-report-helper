@@ -14,7 +14,9 @@
 | [docs/FEATURES.md](docs/FEATURES.md) | 功能清單（35 項），每項標「實機確認日期」或「未實機確認」 |
 | [docs/PRINCIPLES-CHECK.md](docs/PRINCIPLES-CHECK.md) | 原則檢查紀錄：每個里程碑開始前、結束後逐條對照 CLAUDE.md 的 15 條原則 |
 | [CHANGELOG.md](CHANGELOG.md) | 發布紀錄：每一版改了什麼（白話說明） |
-| [docs/PLAN.md](docs/PLAN.md) | 最初的規劃設計書（部分已被 docs/planning 取代） |
+| [docs/COUNTY-ROLLOUT.md](docs/COUNTY-ROLLOUT.md) | 其他 20 縣市的開放順序（10 批，確認一個、開一個） |
+| [docs/EXTENSIONS.md](docs/EXTENSIONS.md) | 擴充需求：身障車位、併排停車（先不做，需要資料才能做） |
+| [docs/PLAN.md](docs/PLAN.md) | 最初的規劃設計書；Cloudflare、PWA、monorepo 的段落都已標「已被 Q18 決定取代」（只加註、不刪除） |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | 研究彙整：法規、各縣市檢舉系統、競品、技術選項，附來源 |
 | [docs/PROPOSAL-v0.2.md](docs/PROPOSAL-v0.2.md) | 第二版改善提案：測試回饋、定位問題的兩條路、新介面設計、完整功能清單 |
 
