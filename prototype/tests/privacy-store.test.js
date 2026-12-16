@@ -117,6 +117,45 @@ const openMe = (a, label) => { a.$$('.tabbar button')[3].click(); if (label) a.$
     eq(a.S().profile.name, '王小明');
   });
 
+  /* ---------- T19 每月備份提醒與加密備份 ---------- */
+  const month = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(d).slice(0, 7);
+  const lastMonth = month(new Date(Date.now() - 32 * 864e5)), nowMonth = month(new Date());
+  const twoCases = [{ id: 'c1', status: 'submitted', createdAt: '2026-12-01T00:00:00Z', form: { plate: 'AAA-0001', county: '臺北市' }, photos: [] },
+    { id: 'c2', status: 'draft', createdAt: '2026-12-02T00:00:00Z', form: { plate: 'AAA-0002', county: '桃園市' }, photos: [] }];
+  await test('每月備份提醒：上個月備份過、這個月還沒 → 首頁提醒；按「這個月先不要」就不再提醒', async () => {
+    const a = await boot({ 'prh.cases.v1': twoCases, 'prh.settings.v1': { backupMonth: lastMonth } });
+    assert(!!a.$('#backup-due') && a.text().includes('該備份了'), '應提醒');
+    a.click('這個月先不要');
+    assert(!a.$('#backup-due'), '按了之後不再提醒');
+    const b = await boot({ 'prh.cases.v1': twoCases, 'prh.settings.v1': { backupMonth: nowMonth } });
+    assert(!b.$('#backup-due'), '這個月備份過就不提醒');
+  });
+  await test('加密備份：有隱私密碼時，備份文字裡找不到個資明文；備份後這個月不再提醒', async () => {
+    const a = await boot({ 'prh.cases.v1': twoCases, 'prh.settings.v1': { backupMonth: lastMonth } });
+    a.S().profile = { ...FAKE }; await a.w.__T.setPin('abc123');
+    a.S().profile.idNumber = 'A123456789'; await a.w.__T.persistProfile();
+    openMe(a, '備份與清除');
+    a.click('複製備份文字');
+    await a.until(() => a.clip.text.startsWith('{'));
+    for (const v of Object.values(FAKE)) assert(!a.clip.text.includes(v), '備份裡有明文：' + v);
+    eq(JSON.parse(a.clip.text).profileEnc.enc, 1);
+    await a.until(() => a.S().settings.backupMonth === nowMonth);
+  });
+  await test('備份 → 全部清除 → 還原：案件筆數一樣（2＝2）', async () => {
+    const a = await boot({ 'prh.cases.v1': twoCases });
+    openMe(a, '備份與清除');
+    a.click('複製備份文字');
+    await a.until(() => a.clip.text.startsWith('{'));
+    const backup = a.clip.text;
+    a.click('清除這支手機上的所有資料'); a.click('再按一次確定清除');
+    await a.until(() => a.S().cases.length === 0 && a.w.localStorage.getItem('prh.cases.v1') === null);
+    openMe(a, '備份與清除');
+    a.$('#restore-text').value = backup; a.click('還原');
+    eq(a.$('#restore-status').textContent, '已還原。');
+    eq(a.S().cases.length, 2);
+    eq(JSON.parse(a.w.localStorage.getItem('prh.cases.v1')).length, 2);
+  });
+
   /* ---------- T17 解鎖欄可貼上 ---------- */
   await test('解鎖欄可貼上：允許 iPhone 密碼自動填入（current-password），貼上不會被擋', async () => {
     const a = await boot({});

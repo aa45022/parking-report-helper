@@ -985,7 +985,17 @@ async function openCase(id) {
 }
 
 /* ================= 首頁 ================= */
+/* 每月備份提醒：有案件、這個月還沒備份、也沒按「這個月先不要」時，首頁提醒一次 */
+const thisMonth = () => todayTaipei().slice(0, 7);
+const backupDue = () => S.cases.length > 0 && S.settings.backupMonth !== thisMonth() && S.settings.backupSnooze !== thisMonth();
+function markBackedUp() { S.settings.backupMonth = thisMonth(); saveSettings(); }
+function backupReminder() {
+  return el('div', { class: 'card', id: 'backup-due' }, note('warn', '該備份了（每月一次）', 'iPhone 有時會清掉網頁資料。把案件和設定存成一個備份檔，大約 1 分鐘。' + (S.lock ? '個人資料在備份裡也是加密的。' : '你沒有設隱私密碼，備份檔裡的個人資料不會加密，請小心保存。'),
+    el('div', { class: 'row' }, el('button', { class: 'btn small primary', type: 'button', onclick: () => go('me', { sub: 'backup' }) }, '去備份'),
+      el('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.settings.backupSnooze = thisMonth(); saveSettings(); render(); } }, '這個月先不要'))));
+}
 function renderHome(v) {
+  if (backupDue()) v.append(backupReminder());
   const setupDone = profileReady() && S.settings.autofillReady && (S.lock || !CRYPTO_OK) && (S.settings.locPasteOk || S.settings.libGpsOk);
   if (!setupDone) {
     const item = (on, title, sub, btnText, fn) => el('div', { class: 'setup' }, el('span', { class: 'dot' + (on ? ' on' : '') }, on ? icon('check', 14, 3) : null), el('div', {}, el('div', { text: title }), el('div', { class: 'hint', text: sub })), on ? null : el('button', { class: 'btn small', type: 'button', onclick: fn }, btnText));
@@ -2321,7 +2331,7 @@ function meBackup(v) {
   v.append(el('div', { class: 'card' }, el('h3', { text: '備份' }),
     el('p', { class: 'hint', text: 'iPhone 有時會清掉網頁資料，建議定期備份。備份檔不含照片；照片請到「照片存放」另外存到雲端。' }),
     S.lock ? note('ok', '備份裡的個人資料是加密的', '還原後要用同一個隱私密碼解鎖。') : note('warn', '備份裡的個人資料沒有加密', '請小心保存備份檔。設定隱私密碼後，備份裡的個人資料也會加密。'),
-    el('div', { class: 'toolrow' }, el('button', { class: 'btn primary', type: 'button', onclick: () => saveFile(`違停檢舉備份_${todayTaipei()}.json`, data()) }, '存成備份檔'), el('button', { class: 'btn', type: 'button', onclick: e => copyText(data(), e.currentTarget) }, '複製備份文字'))),
+    el('div', { class: 'toolrow' }, el('button', { class: 'btn primary', type: 'button', onclick: async () => { if (await saveFile(`違停檢舉備份_${todayTaipei()}.json`, data())) markBackedUp(); } }, '存成備份檔'), el('button', { class: 'btn', type: 'button', onclick: async e => { if (await copyText(data(), e.currentTarget)) markBackedUp(); } }, '複製備份文字'))),
     el('div', { class: 'card' }, el('h3', { text: '從備份還原' }), el('div', { class: 'field' }, ta),
       el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => {
         const st = $('#restore-status');
