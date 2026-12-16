@@ -31,10 +31,14 @@ const FAKE = { name: '王小明', idNumber: 'A123456789', phone: '0912345678', e
     try { await openProfile(blob, 'wrong1'); } catch (e) { failed = true; }
     assert(failed, '錯的密碼竟然解開了');
   });
-  await test('每次加密都用新的隨機 IV（連續 20 次都不同）', async () => {
+  await test('IV 不重複：連續 100 次加密，IV（每次加密用的一次性隨機數）全部不同，而且都是 12 位元組', async () => {
     const ivs = new Set();
-    for (let i = 0; i < 20; i++) ivs.add((await sealProfileData(FAKE, key, salt, true)).iv);
-    eq(ivs.size, 20);
+    for (let i = 0; i < 100; i++) {
+      const b = await sealProfileData(FAKE, key, salt, true);
+      eq(Buffer.from(b.iv, 'base64').length, 12, 'IV 長度');
+      ivs.add(b.iv);
+    }
+    eq(ivs.size, 100);
   });
   await test('加密程式不做任何網路連線', () => {
     const src = fs.readFileSync(path.join(PROTO, 'lib', 'crypto.js'), 'utf8');

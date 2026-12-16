@@ -799,7 +799,8 @@ async function unlockProfile(pin) {
   const r = await openProfile(S.lock.blob, pin);
   S.profile = { ...emptyProfile(), ...r.profile }; S.lock.key = r.key; S.lock.salt = r.salt; S.unlocked = true;
 }
-function lockNow() { if (!S.lock) return; S.profile = emptyProfile(); S.lock.key = null; S.unlocked = false; }
+/* 上鎖：清掉記憶體裡的金鑰、個資與「這一件的身分證字號」，只留下加密後的內容 */
+function lockNow() { if (!S.lock) return; S.profile = emptyProfile(); S.lock.key = null; S.unlocked = false; S.tempId = {}; }
 async function setPin(pin) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   S.lock = { blob: null, key: await deriveKey(pin, salt), salt };
@@ -954,7 +955,7 @@ function render() {
 }
 function toStep(n) { S.focus = false; S.step = n; S.ui.photo = null; render(); window.scrollTo(0, 0); }
 function startNew() {
-  S.cur = newCase(); S.files = {}; S.isSample = false; S.timer = { start: null, fired: false };
+  S.cur = newCase(); S.files = {}; S.isSample = false; S.timer = { start: null, fired: false }; S.tempId = {};
   S.ui = { open: {}, photo: null, camRole: null, busy: '' }; S.aiMsg = ''; S.aiErr = false;
   go('report', { step: 1 });
 }

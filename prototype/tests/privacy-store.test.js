@@ -62,6 +62,53 @@ const openMe = (a, label) => { a.$$('.tabbar button')[3].click(); if (label) a.$
     eq(JSON.parse(a.w.localStorage.getItem('prh.profile.v1')).name, '王小明');
   });
 
+  /* ---------- T13 上鎖清除 ---------- */
+  await test('上鎖清除：按「立即上鎖」後，記憶體裡的金鑰、個資、這一件的身分證字號都清空，畫面回到解鎖頁', async () => {
+    const a = await boot({});
+    a.S().profile = { ...FAKE };
+    await a.w.__T.setPin('abc123');
+    a.S().tempId[a.S().cur.id] = 'A123456789';
+    openMe(a, '個人資料');
+    assert(!!a.$('#p-name') && a.$('#p-name').value === '王小明', '解鎖時看得到');
+    a.w.__T.lockNow(); a.w.__T.render();
+    eq(a.S().lock.key, null, '金鑰');
+    eq(a.S().profile, { name: '', idNumber: '', phone: '', email: '', address: '' }, '個資');
+    eq(a.S().tempId, {}, '這一件的身分證字號');
+    assert(!a.$('#p-name') && !!a.$('#unlock-pin'), '應回到解鎖頁');
+    assert(!a.w.document.body.innerHTML.includes('王小明'), '畫面上不該留著個資');
+    eq(JSON.parse(a.w.localStorage.getItem('prh.profile.v1')).enc, 1, '手機裡還是加密的內容');
+  });
+
+  await test('自動上鎖：上鎖時間設最短（5 分鐘），離開 6 分鐘再回來就上鎖並清空；離開 4 分鐘不會', async () => {
+    const a = await boot({});
+    const W = a.w, realNow = W.Date.now;
+    a.S().profile = { ...FAKE };
+    await a.w.__T.setPin('abc123');
+    openMe(a, '隱私說明');
+    const sel = a.$('#lock-min');
+    eq([...sel.options].map(o => o.value), ['5', '30', '0'], '上鎖時間可以調');
+    sel.value = '5'; sel.dispatchEvent(new W.Event('change'));
+    eq(a.S().settings.autoLockMin, 5);
+    let hidden = false;
+    Object.defineProperty(W.document, 'hidden', { configurable: true, get: () => hidden });
+    const away = min => { const t0 = realNow(); hidden = true; W.document.dispatchEvent(new W.Event('visibilitychange')); W.Date.now = () => t0 + min * 60000; hidden = false; W.document.dispatchEvent(new W.Event('visibilitychange')); W.Date.now = realNow; };
+    away(4);
+    eq(a.S().unlocked, true, '4 分鐘還不該上鎖');
+    away(6);
+    eq([a.S().unlocked, a.S().lock.key, a.S().profile.name], [false, null, ''], '6 分鐘後要上鎖並清空');
+    assert(!!a.$('#unlock-pin'), '回到解鎖頁');
+  });
+
+  await test('上鎖後輸入正確密碼可以解開，資料回來', async () => {
+    const a = await boot({});
+    a.S().profile = { ...FAKE };
+    await a.w.__T.setPin('abc123');
+    a.w.__T.lockNow(); openMe(a, '個人資料');
+    a.$('#unlock-pin').value = 'abc123'; a.click('解鎖');
+    await a.until(() => a.S().unlocked, 20000);
+    eq(a.S().profile.name, '王小明');
+  });
+
   finish();
   process.exit(process.exitCode || 0);
 })();
