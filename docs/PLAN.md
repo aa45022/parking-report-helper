@@ -7,6 +7,8 @@
 | 範圍 | 第一階段先做臺北市和桃園市，架構預留擴充到全台 22 縣市 |
 | 研究依據 | [`docs/RESEARCH.md`](RESEARCH.md)，裡面有完整來源與查證狀態 |
 
+> **2026-12-16 起，最新規劃以 [`docs/planning/`](planning/README.md) 為準。** 本文件保留作為最初的設計紀錄；其中使用 Cloudflare、PWA、monorepo 等不再採用的部分，見 `docs/planning/steps/S14-final-plan.md` 的「標示已被取代」任務。
+
 ---
 
 ## 目錄
@@ -322,7 +324,7 @@ flowchart LR
 |---|---|
 | `GET /v1/geo/reverse?lat=&lng=` | 座標轉地址：國土測繪中心查行政區，自建路口表查路名和路口；結果短暫快取 |
 | `GET /v1/jurisdictions` | 回傳縣市規格檔（有版本號）。官網改版時更新這份檔案，**不用重新發布 App** |
-| `POST /v1/plate/fallback` | 選用功能：車牌裁切圖交給 Claude Haiku 辨識。有防機器人驗證（Turnstile）和每日上限 |
+| `POST /v1/plate/fallback` | 選用功能：車牌裁切圖交給 Claude API 的小型模型辨識。有防機器人驗證（Turnstile）和每日上限 |
 | `GET /v1/health` | 健康檢查 |
 
 ### 6.4 資料處理流程（GitHub Actions 定期執行）
@@ -428,7 +430,7 @@ parking-report-helper/
  → ④ 依台灣車牌規則校正（例如 O→0、I→1，新式車牌英文不會出現 I、O）
  → ⑤ 前 3 個候選加上可信度
  → ⑥ 可信度低於門檻時：
-      • 如果使用者有開啟，就把「裁切後的車牌小圖」交給 Claude Haiku（每張約 0.005 元台幣）
+      • 如果使用者有開啟，就把「裁切後的車牌小圖」交給 Claude API 的小型模型（每張約 0.005 元台幣）
       • 否則請使用者自己輸入
  → ⑦ 使用者確認（必要步驟）
 ```

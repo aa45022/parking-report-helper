@@ -1,6 +1,7 @@
 # 專案說明（給 AI 協作者）
 
-- 這是台灣「人行道／斑馬線違停」檢舉輔助系統。規劃見 `docs/PLAN.md`，研究與來源見 `docs/RESEARCH.md`。
+- 這是台灣「人行道／斑馬線違停」檢舉輔助系統。最新規劃見 `docs/planning/`（最終規劃在 `docs/planning/steps/S14-final-plan.md`，開工前先處理 `docs/planning/data/reviews/ADV-3.json` 的「M1 開始時處理事項」）；最初的設計見 `docs/PLAN.md`，研究與來源見 `docs/RESEARCH.md`。
+- 修改 `docs/planning/` 後要執行 `node scripts/verify-planning.mjs`，全部通過才能提交。
 - 與使用者溝通一律用**繁體中文（台灣用語）**，說明要一步一步、避免術語；必要的術語要附白話解釋。
 - 不可違反的原則：
   - 系統絕不代送檢舉、不填驗證碼、不自動點 Email 認證連結、不自動按送出。

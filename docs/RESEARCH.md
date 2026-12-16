@@ -190,7 +190,7 @@
 | 瀏覽器端 ONNX：YOLOv9-t 偵測（open-image-models）加 fast-plate-ocr（MIT） | 免費，模型約 11–13MB，影像不離開手機 | **主方案**。但訓練資料**不含台灣車牌**，要實測，可能需要再訓練 |
 | iOS 捷徑「從影像擷取文字」（Live Text） | 免費，在裝置上執行 | 捷徑路線可以用 |
 | Apple Vision（原生 App） | 免費 | 原生 App 階段使用 |
-| Claude Haiku 5.5 API | 每張約 US$0.00015 | 備援。**只送車牌的裁切圖** |
+| Claude API（小型模型） | 每張約 US$0.00015 | 備援。**只送車牌的裁切圖** |
 | Gemini 免費層 | 免費 | ❌ 不建議用在公開服務：免費層的資料可能被拿去訓練 |
 | Ultralytics YOLO | 免費 | ❌ AGPL 授權，不適合 |
 
