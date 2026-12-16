@@ -381,7 +381,7 @@ ol.steps li .row { margin-top: 6px; }
 <header class="top">
   <div class="wrap">
     <div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M12 7.5l-3 4.5 2.5 1L10 21"/><path d="M12 7.5l2.5 3.5 3 1"/><path d="M11.5 13l3 3 .5 5"/></svg></div>
-    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.8.0</span></div>
+    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.9.0</span></div>
     <button class="iconbtn" id="lock-btn" type="button" hidden aria-label="立即上鎖個人資料"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="zebra" aria-hidden="true"></div>
@@ -414,7 +414,7 @@ ol.steps li .row { margin-top: 6px; }
 /* ================= 拆出去的程式檔（prototype/lib/） ================= */
 if (!window.PRH || !PRH.makeZip) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">程式檔沒有載入完成，請重新整理頁面。</p>'); throw new Error('prototype/lib 載入失敗'); }
 /* 版本號：和 README、CHANGELOG.md（發布紀錄）一致，npm test 會檢查 */
-const APP_VERSION = 'v0.8.0', APP_RELEASED = '2026-12-16';
+const APP_VERSION = 'v0.9.0', APP_RELEASED = '2026-12-16';
 const { addDays, dayDiff, fmtDate, shortDate, minutesBetween, checkId, normPlate, checkPlate, plateKey, splitPlate, distM, COUNTIES, parsePasted, openProfile, deriveKey, makeZip } = PRH;
 
 /* ================= 基本工具 ================= */
