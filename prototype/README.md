@@ -2,7 +2,7 @@
 
 - 網址：https://claude.ai/artifact/1etj4kg6yARfBafwF58MDA （只有擁有者看得到）
 - 用手機登入 Claude 後打開網址即可使用。
-- 目前版本：v0.3.4（三種外觀可切換、App 內拍照、照片存在 App 並可一鍵存到雲端、自動上鎖時間可調、照片定位檢查、相簿定位提醒、一鍵定位捷徑、門牌讀地址）
+- 目前版本：v0.3.5（三種外觀可切換、App 內拍照、照片存在 App 並可一鍵存到雲端、自動上鎖時間可調、照片定位檢查、相簿定位提醒、一鍵定位捷徑、門牌讀地址；v0.3.5 把計算程式拆成獨立檔並補上自動測試）。每一版的變更見 [../CHANGELOG.md](../CHANGELOG.md)。
 
 ## 檔案
 
@@ -14,7 +14,13 @@
 | `data/violations.json` | 可檢舉判斷規則、罰鍰、證據要求 |
 | `data/autofill.json` | 自動填表用的欄位標籤對照 |
 | `data/taiwan_towns.geojson` | 鄉鎮市區界線（內政部國土測繪中心 1140318 版，簡化版；取自 iroowu/traffic-violation-reporter，MIT），用來從 GPS 離線判斷縣市與行政區 |
-| `tests/autofill.test.js` | 自動填表程式的測試（`npm install && npm test`） |
+| `lib/dates.js` | 日期計算與 7 天期限（違規當天算第 1 天） |
+| `lib/rules.js` | 可檢舉判斷（依車種、位置、駕駛在不在，對照 `data/violations.json`） |
+| `lib/crypto.js` | 個人資料加密存取（PBKDF2-SHA256 60 萬次、AES-GCM；不做網路連線） |
+| `lib/location.js` | 位置文字解析（捷徑、Apple 地圖、地址）與座標判斷縣市、區 |
+| `lib/report.js` | 身分證與車牌檢查、違規事實說明、官方網站欄位與自動填表資料 |
+| `lib/photos.js` | 照片刪除時機、匯出檔名、ZIP |
+| `tests/` | 自動測試（`npm install && npm test`），見下方「測試」 |
 
 ## Artifact 權限
 
@@ -36,10 +42,13 @@
 
 ## 測試
 
-- 自動填表：`npm install && npm test`。
-- 整個 App 的流程測試目前在開發環境用 jsdom 跑（相機、相簿、照片資料庫、壓縮檔、加密、自動上鎖），尚未放進 repo。
+- 在電腦上執行 `npm install && npm test`，一次跑完 9 類檢查，最後一行列出所有類別與結果：
+  可檢舉判斷、7 天期限、加密存取、照片刪除、位置文字解析、檢舉單欄位、自動填表、App 完整流程、版本號三處一致。
+- 「App 完整流程」用 jsdom（在電腦上模擬瀏覽器的工具）啟動整個 App，從拍照、回答問題、確認檢舉單、送出、記錄結果，一路走到「我的」各頁。
+- 測試只用假資料（王小明、A123456789）；`tests/fixtures/` 的照片是程式產生的測試圖，不是真實照片。
+- 發布 Artifact 時，`files` 要帶上 `data/*`、`autofill.js` 和 `lib/*.js`（6 個檔）。
 
-## 已知限制（v0.3）
+## 已知限制（v0.3.5）
 
 - App 相機拍的照片不含 GPS，地點要用常用地點、Claude 讀路名牌、貼上地圖位置或自己輸入。照片沒有定位時，App 會判斷原因（App 相機拍的／照片沒有拍攝資訊／有時間但沒有位置）並列出調整方法；「我的 → 照片定位檢查」可以逐張檢查，複製的結果不含座標。
 - 從相簿選照片時打開「選項 → 位置」就能帶出定位（2026-10-17 在 Claude iOS App 實測可用）。App 在第一次成功之前，首頁和拍照步驟會一直提醒。

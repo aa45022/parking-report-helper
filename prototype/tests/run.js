@@ -11,6 +11,7 @@ const CATEGORIES = [
   ['檢舉單欄位', 'report.test.js'],
   ['自動填表', 'autofill.test.js'],
   ['App 完整流程', 'app-flow.test.js'],
+  ['版本號三處一致', 'version.test.js'],
 ];
 
 const failed = [];
