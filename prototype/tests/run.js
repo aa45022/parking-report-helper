@@ -1,4 +1,5 @@
-/* 一次跑完全部測試（npm test）。每一類各自執行，最後一行列出所有類別與結果。 */
+/* 一次跑完全部測試（npm test）。每一類各自執行，最後一行列出所有類別與結果。
+ * npm test -- --self-check：故意在記憶體裡塞入假的電話欄位，確認「不可違反原則」檢查會失敗。 */
 const { spawnSync } = require('child_process');
 const path = require('path');
 
@@ -12,13 +13,14 @@ const CATEGORIES = [
   ['自動填表', 'autofill.test.js'],
   ['App 完整流程', 'app-flow.test.js'],
   ['版本號三處一致', 'version.test.js'],
+  ['不可違反原則', 'principles.test.js'],
 ];
 
 const failed = [];
 let total = 0;
 for (const [name, file] of CATEGORIES) {
   console.log(`\n【${name}】${file}`);
-  const r = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [path.join(__dirname, file), ...process.argv.slice(2)], { encoding: 'utf8' });
   const out = (r.stdout || '') + (r.stderr || '');
   process.stdout.write(out);
   const pass = (out.match(/✓/g) || []).length, fail = (out.match(/✗/g) || []).length;

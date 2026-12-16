@@ -59,7 +59,7 @@ function bootApp() {
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async t => { clip.text = t; } } });
   w.addEventListener('error', e => errors.push('window error: ' + e.message));
   for (const l of libs) w.eval(fs.readFileSync(path.join(PROTO, l), 'utf8'));
-  w.eval(inline + '\nwindow.__T = { S, go, PhotoDB, loadSample, render };');
+  w.eval(inline + '\nwindow.__T = { S, go, PhotoDB, loadSample, render, runAi, writeLetter, persistProfile, lockNow, setPin, store, K };');
   const counts = { cam: 0, lib: 0 };
   w.document.querySelector('#cam-input').click = () => { counts.cam++; };
   w.document.querySelector('#lib-input').click = () => { counts.lib++; };
