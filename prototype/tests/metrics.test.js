@@ -48,7 +48,7 @@ const T0 = Date.parse('2026-12-16T10:00:00+08:00'), s = n => T0 + n * 1000;
     county_text: '臺北市', town_text: '信義區', road_text: '市府路', house_number_text: '1號', evidence: {}, retake: [] };
   /* times：開始判讀、判讀完成、確認地點、按「下一步：送出」各是第幾秒 */
   async function flow(times, photo = 'gps.jpg', ai = AI) {
-    const a = bootApp();
+    const a = bootApp({ now: Date.parse('2026-10-18T09:00:00+08:00') });
     await a.until(() => /我看到違停/.test(a.text()) && a.S().data.channels);
     let now = T0; a.w.Date.now = () => now;
     const fake = async () => ({ text: '' });
@@ -56,6 +56,7 @@ const T0 = Date.parse('2026-12-16T10:00:00+08:00'), s = n => T0 + n * 1000;
     a.S().sample = fake; a.S().sampleImgMax = 4;
     a.click('我看到違停', '.cta-btn');
     await a.pick('#cam-input', [a.file(photo, 'image.jpg')]);
+    await a.pick('#lib-input', [a.file('stripped.jpg', 'b.jpg')]);  // 停車至少 2 張照片（從相簿加，不算點擊）
     now = T0 + times.step3 * 1000; a.click('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     a.setNow = t => { now = T0 + t * 1000; };
@@ -80,6 +81,8 @@ const T0 = Date.parse('2026-12-16T10:00:00+08:00'), s = n => T0 + n * 1000;
   });
   await test('App 裡：送出流程 6 分鐘、驗證碼與認證信 2 分鐘 → 送出流程 4 分鐘，達標（紀錄頁看得到）', async () => {
     const a = await flow({ step3: 30, aiEnd: 60, loc: 70, confirm: 80 });
+    a.S().profile = { name: '王小明', idNumber: '', phone: '0912345678', email: 'wang@example.com', address: '臺北市信義區市府路1號' };
+    a.S().tempId[a.S().cur.id] = 'A123456789'; a.w.__T.render();
     a.setNow(200); a.click('複製自動填表資料');
     a.type('#s-verify', '2');
     a.setNow(200 + 360); a.click('我已經送出了');

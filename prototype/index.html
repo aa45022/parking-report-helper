@@ -376,6 +376,7 @@ ol.steps li .row { margin-top: 6px; }
 <script src="lib/report.js"></script>
 <script src="lib/photos.js"></script>
 <script src="lib/metrics.js"></script>
+<script src="lib/outcomes.js"></script>
 <script>
 'use strict';
 
@@ -636,7 +637,8 @@ function duplicateWarning(c = S.cur) {
   for (const x of plateHistory(c)) {
     if (!x.form.date || !x.form.time) continue;
     const diff = Math.abs(Date.parse(`${x.form.date}T${x.form.time}:00`) - here) / 60000;
-    if (diff < 6) return `你 ${shortDate(x.form.date)} ${x.form.time} 已經檢舉過這台車。6 分鐘內、沒經過路口的違規只算一次，重複檢舉會不予舉發。`;
+    if (diff < 6 && (!x.form.road || !f.road || x.form.road === f.road)) return `你 ${shortDate(x.form.date)} ${x.form.time} 已經在同一路段檢舉過這台車。6 分鐘內、沒經過路口的違規只算一次，重複檢舉會不予舉發。`;
+    if (x.status === 'submitted' && x.form.date === f.date && x.form.road && x.form.road === f.road && !c.dupOk) return { kind: 'submitted', text: `這件看起來已送出過：${shortDate(x.form.date)} 在${x.form.road}已送出同一台車${x.submission && x.submission.caseNumber ? '（案件編號 ' + x.submission.caseNumber + '）' : ''}。同一次違規重複檢舉會不予舉發。` };
     if (x.form.date === f.date && x.form.road && x.form.road === f.road) return `你今天已經在${x.form.road}檢舉過這台車。如果是同一次違規，重複檢舉會不予舉發。`;
   }
   return null;
@@ -1503,6 +1505,8 @@ function paintAi() {
 }
 const ROWS = [['plate', '車牌'], ['vehicle', '車輛'], ['place', '地點'], ['time', '時間'], ['rule', '違規'], ['desc', '說明']];
 /* 拍照優先時，第 3 步上方顯示「能不能檢舉」：判斷中、看不出來的問題（點一下回答）、或不能檢舉 */
+/* 檢舉單能不能產生：超過 7 天、停車少於 2 張照片就不行；臨時停車沒有相隔 3 分鐘的兩張只提醒 */
+function caseChecksFor(c) { return PRH.caseChecks({ state: verdict(c).state, daysLeft: daysLeft(c), photos: c.photos, isSample: S.isSample }); }
 function verdictBox(c) {
   const vd = verdict(c);
   if (vd.state === 'no') return el('div', { class: 'stack' }, el('div', { class: 'verdict no' }, el('span', { class: 'vic' }, icon('x', 26, 3)), el('b', { text: '這種情況不能由民眾檢舉' }), el('p', { text: vd.text })),
@@ -1520,6 +1524,9 @@ function step3(v) {
   v.append(el('div', { id: 'ai-box', class: 'stack' }));
   const J = jurOf(), c = S.cur;
   const vb = verdictBox(c); if (vb) v.append(vb);
+  const chk = caseChecksFor(c);
+  if (chk.block.length) v.append(note('no', '還不能產生檢舉單', ...chk.block));
+  if (chk.warn.length) v.append(note('warn', '證據可能不夠', ...chk.warn));
   v.append(el('div', { class: 'ticket' },
     el('div', { class: 'head' }, el('b', { text: '檢舉單' }), el('span', { id: 't-agency', text: J ? J.agency : c.form.county ? `${c.form.county}警察局` : '依地點選警察局' })),
     el('div', { class: 'body' }, el('div', { id: 't-warn', class: 'stack' }), ...ROWS.map(([k, label]) => trow(k, label))),
@@ -1527,7 +1534,7 @@ function step3(v) {
     el('div', { class: 'body' }, el('b', { text: '證據' }), el('div', { id: 't-ev', class: 'evchips' }), el('div', { id: 't-deadline', class: 'stack' }))));
   v.append(actionbar(
     el('button', { class: 'btn', type: 'button', onclick: () => toStep(2) }, icon('back', 18), '拍照'),
-    el('button', { class: 'btn primary', type: 'button', disabled: !reportable(c), onclick: () => { const m = c.metrics; if (m && m.start && !m.confirm) m.confirm = Date.now(); save(); toStep(4); } }, '下一步：送出', icon('arrow', 18))));
+    el('button', { class: 'btn primary', type: 'button', disabled: !reportable(c) || chk.block.length > 0, onclick: () => { const m = c.metrics; if (m && m.start && !m.confirm) m.confirm = Date.now(); save(); toStep(4); } }, '下一步：送出', icon('arrow', 18))));
   paintAi();
   refreshTicket();
 }
@@ -1636,7 +1643,11 @@ function refreshTicket() {
     w.replaceChildren();
     const miss = [!f.plate && '車牌', !f.county && '縣市', !f.road && '路段', !f.date && '日期', !f.time && '時間'].filter(Boolean);
     if (miss.length) w.append(note('warn', `還缺：${miss.join('、')}`, '點右邊的鉛筆補上。'));
-    const dup = duplicateWarning(); if (dup) w.append(note('no', '可能重複檢舉', dup));
+    const dup = duplicateWarning();
+    if (dup && dup.kind === 'submitted') w.append(el('div', { id: 'dup-submitted' }, note('no', '這件看起來已送出過', dup.text, el('div', { class: 'row' },
+      el('button', { class: 'btn small', type: 'button', onclick: () => { S.cur.dupOk = true; save(); refreshTicket(); } }, '不是同一次，仍要建立'),
+      el('button', { class: 'btn small danger', type: 'button', onclick: async () => { const c = S.cur; await forgetPhotos(c); S.cases = S.cases.filter(x => x.id !== c.id); persistCases(); S.cur = newCase(); toast('已刪除這一件'); go('home'); } }, '刪除這一件')))));
+    else if (dup) w.append(note('no', '可能重複檢舉', dup));
     const h = plateHistory(); if (h.length) w.append(note('warn', `這台車你檢舉過 ${h.length} 次`, h.slice(0, 5).map(x => `${shortDate(x.form.date)} ${x.form.road || x.form.town || ''}`).join('、')));
   }
   // 地點建議、地圖、行政區
@@ -1762,6 +1773,9 @@ function step4(v) {
   if (S.lock && !S.unlocked) { v.append(unlockCard(), back()); return; }
   if (S.focus) { focusMode(v); return; }
   const J = jurOf(), url = J ? J.url : S.data.jur.others[f.county];
+  const nine = PRH.missingNine({ ...S.profile, idNumber: caseIdNumber() }, f, fieldValue('case.violationLabel') || (ruleOf() || {}).name || '');
+  if (nine.miss.length) v.append(el('div', { id: 'nine-missing' }, note('no', `缺少：${nine.miss.join('、')}`, '這 9 項是實名檢舉一定要有的資料，補齊才能產生要送出的資料。')));
+  if (nine.emailMissing) v.append(note('info', '官方網站需要 Email', '這不在 9 項實名資料裡，但多數縣市要用 Email 認證，請到「我的 → 個人資料」填寫。'));
   if (!profileReady()) v.append(note('warn', '個人資料還沒填完整', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'profile' }) }, '去填個人資料'))));
   v.append(el('div', { class: 'card' }, el('h3', { text: J ? J.agency : `${f.county}警察局` }),
     J ? el('p', { class: 'hint', text: J.auth_summary }) : el('p', { class: 'hint', text: `${f.county}的欄位還沒整理，自動填表會依欄位名稱盡量比對。` }),
@@ -1776,7 +1790,7 @@ function step4(v) {
   let n = 0;
   const steps = el('div', { class: 'card', id: 'submit-steps' }, el('h3', { text: '照著做，5 分鐘送出' }),
     J ? null : note('info', `${f.county}還沒有逐欄規格`, `這個縣市不提供自動填表（官方網站的欄位還沒確認，不假裝支援）。請用下面的「一欄一欄複製」，最晚 ${f.date ? fmtDate(addDays(f.date, 6)) : '（先填違規日期）'} 24:00 前送出。`),
-    !J ? null : step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
+    !J ? null : step(++n, '複製自動填表資料', el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', disabled: nine.miss.length > 0, onclick: e => copyText(autofillPayload(), e.currentTarget) }, icon('copy', 18), '複製自動填表資料')),
       bookmarkOld() ? note('warn', '書籤有新版本', '新版會在填好後自動清除剪貼簿。請到「自動填表設定」重新複製一次程式碼，貼到原本的書籤。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '去更新書籤'))) : null,
       S.settings.autofillReady ? null : note('warn', '還沒設定書籤', '只要設定一次。', el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('me', { sub: 'autofill' }) }, '一步一步設定')))),
     photos.length ? step(++n, '把照片存到「檔案」',
@@ -1941,11 +1955,7 @@ function fillRecList(list) {
   if (!S.cases.length) { list.append(el('div', { class: 'li' }, el('div', { class: 't' }, el('b', { text: '還沒有案件' }), el('span', { class: 'place', text: '拍照或填車牌後，案件會自動存在這裡。' })), el('button', { class: 'btn small primary', type: 'button', onclick: () => { startNew(); openCamera('overview'); } }, '我看到違停'))); return; }
   if (!rows.length) { list.append(el('div', { class: 'li' }, el('span', { class: 'hint', text: '沒有符合的案件。' }))); return; }
   for (const c of rows) {
-    const resultSel = c.status === 'submitted' ? el('select', { 'aria-label': '處理結果', onchange: e => {
-      c.result = e.target.value; persistCases();
-      if (c.result && S.settings.photoRetention === 'result' && c.photos.some(p => p.stored)) { forgetPhotos(c); persistCases(); toast('已記錄，App 裡的照片已依設定刪除'); }
-      render();
-    } }, el('option', { value: '' }, '處理結果：等待中'), ...[['cited', '已舉發'], ['warned', '勸導'], ['not_cited', '不舉發']].map(([k, t]) => el('option', { value: k, selected: c.result === k }, t))) : null;
+    const resultSel = c.status === 'submitted' ? recordResult(c) : null;
     const del = armed(el('button', { class: 'btn small danger', type: 'button' }, '刪除'), '刪除', '確定刪除？', async () => {
       await forgetPhotos(c); delete S.tempId[c.id]; S.cases = S.cases.filter(x => x.id !== c.id); persistCases(); if (S.cur.id === c.id) S.cur = newCase(); render();
     });
@@ -1983,11 +1993,36 @@ async function writeLetter(h, to, out) {
       el('p', { class: 'hint', text: '可以寄到里長的 Email、議員服務處，或各縣市政府的市長信箱、1999 陳情網站。' }));
   } catch (e) { out.replaceChildren(el('p', { class: 'hint', text: e && e.code === 'not_granted' ? '你沒有允許這個頁面使用 Claude。' : '撰寫失敗，請稍後再試。' })); }
 }
+/* 記錄處理結果：案件頁→「記錄結果」→點選結果→「完成」＝3 次點擊（SC7）；只記點擊次數 */
+const RESULT_LABEL = { cited: '已舉發', warned: '勸導', not_cited: '不舉發', '': '等待中' };
+function recordResult(c) {
+  const open = S.ui.rec && S.ui.rec.id === c.id;
+  if (!open) return el('div', { class: 'stack', style: 'gap:4px' },
+    el('button', { class: 'btn small', type: 'button', onclick: () => { S.ui.rec = { id: c.id, taps: 1, pick: c.result || '' }; render(); } }, c.result ? `結果：${RESULT_LABEL[c.result]}（改）` : '記錄結果'),
+    c.resultTaps != null ? el('small', { class: 'rtaps', text: `記錄結果點擊 ${c.resultTaps} 次，${PRH.recordTapsOk(c.resultTaps) ? '達標' : '未達標'}（目標 3 次內）` }) : null);
+  const R = S.ui.rec;
+  return el('div', { class: 'stack', id: 'rec-panel', style: 'gap:6px' },
+    el('div', { class: 'chips' }, ['cited', 'warned', 'not_cited', ''].map(k => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(R.pick === k), onclick: () => { R.pick = k; R.taps++; render(); } }, RESULT_LABEL[k]))),
+    el('button', { class: 'btn small primary', type: 'button', onclick: async () => {
+      R.taps++; c.result = R.pick; c.resultTaps = R.taps; S.ui.rec = null; persistCases();
+      if (c.result && S.settings.photoRetention === 'result' && c.photos.some(p => p.stored)) { await forgetPhotos(c); persistCases(); toast('已記錄，App 裡的照片已依設定刪除'); } else toast('已記錄');
+      render();
+    } }, '完成'));
+}
+/* 「我的」頁：成案率、7 天內送出率與月報（只有數字） */
+function statsCard() {
+  const r = PRH.caseRate(S.cases), s7 = PRH.sevenDayRate(S.cases), mk = todayTaipei().slice(0, 7);
+  return el('div', { class: 'card', id: 'me-stats' }, el('dl', { class: 'kv' },
+      el('dt', { text: '成案率' }), el('dd', { id: 'st-rate', text: r.pct == null ? '—（還沒有處理結果）' : `${r.pct}%（${r.cited}／${r.total}，目標 80%）` }),
+      el('dt', { text: '7 天內送出率' }), el('dd', { id: 'st-seven', text: s7.pct == null ? '—（還沒有送出）' : `${s7.pct}%（${s7.ok}／${s7.total}，目標 100%）` })),
+    el('p', { class: 'hint', text: '算法：成案率＝已舉發 ÷（已舉發＋勸導＋不舉發），等待中不算；7 天內送出率＝違規當天算第 1 天、第 7 天內送出的件數 ÷ 已送出件數。資料來源是你在「紀錄」記的處理結果，也可以匯出 CSV 自己重算。' }),
+    el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: e => copyText(PRH.monthlyReport(S.cases, mk, metricsOf), e.currentTarget) }, icon('copy', 16), `複製 ${mk} 月報（只有數字）`)));
+}
 async function exportCsv() {
-  const head = ['狀態', '處理結果', '違規日期', '違規時間', '縣市', '鄉鎮市區', '路段', '地點說明', '車牌', '車輛', '違規事實', '案件編號', '建立時間', 'App內秒數', '拍照秒數', '判讀秒數', '確認秒數', '點擊次數', '地點來源', '地點確認秒數', '送出流程分鐘數', '驗證碼與認證信分鐘數', '手動輸入項數'];
+  const head = ['狀態', '處理結果', '違規日期', '違規時間', '縣市', '鄉鎮市區', '路段', '地點說明', '車牌', '車輛', '違規事實', '案件編號', '建立時間', 'App內秒數', '拍照秒數', '判讀秒數', '確認秒數', '點擊次數', '地點來源', '地點確認秒數', '送出流程分鐘數', '驗證碼與認證信分鐘數', '手動輸入項數', '送出日期', '記錄結果點擊次數'];
   const st = { draft: '草稿', submitted: '已送出' }, rs = { cited: '已舉發', warned: '勸導', not_cited: '不舉發' };
   const esc = s => `"${String(s == null ? '' : s).replace(/"/g, '""')}"`;
-  const rows = S.cases.map(c => { const r = metricsOf(c); return [st[c.status] || c.status, rs[c.result] || '', c.form.date, c.form.time, c.form.county, c.form.town, c.form.road, c.form.detail, c.form.plate, c.form.vdesc, (ruleOf(c) || {}).name || '', c.submission.caseNumber, c.createdAt.slice(0, 10), r.appSec, r.photoSec, r.aiSec, r.confirmSec, r.taps, PRH.locSourceOf(c.form.locSource).label, r.locSec, r.submitMin, r.verifyMin, r.manual]; });
+  const rows = S.cases.map(c => { const r = metricsOf(c); return [st[c.status] || c.status, rs[c.result] || '', c.form.date, c.form.time, c.form.county, c.form.town, c.form.road, c.form.detail, c.form.plate, c.form.vdesc, (ruleOf(c) || {}).name || '', c.submission.caseNumber, c.createdAt.slice(0, 10), r.appSec, r.photoSec, r.aiSec, r.confirmSec, r.taps, PRH.locSourceOf(c.form.locSource).label, r.locSec, r.submitMin, r.verifyMin, r.manual, c.submission.submittedAt ? PRH.taipeiDate(c.submission.submittedAt) : '', c.resultTaps != null ? c.resultTaps : '']; });
   const csv = '﻿' + [head, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
   await saveFile(`違停檢舉紀錄_${todayTaipei()}.csv`, csv);
 }
@@ -2004,6 +2039,7 @@ const ME_ITEMS = [
   ['shortcut', 'pin', '一鍵定位捷徑', '用 iPhone「捷徑」取得現場位置和地址'],
   ['test', 'target', '照片定位檢查', '照片沒有定位？檢查原因和調整方法'],
   ['privacy', 'shield', '隱私說明與保護', '隱私密碼、自動上鎖、資料存在哪裡'],
+  ['formdiff', 'alert', '回報表單不一樣', '官方網站的欄位和 App 不同時，產生回報文字'],
   ['backup', 'archive', '備份與清除', '把資料存成檔案，或全部清除']
 ];
 function renderMe(v) {
@@ -2011,6 +2047,7 @@ function renderMe(v) {
     v.append(el('h2', { class: 'page-title', text: '我的' }),
       el('div', { class: 'card', id: 'me-status' }, el('dl', { class: 'kv' }, el('dt', { text: '個人資料保存狀態' }), el('dd', { id: 'st-profile', text: profileStatus() }),
         el('dt', { text: '儲存空間' }), el('dd', { id: 'st-storage', text: '計算中…' }))),
+      statsCard(),
       el('div', { class: 'menu' }, ME_ITEMS.map(([k, ic, t, s]) => el('button', { type: 'button', onclick: () => go('me', { sub: k }) },
       el('span', { class: 'mic' }, icon(ic, 20)), el('span', {}, t, el('small', { text: s })), el('span', { class: 'arrow' }, icon('next', 18))))),
       el('p', { class: 'hint', id: 'app-version', text: `違停檢舉助手 測試版 ${APP_VERSION}（${APP_RELEASED} 發布）` }));
@@ -2021,7 +2058,7 @@ function renderMe(v) {
   v.append(el('div', { class: 'flowhead' }, el('div', { class: 'top-line' },
     el('button', { class: 'iconbtn', type: 'button', 'aria-label': '返回「我的」', onclick: () => go('me', { sub: null }) }, icon('back')),
     el('div', { class: 'label' }, el('small', { text: '我的' }), el('b', { text: item ? item[2] : '' })))));
-  ({ profile: meProfile, skin: meSkin, photos: mePhotos, places: mePlaces, autofill: meAutofill, guide: meGuide, ask: meAsk, shortcut: meShortcut, test: meTest, privacy: mePrivacy, backup: meBackup })[S.sub](v);
+  ({ profile: meProfile, skin: meSkin, photos: mePhotos, places: mePlaces, autofill: meAutofill, guide: meGuide, ask: meAsk, shortcut: meShortcut, test: meTest, privacy: mePrivacy, formdiff: meFormDiff, backup: meBackup })[S.sub](v);
 }
 function meSkin(v) {
   const auto = el('input', { type: 'checkbox', id: 'skin-auto', checked: !S.settings.skin });
@@ -2369,6 +2406,21 @@ async function runTest(files, out, copyBtn) {
       el('tbody', {}, rows.map(r => el('tr', {}, el('td', { text: `第 ${r.n} 張` }), el('td', { text: r.takenAt ? r.takenAt.replace('T', ' ').slice(0, 16) + (r.timeSource === 'file' ? '（檔案時間）' : '') : '沒有' }), el('td', {}, el('span', { class: 'pill ' + r.kind, text: r.reason }))))))));
   testLines.push(`結果：${ok}/${rows.length} 張有定位`);
   copyBtn.hidden = false;
+}
+/* 回報「官方表單和 App 不一樣」：只收縣市、欄位名稱、描述；描述裡像身分證、手機、Email 的字會自動遮掉 */
+function scrubPersonal(t) {
+  return String(t || '').replace(/[A-Za-z][12]\d{8}/g, '［已遮掉］').replace(/09\d{2}-?\d{3}-?\d{3}/g, '［已遮掉］').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '［已遮掉］');
+}
+function formDiffText(county, fieldName, desc) {
+  return ['【官方表單和 App 不一樣】', `縣市：${county || '（未選）'}`, `欄位名稱：${scrubPersonal(fieldName) || '（未填）'}`, `描述：${scrubPersonal(desc) || '（未填）'}`, `App 版本：${APP_VERSION}`, `日期：${todayTaipei()}`].join('\n');
+}
+function meFormDiff(v) {
+  const sel = el('select', { id: 'fd-county' }, el('option', { value: '' }, '請選擇'), COUNTIES.map(x => el('option', { value: x, selected: x === S.cur.form.county }, x)));
+  const fn = el('input', { id: 'fd-field', type: 'text', autocomplete: 'off', placeholder: '例如：違規事實' });
+  const ds = el('textarea', { id: 'fd-desc', placeholder: '例如：下拉選單沒有「人行道」這個選項' });
+  v.append(el('div', { class: 'card' }, el('p', { class: 'hint', text: '官方網站的欄位名稱、選項或步驟和 App 不一樣時，在這裡寫下來，按「複製回報文字」貼給 AI 協作者。只寫縣市、欄位名稱和描述就好，不要寫任何個人資料（像身分證、電話、Email 的字會自動遮掉）。下一版會更新資料檔與查證日期。' }),
+    field('縣市', sel), field('欄位名稱', fn), el('div', { class: 'field' }, el('label', { for: 'fd-desc' }, '哪裡不一樣'), ds),
+    el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: e => copyText(formDiffText(sel.value, fn.value, ds.value), e.currentTarget) }, icon('copy', 18), '複製回報文字'))));
 }
 function meBackup(v) {
   const data = () => JSON.stringify({ app: 'parking-report-helper', version: 3, exportedAt: new Date().toISOString(),

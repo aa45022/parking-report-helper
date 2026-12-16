@@ -54,14 +54,16 @@ const caseOf = (createdDaysAgo, result = '') => ({ createdAt: new Date(NOW - cre
     eq(photoFilenameFor('車牌？', '', 0, 'p/ng', '2026-12-16'), 'PRH_20261216_1.png');
   });
   await test('App 匯出：中文、空格、特殊符號檔名的照片，存出來的檔名只剩英數，內容和原檔完全相同（雜湊值一樣）', async () => {
-    const a = bootApp();
+    const a = bootApp({ now: Date.parse('2026-10-18T09:00:00+08:00') });
     await a.until(() => /我看到違停/.test(a.text()));
     const orig = fs.readFileSync(path.join(PROTO, 'tests', 'fixtures', 'gps.jpg'));
     a.click('我看到違停', '.cta-btn');
     await a.pick('#cam-input', [a.file('gps.jpg', '違停 照片(1)!.jpg')]);
     a.click('汽車', '.tile'); a.click('斑馬線', '.tile'); a.click('沒人', '.tile');
     a.S().cur.form.plate = 'ABC-1234';
-    a.click('下一步：拍照'); a.click('下一步', '.actionbar button.dark'); a.click('下一步：送出');
+    a.click('下一步：拍照');
+    await a.pick('#lib-input', [a.file('stripped.jpg', 'b.jpg')]);  // 停車至少 2 張照片
+    a.click('下一步', '.actionbar button.dark'); a.click('下一步：送出');
     a.S().downloads = { saved: [], save: async ({ filename, data }) => { a.S().downloads.saved.push({ filename, data }); return { status: 'saved' }; } };
     a.$$('.bigstep .extras button')[0].click();
     await a.until(() => a.S().downloads.saved.length === 1);

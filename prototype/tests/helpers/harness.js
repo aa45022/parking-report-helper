@@ -59,6 +59,12 @@ function bootApp(opts = {}) {
   const clip = { text: '' };
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async t => { clip.text = t; } } });
   w.addEventListener('error', e => errors.push('window error: ' + e.message));
+  // opts.now：把「現在」固定在某個時間（毫秒），讓用固定照片日期的測試不會因為真實日期而超過 7 天期限
+  if (opts.now != null) {
+    const Real = w.Date, T = opts.now;
+    class FixedDate extends Real { constructor(...a) { if (a.length) super(...a); else super(T); } static now() { return T; } }
+    w.Date = FixedDate;
+  }
   for (const [k, v] of Object.entries(opts.seed || {})) w.localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
   for (const l of libs) w.eval(fs.readFileSync(path.join(PROTO, l), 'utf8'));
   w.eval(inline + '\nwindow.__T = { S, go, PhotoDB, loadSample, render, runAi, writeLetter, persistProfile, lockNow, setPin, store, K };');

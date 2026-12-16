@@ -3,7 +3,7 @@
 const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
 
 (async () => {
-  const app = bootApp();
+  const app = bootApp({ now: Date.parse('2026-10-18T09:00:00+08:00') });  // 固定在違規隔天，照片日期 2026-10-17 還在 7 天期限內
   const { w, $, $$, text, click, type, until, pick, file, S, clip, counts, errors } = app;
   await until(() => /我看到違停/.test(text()));
 
@@ -83,8 +83,9 @@ const { test, finish, assert, eq, bootApp } = require('./helpers/harness');
     click('我已經送出了');
     eq(S().cases[0].status, 'submitted');
     $$('.tabbar button')[2].click();
-    const sel = $('select[aria-label="處理結果"]'); sel.value = 'cited'; sel.dispatchEvent(new w.Event('change'));
+    click('記錄結果'); click('已舉發', '.chip'); click('完成');  // 3 次點擊（SC7）
     await until(() => S().cases[0].photos.every(p => !p.stored));
+    await until(() => text().includes('記錄結果點擊 3 次，達標'));
     await app.sleep(50);
     eq((await w.__T.PhotoDB.keys()).length, 0, '照片資料庫應清空');
   });

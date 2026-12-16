@@ -19,6 +19,7 @@ const CATEGORIES = [
   ['縣市官方管道', 'channels.test.js'],
   ['計時與達標', 'metrics.test.js'],
   ['欄位分類與補填', 'fields.test.js'],
+  ['成案率與檢舉單檢查', 'outcomes.test.js'],
 ];
 
 const failed = [];

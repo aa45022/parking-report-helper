@@ -6,7 +6,7 @@ const AI_OK = { photos: [{ index: 1, role: 'overview' }, { index: 2, role: 'plat
   vehicle_class: 'car', color: '白色', vehicle_desc: '自用小客車', location_type: 'crosswalk', driver_present: 'no', county_text: '', town_text: '', road_text: '市府路', house_number_text: '1號', evidence: {}, retake: [] };
 
 async function run(aiReply) {
-  const a = bootApp();
+  const a = bootApp({ now: Date.parse('2026-10-18T09:00:00+08:00') });
   await a.until(() => /我看到違停/.test(a.text()));
   const fake = async () => ({ text: '' });
   fake.json = async () => aiReply;
@@ -83,6 +83,7 @@ async function run(aiReply) {
 
   await test('Claude 看不出停在哪裡：只問「停在哪裡？」這一題，點一下就能繼續', async () => {
     const { a, tap } = await run({ ...AI_OK, location_type: 'unknown' });
+    await a.pick('#lib-input', [a.file('stripped.jpg', 'b.jpg')]);  // 停車至少 2 張照片
     tap('開始判讀', '.actionbar button.dark');
     await a.until(() => a.S().cur.ai && !a.S().aiCtl);
     assert(a.text().includes('Claude 看不出來，請點一下：停在哪裡？'), a.text().slice(0, 300));
