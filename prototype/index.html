@@ -381,7 +381,7 @@ ol.steps li .row { margin-top: 6px; }
 <header class="top">
   <div class="wrap">
     <div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M12 7.5l-3 4.5 2.5 1L10 21"/><path d="M12 7.5l2.5 3.5 3 1"/><path d="M11.5 13l3 3 .5 5"/></svg></div>
-    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.9.0</span></div>
+    <div class="brand"><b>違停檢舉助手</b><span>把人行道和斑馬線還給行人・測試版 v0.9.1</span></div>
     <button class="iconbtn" id="lock-btn" type="button" hidden aria-label="立即上鎖個人資料"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
   </div>
   <div class="zebra" aria-hidden="true"></div>
@@ -414,7 +414,7 @@ ol.steps li .row { margin-top: 6px; }
 /* ================= 拆出去的程式檔（prototype/lib/） ================= */
 if (!window.PRH || !PRH.makeZip) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">程式檔沒有載入完成，請重新整理頁面。</p>'); throw new Error('prototype/lib 載入失敗'); }
 /* 版本號：和 README、CHANGELOG.md（發布紀錄）一致，npm test 會檢查 */
-const APP_VERSION = 'v0.9.0', APP_RELEASED = '2026-12-16';
+const APP_VERSION = 'v0.9.1', APP_RELEASED = '2026-12-16';
 const { addDays, dayDiff, fmtDate, shortDate, minutesBetween, checkId, normPlate, checkPlate, plateKey, splitPlate, distM, COUNTIES, parsePasted, openProfile, deriveKey, makeZip } = PRH;
 
 /* ================= 基本工具 ================= */
@@ -1929,7 +1929,9 @@ function ownerStepsCard(county) {
   return el('div', { class: 'card', id: 'owner-steps' }, el('h3', { text: `${county}：每一件你還要自己做的事` }),
     el('ol', { class: 'steps' }, ch.steps.map(t => el('li', { text: STEP_WORDS[t] || t }))),
     el('dl', { class: 'kv' }, el('dt', { text: 'Email 認證' }), el('dd', { text: ch.email_verify }), el('dt', { text: '驗證碼' }), el('dd', { text: ch.challenge })),
-    ch.watermark_required ? note('warn', '這個縣市要照片畫面上看得到時間', '這個 App 拍的照片沒有壓時間。請用拍攝當下就會在畫面壓上時間的相機 App 拍，再從相簿加入。') : null,
+    ch.watermark_required ? (needsStamp(county)
+      ? note('warn', '這個縣市要照片畫面上看得到時間', '官方明文要求。請在下面的「壓印副本」產生照片右下角寫上拍攝時間的副本（原檔不改），上傳時用副本。')
+      : note('warn', '這個縣市可能要照片畫面上看得到時間', '只有第三方資料這樣說，官方沒有明文，所以 App 不產生壓印副本。保險起見，可以用拍攝當下就會在畫面壓上時間的相機 App 拍，再從相簿加入。')) : null,
     ch.email_channel ? note('info', '這個縣市用 Email 檢舉', `收件人：${ch.email_channel}。在「照片」選好照片，分享到「郵件」，貼上「信件內文」，再自己按寄出。`,
       el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: e => copyText(ch.email_channel, e.currentTarget) }, '複製收件人'),
         el('button', { class: 'btn small primary', type: 'button', onclick: e => copyText(emailBody(), e.currentTarget) }, '複製信件內文'))) : null,

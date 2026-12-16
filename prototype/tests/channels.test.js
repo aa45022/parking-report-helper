@@ -50,9 +50,19 @@ async function submitPage(county, town) {
     assert(t.includes('第三方資料'), '要標出可信度');
     eq(a.errors, []);
   });
-  await test('基隆：提醒照片畫面上要看得到時間', async () => {
+  await test('基隆：只有第三方資料說要壓時間 → 提醒「可能要」，不產生壓印副本', async () => {
     const a = await submitPage('基隆市', '仁愛區');
-    assert(a.$('#owner-steps').textContent.includes('這個縣市要照片畫面上看得到時間'));
+    const t = a.$('#owner-steps').textContent;
+    assert(t.includes('這個縣市可能要照片畫面上看得到時間') && t.includes('第三方資料'), t);
+    assert(!a.$('#stamp-card'), '基隆不產生壓印副本');
+  });
+  await test('雲林：官方明文要求 → 提示指向壓印副本，不再叫你改用別的相機 App（v0.9.1 修正）', async () => {
+    const a = await submitPage('雲林縣', '斗六市');
+    const t = a.$('#owner-steps').textContent;
+    assert(t.includes('這個縣市要照片畫面上看得到時間') && t.includes('壓印副本'), t);
+    assert(!t.includes('沒有壓時間'), '不可和下面的壓印副本矛盾');
+    assert(!!a.$('#stamp-card'), '雲林要有壓印副本卡');
+    eq(a.errors, []);
   });
   await test('金門：Email 檢舉，可複製收件人與信件內文（含檢舉單內容，由本人寄出）', async () => {
     const a = await submitPage('金門縣', '金城鎮');
