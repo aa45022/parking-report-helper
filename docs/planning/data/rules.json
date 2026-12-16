@@ -2,7 +2,10 @@
  "step": "S05",
  "author": "IMP-J",
  "date": "2026-12-16",
- "note": "定案的規則集。reader_agreement = 三位讀者（IMP-R1～R3）判斷「適用」的人數，直接由 readings/R*.json 的 applies 計算，沒有改動。decision 是本步驟的裁決（保留／修改），scope 標示規則管的是產品（App）、規劃，或兩者。",
+ "note": "定案的規則集。reader_agreement = 三位讀者（IMP-R1～R3）判斷「適用」的人數，直接由 readings/R*.json 的 applies 計算，沒有改動。decision 是本步驟的裁決（保留／修改），scope 標示規則管的是產品（App）、規劃，或兩者。每條規則在哪個門檻或準則計分，見 criteria.json 的 rule_coverage。",
+ "revisions": [
+  "2026-12-16（S07 後，依 CHK-1 與 ADV-1）：RS-A 的 source_ids 和 rules-candidates.json 同步，補上 SRC-04、SRC-05、SRC-07；每個規則集補回候選檔的 local_sources；RS-G-05 的文字和檢查方式改寫，統一官網實測前臺北、桃園自動填表的說法。reader_agreement、規則編號與其他條文沒有變。"
+ ],
  "rule_sets": [
   {
    "id": "RS-A",
@@ -12,7 +15,14 @@
     "SRC-01",
     "SRC-03",
     "SRC-02",
-    "SRC-06"
+    "SRC-06",
+    "SRC-04",
+    "SRC-05",
+    "SRC-07"
+   ],
+   "local_sources": [
+    "docs/planning/FORMAT.md",
+    "docs/planning/steps/S01-requirements.md"
    ],
    "rules": [
     {
@@ -113,6 +123,11 @@
     "SRC-19",
     "SRC-10"
    ],
+   "local_sources": [
+    "docs/RESEARCH.md",
+    "prototype/data/violations.json",
+    "prototype/data/jurisdictions.json"
+   ],
    "rules": [
     {
      "id": "RS-B-01",
@@ -210,6 +225,10 @@
     "SRC-16",
     "SRC-21"
    ],
+   "local_sources": [
+    "CLAUDE.md",
+    "prototype/index.html 的「隱私說明與保護」頁"
+   ],
    "rules": [
     {
      "id": "RS-C-01",
@@ -303,6 +322,9 @@
    "purpose": "視力不好、用螢幕閱讀器、在戶外強光下單手操作的人也能用。",
    "source_ids": [
     "SRC-13"
+   ],
+   "local_sources": [
+    "docs/planning/steps/S01-requirements.md 的 Q30"
    ],
    "rules": [
     {
@@ -398,6 +420,12 @@
    "source_ids": [
     "SRC-20",
     "SRC-21"
+   ],
+   "local_sources": [
+    "CLAUDE.md",
+    "docs/planning/steps/S01-requirements.md",
+    "docs/planning/steps/S02-audit.md",
+    "docs/RESEARCH.md 4.1"
    ],
    "rules": [
     {
@@ -498,6 +526,11 @@
     "SRC-12",
     "SRC-04"
    ],
+   "local_sources": [
+    "package.json",
+    "prototype/tests/autofill.test.js",
+    "docs/planning/steps/S02-audit.md"
+   ],
    "rules": [
     {
      "id": "RS-F-01",
@@ -597,6 +630,12 @@
     "SRC-17",
     "SRC-03"
    ],
+   "local_sources": [
+    "prototype/data/violations.json",
+    "prototype/data/jurisdictions.json",
+    "prototype/data/autofill.json",
+    "docs/RESEARCH.md"
+   ],
    "rules": [
     {
      "id": "RS-G-01",
@@ -640,15 +679,15 @@
     },
     {
      "id": "RS-G-05",
-     "text": "還不知道欄位的縣市（包含桃園第二步表單）不能假裝支援：不提供自動填表，只顯示官方網址；但仍提供 7 天期限、檢舉單 9 項內容、違規事實說明與逐欄複製。",
+     "text": "還沒有逐欄規格的表單（其他 20 縣市與桃園第二步）不能假裝支援：不提供自動填表，只顯示官方網址；但仍提供 7 天期限、檢舉單 9 項內容、違規事實說明與逐欄複製。已有逐欄規格、但還沒在官方網站實測的表單（臺北全部、桃園第一步）是現有功能，繼續提供自動填表，畫面標示「這份欄位資料來自第三方、尚未在官方網站確認，送出前請逐欄核對」，功能清單標「未實機確認」。之後新開放任何一個縣市的自動填表，都要先有使用者在官方網站實測一次的紀錄。",
      "reader_agreement": 3,
      "readers": "IMP-R1:適用、IMP-R2:適用、IMP-R3:適用",
      "decision": "修改",
      "scope": "產品",
-     "check": "選一個只有網址的縣市，App 不應出現自動填表按鈕，但要顯示最後送出日與可以複製的檢舉單內容。",
+     "check": "選一個只有網址的縣市，App 不應出現自動填表按鈕，但要顯示最後送出日與可以複製的檢舉單內容；臺北、桃園第一步的自動填表畫面要有「尚未在官方網站確認」的標示；資料檔裡每個有自動填表的縣市，都有官網實測紀錄或「未實機確認」標記。",
      "basis": "S02 缺口 A03、A06；AGENT-BRIEF 共同規則 7",
      "original_text": "還不知道欄位的縣市（包含桃園第二步表單）不能假裝支援：只顯示官方網址與通用清單，不提供自動填表。",
-     "note": "IMP-R1 衝突 8（未支援的縣市要不要算期限）；依 GAP-06 的決定。"
+     "note": "IMP-R1 衝突 8（未支援的縣市要不要算期限）；依 GAP-06 的決定。S07 後依 CHK-1 K19 與 ADV-1 修正：寫清楚官網實測前臺北、桃園第一步的自動填表照常提供但要標示，和 GAP-06 選項 B、GAP-07 選項 C 用同一個說法。"
     },
     {
      "id": "RS-G-06",
@@ -681,6 +720,11 @@
    "source_ids": [
     "SRC-05",
     "SRC-02"
+   ],
+   "local_sources": [
+    "CLAUDE.md",
+    "docs/planning/AGENT-BRIEF.md",
+    "docs/planning/FORMAT.md"
    ],
    "rules": [
     {
